@@ -1,0 +1,408 @@
+{
+  "koren": {
+    "source": "https://users.cecs.anu.edu.au/~bdm/dilugim/data/",
+    "books": [
+      "Genesis",
+      "Exodus",
+      "Leviticus",
+      "Numbers",
+      "Deuteronomy"
+    ]
+  },
+  "wlc": {
+    "source": "https://github.com/openscriptures/morphhb",
+    "books": [
+      {
+        "book": "Genesis",
+        "code": "Gen",
+        "sha": "09ac9cab0a47c5fae8d747c2868f1cf50d6d1131",
+        "verses": 1533,
+        "letters": 78069,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Leviticus",
+        "code": "Lev",
+        "sha": "71dca6003694912dd283b5d4f7e98d0790a123f6",
+        "verses": 859,
+        "letters": 44795,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Numbers",
+        "code": "Num",
+        "sha": "15339e5a99c7900cf37810f8d6d7f18c59ad0aa0",
+        "verses": 1289,
+        "letters": 63545,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Exodus",
+        "code": "Exod",
+        "sha": "9397e001f25d14353793a3924d4e9c605cecfc6c",
+        "verses": 1213,
+        "letters": 63531,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Deuteronomy",
+        "code": "Deut",
+        "sha": "6966deedd88043fbef5a124d50e346711f652efa",
+        "verses": 959,
+        "letters": 54910,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Ruth",
+        "code": "Ruth",
+        "sha": "1f4a59a804900a13ace95054f60f854f15a53bb1",
+        "verses": 85,
+        "letters": 4947,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Judges",
+        "code": "Judg",
+        "sha": "51062fc90a87e1cc2abedc78d8ec299cd154bbdf",
+        "verses": 618,
+        "letters": 38944,
+        "emptyVerses": 0
+      },
+      {
+        "book": "2 Samuel",
+        "code": "2Sam",
+        "sha": "ae33a1ca6871cbf2ce849b5bebb8056c26e3b495",
+        "verses": 695,
+        "letters": 42178,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Joshua",
+        "code": "Josh",
+        "sha": "8530c301a0211e8c7cb19ee868ca07bdac3aa2ab",
+        "verses": 658,
+        "letters": 39807,
+        "emptyVerses": 0
+      },
+      {
+        "book": "1 Samuel",
+        "code": "1Sam",
+        "sha": "a098d99be40bc22a77a2abe646410b6f717fc788",
+        "verses": 811,
+        "letters": 51354,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Ezra",
+        "code": "Ezra",
+        "sha": "86c6763390817450141661d48ef3c177dcb97ee8",
+        "verses": 280,
+        "letters": 15764,
+        "emptyVerses": 0
+      },
+      {
+        "book": "1 Chronicles",
+        "code": "1Chr",
+        "sha": "614ceb107774d9ed4010d3ecf33e46d189768a83",
+        "verses": 943,
+        "letters": 44558,
+        "emptyVerses": 0
+      },
+      {
+        "book": "2 Kings",
+        "code": "2Kgs",
+        "sha": "2a7134748a7292c858c4ee913f6d5bfeb59d33fd",
+        "verses": 719,
+        "letters": 47837,
+        "emptyVerses": 0
+      },
+      {
+        "book": "1 Kings",
+        "code": "1Kgs",
+        "sha": "f28c90fa0604154a92629d578da88c1cddae0263",
+        "verses": 817,
+        "letters": 50623,
+        "emptyVerses": 0
+      },
+      {
+        "book": "2 Chronicles",
+        "code": "2Chr",
+        "sha": "52ff350ffcffaaa35ab22940d8f1f0d996746345",
+        "verses": 822,
+        "letters": 54920,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Nehemiah",
+        "code": "Neh",
+        "sha": "24319052ec0326b6ddaedb42f8607c2c21eb5b16",
+        "verses": 405,
+        "letters": 22513,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Proverbs",
+        "code": "Prov",
+        "sha": "c999b67fd1b44bb9474ee9a2b2d66c2453ffdd90",
+        "verses": 915,
+        "letters": 26507,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Esther",
+        "code": "Esth",
+        "sha": "a644e4aedc0bcde6f609aff48bb17e3efa5d6fc1",
+        "verses": 167,
+        "letters": 12112,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Job",
+        "code": "Job",
+        "sha": "7145ccffb4bfe624c428acc90ecf3adf58974eab",
+        "verses": 1070,
+        "letters": 31862,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Psalms",
+        "code": "Ps",
+        "sha": "5ab5d784cfbc879daac0587ceb350da3690526f6",
+        "verses": 2527,
+        "letters": 78833,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Ecclesiastes",
+        "code": "Eccl",
+        "sha": "8e071f175b233629e75b227da78e407f8fdb2d69",
+        "verses": 222,
+        "letters": 10969,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Song of Solomon",
+        "code": "Song",
+        "sha": "1feee17dd05ab7e51e5f6b684d092ef70e9aa0bc",
+        "verses": 117,
+        "letters": 5151,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Lamentations",
+        "code": "Lam",
+        "sha": "c971eb03fbe9562c19e206e013bf657cfba948e8",
+        "verses": 154,
+        "letters": 5980,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Isaiah",
+        "code": "Isa",
+        "sha": "b64ca328892a998d0540b5a6bf89ac6a19b574b0",
+        "verses": 1291,
+        "letters": 66888,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Jeremiah",
+        "code": "Jer",
+        "sha": "de440367b576a694094ab7c6e6a861481c8c7f0d",
+        "verses": 1364,
+        "letters": 84912,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Joel",
+        "code": "Joel",
+        "sha": "d1a160746190931dccd91014499558fae735586a",
+        "verses": 73,
+        "letters": 3872,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Amos",
+        "code": "Amos",
+        "sha": "686510536da8691f7015ade8e472c17f8c50683f",
+        "verses": 146,
+        "letters": 8033,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Hosea",
+        "code": "Hos",
+        "sha": "4e737ff7ae7bdf9f21a9c85eaa6e023005ed51cd",
+        "verses": 197,
+        "letters": 9385,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Daniel",
+        "code": "Dan",
+        "sha": "2d3ede0464a1f313152276f8d4e97a0cf9e2d356",
+        "verses": 357,
+        "letters": 24291,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Ezekiel",
+        "code": "Ezek",
+        "sha": "2b9cdaab9f434201f69d5a0d747d8a567f4b9432",
+        "verses": 1273,
+        "letters": 74499,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Habakkuk",
+        "code": "Hab",
+        "sha": "f64d893d18e79842e85b6457ea643008a81a8f9c",
+        "verses": 56,
+        "letters": 2598,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Jonah",
+        "code": "Jonah",
+        "sha": "158c18ecbf3026fa845105d34b8766d89bcd039e",
+        "verses": 48,
+        "letters": 2700,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Micah",
+        "code": "Mic",
+        "sha": "91f1eb9525085bdf34d5554d93e38943ea350452",
+        "verses": 105,
+        "letters": 5570,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Nahum",
+        "code": "Nah",
+        "sha": "dc0341e8b053449e92daae8197cd28240fd57d00",
+        "verses": 47,
+        "letters": 2252,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Obadiah",
+        "code": "Obad",
+        "sha": "17496d001587f142484239a7337380c68a30e77e",
+        "verses": 21,
+        "letters": 1119,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Zechariah",
+        "code": "Zech",
+        "sha": "d2b0328e0611559396df3c1acbe9d8abe7238199",
+        "verses": 211,
+        "letters": 12432,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Malachi",
+        "code": "Mal",
+        "sha": "cbc6a0ee566e2911b2c8c4a229d8ee4af82b587b",
+        "verses": 55,
+        "letters": 3450,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Zephaniah",
+        "code": "Zeph",
+        "sha": "db77292abc38d6c4655c892f080246883b8180a3",
+        "verses": 53,
+        "letters": 2996,
+        "emptyVerses": 0
+      },
+      {
+        "book": "Haggai",
+        "code": "Hag",
+        "sha": "f2334fa92e2229a8da8b68d3386335e9836a18ac",
+        "verses": 38,
+        "letters": 2336,
+        "emptyVerses": 0
+      }
+    ],
+    "policy": "Written ketiv only; marginal qere and notes excluded. Hebrew/Aramaic consonants."
+  },
+  "kjv": {
+    "source": "https://github.com/farskipper/kjv",
+    "sha": "65283236a5b9d8fd85283ea2ff1522fa0a06ca7b",
+    "books": [
+      "Genesis",
+      "Exodus",
+      "Leviticus",
+      "Numbers",
+      "Deuteronomy",
+      "Joshua",
+      "Judges",
+      "Ruth",
+      "1 Samuel",
+      "2 Samuel",
+      "1 Kings",
+      "2 Kings",
+      "1 Chronicles",
+      "2 Chronicles",
+      "Ezra",
+      "Nehemiah",
+      "Esther",
+      "Job",
+      "Psalms",
+      "Proverbs",
+      "Ecclesiastes",
+      "Song of Solomon",
+      "Isaiah",
+      "Jeremiah",
+      "Lamentations",
+      "Ezekiel",
+      "Daniel",
+      "Hosea",
+      "Joel",
+      "Amos",
+      "Obadiah",
+      "Jonah",
+      "Micah",
+      "Nahum",
+      "Habakkuk",
+      "Zephaniah",
+      "Haggai",
+      "Zechariah",
+      "Malachi",
+      "Matthew",
+      "Mark",
+      "Luke",
+      "John",
+      "Acts",
+      "Romans",
+      "1 Corinthians",
+      "2 Corinthians",
+      "Galatians",
+      "Ephesians",
+      "Philippians",
+      "Colossians",
+      "1 Thessalonians",
+      "2 Thessalonians",
+      "1 Timothy",
+      "2 Timothy",
+      "Titus",
+      "Philemon",
+      "Hebrews",
+      "James",
+      "1 Peter",
+      "2 Peter",
+      "1 John",
+      "2 John",
+      "3 John",
+      "Jude",
+      "Revelation"
+    ]
+  },
+  "lexicons": {
+    "source": "https://github.com/openscriptures/HebrewLexicon",
+    "strong": "6ea1abdaf8c095a634097014dea43428ea5f358f",
+    "bdb": "21bb98cab34334cd500553addc38aca6792f7bce",
+    "index": "d11eb2078532f3119c70822bd27a91b484d4727b"
+  }
+}
