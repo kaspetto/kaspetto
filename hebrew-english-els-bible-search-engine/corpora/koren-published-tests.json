@@ -1,0 +1,172 @@
+{
+  "source": "https://thewordnotes.com/elsex.pdf",
+  "note": "Tests verify whether the published strings occur in the nominated starting verse at the signed skip. They do not test theological claims or statistical significance. Positions are 1-based in the normalized consonantal stream.",
+  "results": [
+    {
+      "book": "Isaiah",
+      "start_verse": "53:10",
+      "term": "ישועשמי",
+      "skip": -20,
+      "matches": [
+        [
+          {
+            "letter": "י",
+            "verse": "53:10",
+            "verse_letter_position": 40,
+            "book_letter_position": 54306
+          },
+          {
+            "letter": "ש",
+            "verse": "53:10",
+            "verse_letter_position": 20,
+            "book_letter_position": 54286
+          },
+          {
+            "letter": "ו",
+            "verse": "53:9",
+            "verse_letter_position": 48,
+            "book_letter_position": 54266
+          },
+          {
+            "letter": "ע",
+            "verse": "53:9",
+            "verse_letter_position": 28,
+            "book_letter_position": 54246
+          },
+          {
+            "letter": "ש",
+            "verse": "53:9",
+            "verse_letter_position": 8,
+            "book_letter_position": 54226
+          },
+          {
+            "letter": "מ",
+            "verse": "53:8",
+            "verse_letter_position": 42,
+            "book_letter_position": 54206
+          },
+          {
+            "letter": "י",
+            "verse": "53:8",
+            "verse_letter_position": 22,
+            "book_letter_position": 54186
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "book": "Isaiah",
+      "start_verse": "53:8",
+      "term": "יצלב",
+      "skip": 15,
+      "matches": [
+        [
+          {
+            "letter": "י",
+            "verse": "53:8",
+            "verse_letter_position": 22,
+            "book_letter_position": 54186
+          },
+          {
+            "letter": "צ",
+            "verse": "53:8",
+            "verse_letter_position": 37,
+            "book_letter_position": 54201
+          },
+          {
+            "letter": "ל",
+            "verse": "53:8",
+            "verse_letter_position": 52,
+            "book_letter_position": 54216
+          },
+          {
+            "letter": "ב",
+            "verse": "53:9",
+            "verse_letter_position": 13,
+            "book_letter_position": 54231
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "book": "Zechariah",
+      "start_verse": "12:10",
+      "term": "משיח",
+      "skip": -38,
+      "matches": [],
+      "pass": false
+    },
+    {
+      "book": "Daniel",
+      "start_verse": "9:26",
+      "term": "ישוע",
+      "skip": -26,
+      "matches": [
+        [
+          {
+            "letter": "י",
+            "verse": "9:26",
+            "verse_letter_position": 38,
+            "book_letter_position": 19563
+          },
+          {
+            "letter": "ש",
+            "verse": "9:26",
+            "verse_letter_position": 12,
+            "book_letter_position": 19537
+          },
+          {
+            "letter": "ו",
+            "verse": "9:25",
+            "verse_letter_position": 83,
+            "book_letter_position": 19511
+          },
+          {
+            "letter": "ע",
+            "verse": "9:25",
+            "verse_letter_position": 57,
+            "book_letter_position": 19485
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "book": "Psalms",
+      "start_verse": "41:8",
+      "term": "ישוע",
+      "skip": 2,
+      "matches": [
+        [
+          {
+            "letter": "י",
+            "verse": "41:8",
+            "verse_letter_position": 22,
+            "book_letter_position": 20699
+          },
+          {
+            "letter": "ש",
+            "verse": "41:8",
+            "verse_letter_position": 24,
+            "book_letter_position": 20701
+          },
+          {
+            "letter": "ו",
+            "verse": "41:8",
+            "verse_letter_position": 26,
+            "book_letter_position": 20703
+          },
+          {
+            "letter": "ע",
+            "verse": "41:8",
+            "verse_letter_position": 28,
+            "book_letter_position": 20705
+          }
+        ]
+      ],
+      "pass": true
+    }
+  ]
+}

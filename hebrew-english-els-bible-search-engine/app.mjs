@@ -1,6 +1,6 @@
 import {selections,mappedCorpus,mergeMappedBooks,locate,lexicalLookup,appendTerm} from './bible-editions.mjs';
 import {unpackMatch} from './cross-search.mjs';
-import {runBenchmarks} from './hebrew-benchmarks.mjs';
+import {runFullKorenBenchmarks} from './koren-full-tests.mjs';
 import {kjvReferences} from './verse-map.mjs';
 import {verseAt} from './kjv.mjs';
 import {normalize,plan,verify} from './engine.mjs';
@@ -103,14 +103,16 @@ $('expandGrid').onclick=()=>{expandedGrid=!expandedGrid;$('gridPanel').classList
 $('search').onclick=()=>runBibleSearch();
 $('export').onclick=()=>exportBible();
 for(const id of ['min','max','direction'])$(id).addEventListener('input',invalidate);
-$('runHebrewBenchmarks').onclick=()=>{
- const target=$('hebrewBenchmarkResults');target.replaceChildren();
- const reports=runBenchmarks();
+$('runHebrewBenchmarks').onclick=async()=>{
+ const target=$('hebrewBenchmarkResults');target.replaceChildren(el('p','Loading complete Koren text…','hint'));$('runHebrewBenchmarks').disabled=true;
+ try{const parts=[];for(const t of selections('koren','all'))parts.push(mappedCorpus(t.book,await getJSON('./corpora/koren/'+encodeURIComponent(t.book)+'.json',corpusCache)));
+ const reports=runFullKorenBenchmarks(mergeMappedBooks(parts));target.replaceChildren();
  const table=el('table'),head=el('tr');
  ['Book','Term','Skip','1-based positions','Result'].forEach(t=>head.append(el('th',t)));table.append(head);
  reports.forEach(b=>{const row=el('tr');[b.book,b.term,b.skip,b.positions.join(', '),b.pass?'PASS':'FAIL'].forEach(t=>row.append(el('td',String(t))));table.append(row);});
  const wrap=el('div',undefined,'proof');wrap.append(table);target.append(wrap);
  target.append(el('strong',reports.filter(b=>b.pass).length+' / '+reports.length+' benchmarks passed.'));
+ }catch(e){target.replaceChildren(el('p',e.message,'error'));}finally{$('runHebrewBenchmarks').disabled=false;}
 };
 
 // Version 2: independent Bible editions, dictionary lookup, and combined searches.
@@ -146,7 +148,7 @@ function editionChanged(){
  $('hebrewEditionRow').hidden=!hebrew;$('hebrewLookup').hidden=!hebrew;$('addTerm').hidden=hebrew;
  if(lastHebrew!==hebrew){lastHebrew=hebrew;resetTerms();$('lexQuery').value='';}
  $('lexResults').replaceChildren();
- $('bibleCoverage').textContent=id==='all'?'Full Koren Torah and full WLC Old Testament. Common Torah references can be compared.':id==='koren'?'Complete five-book historical Koren Torah.':id==='wlc'?'Complete 39-book Old Testament (written consonants).':'Complete 66-book Authorized KJV (1769).';
+ $('bibleCoverage').textContent=id==='all'?'Complete 39-book Koren and Westminster Leningrad Old Testaments. Corresponding references can be compared.':id==='koren'?'Complete 39-book Koren Old Testament (Steve Gross transcription via Fourmilab).':id==='wlc'?'Complete 39-book Old Testament (written consonants).':'Complete 66-book Authorized KJV (1769).';
  $('streamSentence').disabled=hebrew;if(hebrew)$('streamSentence').checked=false;else if(previousAll)$('streamSentence').checked=true;
  $('sentenceChoice').hidden=hebrew;
  $('streamNote').textContent=hebrew?'Verse initials are available; Hebrew sentence and paragraph boundaries are not recorded.':'Verse initials replace paragraph initials because paragraph boundaries are not stored. Sentence initials use punctuation within each verse.';
