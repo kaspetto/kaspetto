@@ -41,19 +41,25 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
   bar.id = 'v2-study-header';
   const name = document.createElement('h1');
   name.textContent = document.title.split(' · ')[0];
+  const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
   const ret = document.createElement('button');
   ret.id = 'return-to-beginning';
-  ret.textContent = 'Return to Beginning';
+  ret.type = 'button';
+  ret.setAttribute('aria-label', 'Return to beginning');
+  ret.title = 'Return to beginning';
+  ret.innerHTML = icon('M4 11a8 8 0 1 1 2 7 M4 5v6h6');
   ret.hidden = true;
   ret.onclick = () => location.reload();
   const home = document.createElement('a');
   home.href = root.href;
   home.className = 'v2-home';
-  home.textContent = 'Home';
+  home.setAttribute('aria-label', 'Chart gallery home');
+  home.title = 'Chart gallery home';
+  home.innerHTML = icon('M3 10.5 12 3l9 7.5 M5.5 9V21H10v-6h4v6h4.5V9');
   const picker = document.createElement('select');
   picker.id = 'switch-chart';
   picker.setAttribute('aria-label', 'Choose another chart');
-  picker.append(new Option('Choose a chart', ''));
+  picker.append(new Option('Charts', ''));
   picker.addEventListener('change', () => {
     if (picker.value) location.assign(new URL(picker.value, root));
   });
@@ -71,7 +77,7 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
       }
     }
   }).catch(() => { picker.disabled = true; picker.title = 'Chart list unavailable; use Home'; });
-  bar.append(name, picker, home, ret);
+  bar.append(name, picker, ret, home);
   nav.before(bar);
   new MutationObserver(() => { ret.hidden = selected < 0; }).observe(reader, { childList: true });
   if (!document.getElementById('source')) {
@@ -89,12 +95,16 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
   }
   const css = document.createElement('style');
   css.textContent = `
-    #v2-study-header{background:#344654;color:#e1efff;flex-shrink:0;padding:7px 12px}
-    #v2-study-header h1{flex:1;min-width:180px;margin:0;font:700 clamp(15px,2vw,20px) system-ui}
-    #switch-chart,.v2-home{font:inherit;background:#263643;color:#e1efff;border:1px solid #7893a5;border-radius:6px;padding:9px;max-width:min(34vw,290px)}
-    .v2-home{text-decoration:none}
-    #return-to-beginning[hidden]{display:none}
-    @media(max-width:620px){#v2-study-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px 8px}#v2-study-header h1{grid-column:1;grid-row:1;min-width:0}#v2-study-header:not(:has(#return-to-beginning:not([hidden]))) h1{grid-column:1/-1}#switch-chart{grid-column:1;grid-row:2;max-width:100%;justify-self:start}.v2-home{grid-column:2;grid-row:2;justify-self:end}#return-to-beginning{grid-column:2;grid-row:1;justify-self:end}#v2-study-header button,#switch-chart,.v2-home{font-size:12px;padding:7px}}
+    #v2-study-header{display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:6px;background:#344654;color:#e1efff;flex-shrink:0;min-width:0;padding:4px 8px}
+    #v2-study-header h1{flex:0 1 auto;min-width:0;margin:0;overflow-wrap:anywhere;font:700 clamp(15px,2vw,20px)/1.12 system-ui}
+    #v2-study-header :is(#switch-chart,.v2-home,#return-to-beginning){box-sizing:border-box;flex:none;height:40px;min-height:40px;min-width:0;margin:0;border:1px solid #7893a5;background:#263643;color:#e1efff;font:600 13px system-ui}
+    #v2-study-header #switch-chart{width:74px;padding:0 5px;border-radius:7px}
+    #v2-study-header :is(.v2-home,#return-to-beginning){display:grid;place-items:center;width:40px;padding:0;text-decoration:none}
+    #v2-study-header .v2-home{border-radius:7px}
+    #v2-study-header #return-to-beginning{border-radius:50%}
+    #v2-study-header #return-to-beginning[hidden]{display:none}
+    #v2-study-header svg{width:18px;height:18px}
+    #v2-study-header :focus-visible{outline:2px solid #ffd180;outline-offset:1px}
     @media print{#v2-study-header{display:none!important}}
   `;
   document.head.append(css);

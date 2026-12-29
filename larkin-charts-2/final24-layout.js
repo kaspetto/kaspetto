@@ -41,21 +41,25 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
   bar.id = 'v2-study-header';
   const name = document.createElement('h1');
   name.textContent = document.title.split(' · ')[0];
+  const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
   const ret = document.createElement('button');
   ret.id = 'return-to-beginning';
-  ret.textContent = 'Return to Beginning';
+  ret.type = 'button';
+  ret.setAttribute('aria-label', 'Return to beginning');
+  ret.title = 'Return to beginning';
+  ret.innerHTML = icon('M4 11a8 8 0 1 1 2 7 M4 5v6h6');
   ret.hidden = true;
   ret.onclick = () => location.reload();
   const home = document.createElement('a');
   home.href = root.href;
   home.className = 'v2-home';
-  home.setAttribute('aria-label', 'Home');
-  home.title = 'Home';
-  home.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg>';
+  home.setAttribute('aria-label', 'Chart gallery home');
+  home.title = 'Chart gallery home';
+  home.innerHTML = icon('M3 10.5 12 3l9 7.5 M5.5 9V21H10v-6h4v6h4.5V9');
   const picker = document.createElement('select');
   picker.id = 'switch-chart';
   picker.setAttribute('aria-label', 'Choose another chart');
-  picker.append(new Option('Choose a chart', ''));
+  picker.append(new Option('Charts', ''));
   picker.addEventListener('change', () => {
     if (picker.value) location.assign(new URL(picker.value, root));
   });
@@ -89,8 +93,7 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
   } else {
     home.href = new URL('index.html', root).href;
   }
-  bar.append(name, picker, ret);
-  nav.append(home);
+  bar.append(name, picker, ret, home);
   nav.before(bar);
   new MutationObserver(() => { ret.hidden = selected < 0; }).observe(reader, { childList: true });
   if (!document.getElementById('source')) {
@@ -108,20 +111,16 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
   }
   const css = document.createElement('style');
   css.textContent = `
-    #v2-study-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px) auto;align-items:center;gap:8px;background:#344654;color:#e1efff;flex-shrink:0;padding:7px 12px}
-    #v2-study-header h1{min-width:0;margin:0;font:700 clamp(15px,2vw,20px)/1.2 system-ui;overflow-wrap:anywhere}
-    #switch-chart,.v2-home{font:inherit;background:#263643;color:#e1efff;border:1px solid #7893a5;border-radius:6px}
-    #switch-chart{width:100%;min-width:0;padding:8px 6px}
-    nav .v2-home{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;box-sizing:border-box;padding:0;text-decoration:none}
-    nav .v2-home:focus-visible,nav .v2-home:hover{color:#152d3e;background:#ffe0ab;border-color:#eab35e}
-    #return-to-beginning[hidden]{display:none}
-    @media(max-width:620px){
-      #v2-study-header{grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:5px 8px;padding:6px 8px}
-      #v2-study-header h1{grid-column:1;grid-row:1}
-      #switch-chart{grid-column:2;grid-row:1;font-size:12px;padding:7px 4px}
-      #return-to-beginning{grid-column:1/-1;grid-row:2;justify-self:end;font-size:12px;padding:6px}
-      nav .v2-home{width:30px;height:30px}
-    }
+    #v2-study-header{display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:6px;background:#344654;color:#e1efff;flex-shrink:0;min-width:0;padding:4px 8px}
+    #v2-study-header h1{flex:0 1 auto;min-width:0;margin:0;overflow-wrap:anywhere;font:700 clamp(15px,2vw,20px)/1.12 system-ui}
+    #v2-study-header :is(#switch-chart,.v2-home,#return-to-beginning){box-sizing:border-box;flex:none;height:40px;min-height:40px;min-width:0;margin:0;border:1px solid #7893a5;background:#263643;color:#e1efff;font:600 13px system-ui}
+    #v2-study-header #switch-chart{width:74px;padding:0 5px;border-radius:7px}
+    #v2-study-header :is(.v2-home,#return-to-beginning){display:grid;place-items:center;width:40px;padding:0;text-decoration:none}
+    #v2-study-header .v2-home{border-radius:7px}
+    #v2-study-header #return-to-beginning{border-radius:50%}
+    #v2-study-header #return-to-beginning[hidden]{display:none}
+    #v2-study-header svg{width:18px;height:18px}
+    #v2-study-header :focus-visible{outline:2px solid #ffd180;outline-offset:1px}
     @media print{#v2-study-header{display:none!important}}
   `;
   document.head.append(css);
