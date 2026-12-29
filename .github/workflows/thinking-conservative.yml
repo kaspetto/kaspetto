@@ -21,6 +21,7 @@ jobs:
           import urllib.request, xml.etree.ElementTree as ET, json, datetime, re, html, concurrent.futures
           import trafilatura
           from urllib.parse import urljoin, urlparse
+          from email.utils import format_datetime
           from lxml import html as lh
           def clean(s): return html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))
           def valid_pic(value, base):
@@ -67,12 +68,35 @@ jobs:
               except Exception as e: return ('','',getattr(e,'geturl',lambda:base)() or base)
           feeds={'Windsor Star':'https://windsorstar.com/feed/','WindsoriteDOTca':'https://windsorite.ca/feed/','Windsor News Today':'https://windsornewstoday.ca/feed','AM800 CKLW':'https://www.iheartradio.ca/am800/news/rss','CTV Windsor':'https://windsor.ctvnews.ca/rss/ctv-news-windsor-1.822299','City of Windsor':'https://www.citywindsor.ca/newsroom/rss','Windsor Police':'https://windsorpolice.ca/feed/','Windsor-Essex Health Unit':'https://www.wechu.org/rss.xml','Invest WindsorEssex':'https://www.investwindsoressex.com/feed/','Thinking Conservative':'https://www.thethinkingconservative.com/feed/','Worthy News':'https://www.worthynews.com/feed','CBN News':'https://www1.cbn.com/rss-cbn-articles-cbnnews.xml','Christian News Network':'https://christiannews.net/feed/','WND':'https://www.wnd.com/feed/','LifeSiteNews':'https://www.lifesitenews.com/feed/','Christianity Today':'https://www.christianitytoday.com/feed/','Daily Signal':'https://www.dailysignal.com/feed/','Christian Post':'https://www.christianpost.com/rss','Christian Today':'https://www.christiantoday.com/rss','Family Research Council':'https://www.frc.org/rss'}
           drudge_feeds=['https://rssfeedermvc.azurewebsites.net/api/rss/drudge-report','https://feedpress.me/drudgereportfeed']
-          feeds={'Drudge Report':drudge_feeds[0],**feeds}
+          bbc_sections=['','world','uk','politics','business','health','education','science_and_environment','technology','entertainment_and_arts','world/us_and_canada','world/asia','world/europe','world/middle_east','world/africa','world/latin_america']
+          bbc_feeds=['https://feeds.bbci.co.uk/news/'+(part+'/' if part else '')+'rss.xml' for part in bbc_sections]
+          cnn_sitemap='https://www.cnn.com/sitemap/news.xml'
+          feeds={'Drudge Report':drudge_feeds[0],'BBC':bbc_feeds[0],'CNN':cnn_sitemap,**feeds}
           def fetch_entries(url):
               req=urllib.request.Request(url,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
               with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(5000000))
               entries=root.findall('./channel/item')
               if not entries: raise ValueError('No RSS items')
+              return entries
+          def cnn_entries():
+              req=urllib.request.Request(cnn_sitemap,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
+              with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(10000000))
+              entries=[]
+              for node in root.findall('{*}url'):
+                  link=node.findtext('{*}loc') or ''
+                  title=node.findtext('.//{*}title') or ''
+                  date=node.findtext('.//{*}publication_date') or node.findtext('{*}lastmod') or ''
+                  host=(urlparse(link).hostname or '').lower()
+                  if not title or not (host=='cnn.com' or host.endswith('.cnn.com')): continue
+                  try: date=format_datetime(datetime.datetime.fromisoformat(date.replace('Z','+00:00')))
+                  except Exception: pass
+                  item=ET.Element('item')
+                  for tag,value in [('title',title),('link',link),('pubDate',date)]: ET.SubElement(item,tag).text=value
+                  for img in node.findall('.//{*}image'):
+                      pic=img.findtext('{*}loc')
+                      if pic: ET.SubElement(item,'thumbnail',url=pic)
+                  entries.append(item)
+              if not entries: raise ValueError('No CNN news sitemap entries')
               return entries
           def publisher_url(url):
               u=urlparse(url or '')
@@ -80,7 +104,7 @@ jobs:
               wrappers=('drudgereport.com','drudgereportfeed.com','feedpress.me','feedpress.com','feedburner.com','rssfeedermvc.azurewebsites.net')
               return bool(u.scheme in ('https','http') and host and (u.path.strip('/') or u.query) and not any(host==h or host.endswith('.'+h) for h in wrappers))
           patterns={'outreach':r'volunteer|food bank|food drive|clothing drive|homeless shelter|street outreach|church outreach|community meal|soup kitchen|charity|donation drive|warming centre|warming center|rescue mission','israel':r'\bisrael\b|jerusalem|west bank|gaza|third temple|abraham accords','church':r'\bchurch\b|christian|pastor|persecution|apostasy|heresy|religious freedom','archaeology':r'archaeolog|dead sea scroll|ancient inscription|biblical artifact','prophecy':r'prophecy|prophetic|antichrist|anti-christ|end times|third temple|mark of the beast','windsor':r'windsor.{0,40}ontario|ontario.{0,40}windsor|essex county','ai':r'\bAI\b|artificial intelligence|chatgpt|large language model|machine learning','blinding':r'pharmaceutical|psychoactive|opioid|drug addiction|substance abuse|sorcery|witchcraft|occult|dark magic|hypnos|mind control|psychological manipulation|entertainment addiction|screen addiction|propaganda|deliberate deception'}
-          categories={k:[] for k in patterns}; categories['drudge']=[]; seen=set(); counts={}; candidates=[]; coverage={'full_text':0,'rss_only':0}
+          categories={k:[] for k in patterns}; categories.update({k:[] for k in ('drudge','bbc','cnn')}); seen=set(); counts={}; candidates=[]; coverage={'full_text':0,'rss_only':0}
           for source,url in feeds.items():
               try:
                   if source=='Drudge Report':
@@ -93,6 +117,13 @@ jobs:
                               entries=[]
                           except Exception as e: print('Drudge feed failed',endpoint,str(e))
                       if not entries: raise ValueError('Both Drudge RSS feeds unavailable')
+                  elif source=='BBC':
+                      entries=[]
+                      for endpoint in bbc_feeds:
+                          try: entries.extend(fetch_entries(endpoint))
+                          except Exception as e: print('BBC section failed',endpoint,str(e))
+                      if not entries: raise ValueError('No BBC RSS sections retrieved')
+                  elif source=='CNN': entries=cnn_entries()
                   else: entries=fetch_entries(url)
                   counts[source]=len(entries)
                   for i in entries:
@@ -100,7 +131,7 @@ jobs:
                       if not link.startswith(('https://','http://')): continue
                       key=re.sub(r'\W+','',title.lower())
                       if not key: continue
-                      if source=='Drudge Report': key='drudge:'+key
+                      if source in ('Drudge Report','BBC','CNN'): key=source+':'+key
                       if key in seen: continue
                       seen.add(key)
                       meta=' '.join(clean(x.text) for x in i if x.tag.split('}')[-1] in ('description','encoded','category','summary'))
@@ -117,6 +148,11 @@ jobs:
                       picture=pagepic or rsspic
                       categories['drudge'].append({'title':title,'url':link,'source':source,'date':date,'image':picture if urlparse(picture).scheme in ('http','https') else '', 'basis':'Drudge headline'})
                   coverage['full_text' if full else 'rss_only']+=1
+                  if source in ('BBC','CNN'):
+                      link=final_link if publisher_url(final_link) else link
+                      picture=rsspic or pagepic
+                      categories[source.lower()].append({'title':title,'url':link,'source':source,'date':date,'image':picture if urlparse(picture).scheme in ('http','https') else '', 'basis':'publisher news feed'})
+                      continue
                   for k,p in patterns.items():
                       headline=bool(re.search(p,title,re.I))
                       local=source in ('Windsor Star','WindsoriteDOTca','Windsor News Today','AM800 CKLW','CTV Windsor','City of Windsor','Windsor Police','Windsor-Essex Health Unit','Invest WindsorEssex')
@@ -145,6 +181,10 @@ jobs:
           for rows in categories.values():
               for row in rows:
                   row['image']=row.get('image') or cached.get(row['url'],'')
+          for name in ('drudge','bbc','cnn'):
+              if not categories[name] and previous.get('categories',{}).get(name):
+                  print('Preserving last successful snapshot',name)
+                  categories[name]=previous['categories'][name]
           # Backfill manually curated articles as well as RSS entries.
           page=lh.parse('news/index.html')
           links=list(dict.fromkeys(page.xpath('//section[@id]//article/a/@href')))
@@ -156,18 +196,32 @@ jobs:
           print('Text coverage',coverage)
           print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
           with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'counts':counts,'coverage':coverage,'static_images':static_images},f)
+          for name,label in [('drudge','Drudge Report'),('bbc','BBC News'),('cnn','CNN')]:
+              rss=ET.Element('rss',version='2.0')
+              channel=ET.SubElement(rss,'channel')
+              ET.SubElement(channel,'title').text=label+' — Kaspetto headlines'
+              ET.SubElement(channel,'link').text='https://kaspetto.github.io/kaspetto/news/'
+              ET.SubElement(channel,'description').text='Collected headlines linking to their original article pages'
+              for row in categories[name]:
+                  item=ET.SubElement(channel,'item')
+                  for tag,key in [('title','title'),('link','url'),('guid','url'),('pubDate','date')]:
+                      if row.get(key): ET.SubElement(item,tag).text=row[key]
+                  if row.get('image'): ET.SubElement(item,'{http://search.yahoo.com/mrss/}thumbnail',url=row['image'])
+              ET.register_namespace('media','http://search.yahoo.com/mrss/')
+              ET.ElementTree(rss).write('news/'+name+'.xml',encoding='utf-8',xml_declaration=True)
+          print('Independent source counts',{k:len(categories[k]) for k in ('drudge','bbc','cnn')})
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Refresh only our output on top of the current branch. Never force push.
           target_branch="$GITHUB_REF_NAME"
-          case "$target_branch" in main|news-drudge-category-preview) ;; *) echo 'Preview branch not authorized to push'; exit 0;; esac
-          cp news/categorized-news.json "$RUNNER_TEMP/categorized-news.json"
+          case "$target_branch" in main|news-drudge-category-preview|news-source-dropdown-preview) ;; *) echo 'Preview branch not authorized to push'; exit 0;; esac
+          cp news/categorized-news.json news/drudge.xml news/bbc.xml news/cnn.xml "$RUNNER_TEMP/"
           for attempt in 1 2 3 4 5; do
             git fetch origin "$target_branch"
             git reset --hard "origin/$target_branch"
-            cp "$RUNNER_TEMP/categorized-news.json" news/categorized-news.json
-            git add news/categorized-news.json
+            cp "$RUNNER_TEMP/categorized-news.json" "$RUNNER_TEMP/drudge.xml" "$RUNNER_TEMP/bbc.xml" "$RUNNER_TEMP/cnn.xml" news/
+            git add news/categorized-news.json news/drudge.xml news/bbc.xml news/cnn.xml
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Refresh categorized news feeds with publisher thumbnails'
             if git push origin "HEAD:$target_branch"; then exit 0; fi
