@@ -17,13 +17,17 @@ jobs:
           python - <<'PY'
           import urllib.request, xml.etree.ElementTree as ET, json, datetime, re, html, concurrent.futures
           import trafilatura
+          from urllib.parse import urljoin, urlparse
+          from lxml import html as lh
           def clean(s): return html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))
           def body(link):
               try:
                   req=urllib.request.Request(link,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
                   with urllib.request.urlopen(req,timeout=12) as r: raw=r.read(2000000)
-                  return trafilatura.extract(raw,include_comments=False,include_tables=False) or ''
-              except Exception: return ''
+                  doc=lh.fromstring(raw)
+                  pics=doc.xpath('//meta[@property="og:image"]/@content | //meta[@name="twitter:image"]/@content')
+                  return (trafilatura.extract(raw,include_comments=False,include_tables=False) or '',urljoin(link,pics[0]) if pics else '')
+              except Exception: return ('','')
           feeds={'Windsor Star':'https://windsorstar.com/feed/','WindsoriteDOTca':'https://windsorite.ca/feed/','Windsor News Today':'https://windsornewstoday.ca/feed','AM800 CKLW':'https://www.iheartradio.ca/am800/news/rss','CTV Windsor':'https://windsor.ctvnews.ca/rss/ctv-news-windsor-1.822299','City of Windsor':'https://www.citywindsor.ca/newsroom/rss','Windsor Police':'https://windsorpolice.ca/feed/','Windsor-Essex Health Unit':'https://www.wechu.org/rss.xml','Invest WindsorEssex':'https://www.investwindsoressex.com/feed/','Thinking Conservative':'https://www.thethinkingconservative.com/feed/','Worthy News':'https://www.worthynews.com/feed','CBN News':'https://www1.cbn.com/rss-cbn-articles-cbnnews.xml','Christian News Network':'https://christiannews.net/feed/','WND':'https://www.wnd.com/feed/','LifeSiteNews':'https://www.lifesitenews.com/feed/','Christianity Today':'https://www.christianitytoday.com/feed/','Daily Signal':'https://www.dailysignal.com/feed/','Christian Post':'https://www.christianpost.com/rss','Christian Today':'https://www.christiantoday.com/rss','Family Research Council':'https://www.frc.org/rss'}
           patterns={'outreach':r'volunteer|food bank|food drive|clothing drive|homeless shelter|street outreach|church outreach|community meal|soup kitchen|charity|donation drive|warming centre|warming center|rescue mission','israel':r'\bisrael\b|jerusalem|west bank|gaza|third temple|abraham accords','church':r'\bchurch\b|christian|pastor|persecution|apostasy|heresy|religious freedom','archaeology':r'archaeolog|dead sea scroll|ancient inscription|biblical artifact','prophecy':r'prophecy|prophetic|antichrist|anti-christ|end times|third temple|mark of the beast','windsor':r'windsor.{0,40}ontario|ontario.{0,40}windsor|essex county','ai':r'\bAI\b|artificial intelligence|chatgpt|large language model|machine learning','blinding':r'pharmaceutical|psychoactive|opioid|drug addiction|substance abuse|sorcery|witchcraft|occult|dark magic|hypnos|mind control|psychological manipulation|entertainment addiction|screen addiction|propaganda|deliberate deception'}
           categories={k:[] for k in patterns}; seen=set(); counts={}; candidates=[]; coverage={'full_text':0,'rss_only':0}
@@ -41,11 +45,12 @@ jobs:
                       if not key or key in seen: continue
                       seen.add(key)
                       meta=' '.join(clean(x.text) for x in i if x.tag.split('}')[-1] in ('description','encoded','category','summary'))
-                      candidates.append((title,link,source,i.findtext('pubDate'),meta))
+                      pics=[x.get('url') for x in i.iter() if x.tag.split('}')[-1] in ('thumbnail','content','enclosure') and x.get('url') and (x.tag.endswith('thumbnail') or x.get('medium')=='image' or (x.get('type') or '').startswith('image/'))]
+                      candidates.append((title,link,source,i.findtext('pubDate'),meta,pics[0] if pics else ''))
               except Exception as e: print(source,str(e))
           if not counts: raise RuntimeError('No feeds retrieved')
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-              for (title,link,source,date,meta),full in zip(candidates,pool.map(body,[x[1] for x in candidates])):
+              for (title,link,source,date,meta,rsspic),(full,pagepic) in zip(candidates,pool.map(body,[x[1] for x in candidates])):
                   coverage['full_text' if full else 'rss_only']+=1
                   for k,p in patterns.items():
                       headline=bool(re.search(p,title,re.I))
@@ -62,7 +67,7 @@ jobs:
                           if publisher or (israel_primary and not church_primary): continue
                           if not direct and not (metadata>=2 and article>=3 and re.search(r'church|christian|pastor|worship|gospel|faith',meta,re.I)): continue
                       if headline or metadata>=2 or article>=3 or (metadata and article):
-                          categories[k].append({'title':title,'url':link,'source':source,'date':date,'basis':'headline' if headline else 'article/RSS text'})
+                          categories[k].append({'title':title,'url':link,'source':source,'date':date,'image':(rsspic or pagepic) if urlparse(rsspic or pagepic).scheme in ('http','https') else '', 'basis':'headline' if headline else 'article/RSS text'})
           print('Text coverage',coverage)
           print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
           with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'counts':counts,'coverage':coverage},f)
