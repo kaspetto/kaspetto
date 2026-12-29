@@ -1,0 +1,22 @@
+#markers{z-index:2}
+#markers button[hidden]{display:none!important}
+#markers .pin-leaders{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible;fill:none;stroke:#007265;stroke-width:1.2}
+.verse-target{outline:2px solid #448f89;background:#dbece4;border-radius:3px}
+#symbol-large{width:min(85vw,660px)}
+#symbol-large svg{display:block;width:100%;height:auto}
+#reader .passage{padding:4px 0}
+#reader .passage p{padding:.12rem .2rem}
+#reader .passage p sup{margin-right:.35em}
+#reader .symbol{margin:.6rem 0;border:1px solid #b5a88a;border-radius:8px;padding:9px;background:#f3e9d5}
+#reader .symbol figure{margin:0;cursor:zoom-in}
+#reader .symbol figure svg{display:block;width:100%;height:auto;max-height:180px;border-radius:6px;background:#172e3e}
+#reader .symbol div{padding:.35rem}
+#reader .symbol a{font-weight:700}
+#reader .symbol figcaption,#reader .symbol p{padding:.15rem .3rem;font-size:.85rem}
+#reader nav{padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.3rem}
+#reader details{margin:.55rem 0}
+#reader details>summary{cursor:pointer}
+#reader .churches button,#reader #horses button,#reader .symbol button{padding:.35rem;font-size:.8rem}
+#reader #horses>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#reader #horses img{max-width:100%;height:auto;display:block}
+#reader .extra{border:1px solid #c5b794;border-radius:6px;padding:.45rem}

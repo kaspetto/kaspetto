@@ -110,3 +110,14 @@
 - Point 14: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Stefan_Lochner_-_The_Last_Judgment_-_WGA13345.jpg).
 - Point 19: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Engel_toont_Johannes_het_nieuwe_Jeruzalem_Illumina_mysertiorum_revelatio_%28titel_op_object%29_Emblemata_Novi_Testamenti_%28serietitel%29_Emblemata_Sacra_%C3%A8_praecipuis_utriusque_testamenti_historiis_concinnata_%28Nieuwe_Testamen%2C_BI-1919-77-99.jpg).
 - The Threefold Nature of Man, point 3: original vector with two lamps, drawn for the witness image in Romans 8:16. Replaces an illustration used earlier in The Jews.
+
+## The Book of Revelation
+- New, chart-specific vector illustrations replace duplicate point art at 1, 3–10, 19, 25, 29, 31–33, 45, and 47–55. They are symbolic study pieces, not crops of the historical plate. The other point illustrations are the distinct ChatGPT-generated artwork from the approved earlier edition.
+- All 55 point illustrations were inspected together; a crop-aware image comparison confirmed repeated artwork and recropped variants had been replaced. Supplemental editorial symbols and illustrations from the original study remain available.
+- The complete 1636 × 874 scan is the historical [alternate edition, PDF p. 291](https://www.jesusisprecious.org/books/clarence_larkin/dispensational_truth.pdf#page=291), used for the default plate and clean print. The sharper [CRC PDF p. 286](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=286) scan, 2139 × 1163, clips a small amount of the right edge, so it is supplied only in PDF Detail.
+## Rightly Dividing the Word of Truth
+
+- The complete 2018 × 908 original historical plate is used only as the chart and print scan ([Dispensational Truth, page 42](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=42)). No part of it or any other Larkin chart is used for lesson artwork.
+- The 35 retained pictures came from the existing study artwork bundles. Contact-sheet panels were extracted as individual images; those panels consist of illustrations, not original chart details. Retained pictures are compressed WebP. Captions in the chart identify them as study illustrations rather than literal photographs or biblical claims.
+- The 56 original vector replacements are independent symbolic renderings made for their respective lessons. They replace repeated art or inherited chart details and use no paid image generation.
+- All 91 art assets are loaded individually on demand. Each original historical point anchor is preserved; a short connector links any displaced numbered pin to its actual anchor. The source data includes all 91 repository lessons (147 unique KJV references), not the 89-point earlier standalone copy.
