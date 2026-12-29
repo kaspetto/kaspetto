@@ -71,3 +71,7 @@ Complete means published and verified on the deployed site against the full acce
 ## Dec. 29 expansion — 10 additional studies
 
 The original 28 studies are retained. This expansion adds 10 studies and 94 lessons to the gallery; see [chart and scan details](DEC-29-CHARTS.json) and [illustration credits](DEC-29-ARTWORK-SOURCES.json). The original Clarence Larkin collection is unchanged.
+
+## Final 24 expansion — Dec. 29, 2026
+
+The gallery now covers all 62 regular plates in the [Larkin Estate main catalogue](https://www.larkinestate.com/charts.html), without changing the legacy Clarence Larkin collection. This expansion adds 24 complete original charts and 152 KJV study points, for 727 total. The final batch's 143 refreshed illustrations include original modern depictions and public-domain images. [Final 24 chart scans and illustration credits](FINAL-24-SOURCES.json) are recorded separately from the KJV text and Larkin’s interpretation.
