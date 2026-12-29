@@ -30,3 +30,22 @@
 - Point 10: El Greco, [Pentecost](https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg), c. 1600, public domain.
 - Point 17: [The Feast of Tabernacles (Sukkot)](https://commons.wikimedia.org/wiki/File:The_feast_of_tabernacles_(Sukkot).jpg), historical depiction, public domain.
 - All other illustrations were carried forward after relevance and repetition checks. Complete historical plate: 2016 × 886, not used as lesson art.
+
+## The Two Comings
+
+- 13, “The throne”: original symbolic vector illustration of the royal throne and crown, recalling the throne of David promised in Luke 1:32.
+- 14, “The new earth and surrender of the kingdom”: original symbolic vector illustration of renewed creation, keyed to Revelation 21:1–5. These two illustrations replace art previously carried over from a Revelation study.
+- Other illustrations retain the supplied per-point captions, including public-domain Thomas Cole, Gustave Doré and Leonardo da Vinci works. All fourteen points were inspected for their subject and absence of chart crops.
+- The complete 1085 × 650 original plate is the highest-resolution full copy among the sources compared: legacy copy, 1000 × 587 historical PDF image, Blue Letter Bible preview and estate preview. The [historical plate reference](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=26) is p. 26, catalogue item 4.
+
+## The Mountain Peaks of Prophecy
+- Point 12: Antoine de Lonhy, [Christ in Majesty](https://www.getty.edu/art/collection/object/108J59), Getty Open Content (CC0), resized. Existing remaining illustrations reviewed for point relevance and uniqueness.
+- Highest complete historical plate used in the study and clean print: 2000 × 952.
+
+## The Spirit World
+- All 24 existing distinct images reviewed against their passages and for original plate crops. The theological map remains separate from Scripture and point illustrations.
+- Original complete plate is 2079 × 1131, with historical source link in the chart.
+
+## The Tabernacle
+- All 19 point illustrations were visually compared with the historical plate. They are separately illustrated scenes, not crops of the chart.
+- Complete historical print scan: 1658 × 930. The chart identifies the source and credits inherited illustrations.

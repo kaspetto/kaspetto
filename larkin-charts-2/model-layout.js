@@ -94,7 +94,7 @@ desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()})
     #switch-chart,.v2-home{font:inherit;background:#263643;color:#e1efff;border:1px solid #7893a5;border-radius:6px;padding:9px;max-width:min(34vw,290px)}
     .v2-home{text-decoration:none}
     #return-to-beginning[hidden]{display:none}
-    @media(max-width:620px){#v2-study-header{gap:6px;padding:6px 8px}#v2-study-header h1{flex-basis:100%;min-width:0}#switch-chart{max-width:47vw}#v2-study-header button,#switch-chart,.v2-home{font-size:12px;padding:7px}}
+    @media(max-width:620px){#v2-study-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px 8px}#v2-study-header h1{grid-column:1;grid-row:1;min-width:0}#v2-study-header:not(:has(#return-to-beginning:not([hidden]))) h1{grid-column:1/-1}#switch-chart{grid-column:1;grid-row:2;max-width:100%;justify-self:start}.v2-home{grid-column:2;grid-row:2;justify-self:end}#return-to-beginning{grid-column:2;grid-row:1;justify-self:end}#v2-study-header button,#switch-chart,.v2-home{font-size:12px;padding:7px}}
     @media print{#v2-study-header{display:none!important}}
   `;
   document.head.append(css);

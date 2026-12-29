@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="t"><title id="t">A symbolic throne of the promised king</title>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#48556a"/><stop offset="1" stop-color="#191b2b"/></linearGradient><linearGradient id="m"><stop stop-color="#946039"/><stop offset=".5" stop-color="#f5cd80"/><stop offset="1" stop-color="#ab743e"/></linearGradient><radialGradient id="h"><stop stop-color="#fff1ae" stop-opacity=".95"/><stop offset="1" stop-color="#edb75b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="620" fill="url(#g)"/><circle cx="500" cy="185" r="237" fill="url(#h)"/>
+<g fill="none" stroke="#fac880" stroke-width="3" opacity=".32"><path d="M500 70 239 570m261-500 261 500m-261-500-179 496m179-496 179 496m-179-496-67 490m67-490 67 490"/></g>
+<g fill="#2b2c3c" stroke="#ab8054" stroke-width="4"><path d="M90 498V166q0-78 76-102 76 24 76 102v332Z"/><path d="M758 498V166q0-78 76-102 76 24 76 102v332Z"/></g>
+<g stroke="#d19c5f" stroke-width="4" opacity=".58"><path d="M125 498V175q0-50 41-77 41 27 41 77v323m586 0V175q0-50 41-77 41 27 41 77v323" fill="none"/></g>
+<path d="M0 508h1000v112H0z" fill="#261e32"/><path d="M140 589h720M240 544h520" stroke="#a17658" stroke-width="2"/>
+<path d="M272 524H728v31H272zM315 485H685v39H315zM356 453H644v32H356z" fill="url(#m)" stroke="#70432a" stroke-width="3"/>
+<path d="M391 454V186q0-81 109-119 109 38 109 119v268z" fill="url(#m)" stroke="#69422f" stroke-width="4"/>
+<path d="M415 348V190q0-62 85-96 85 34 85 96v158" fill="#723849" stroke="#e4ab63" stroke-width="4"/>
+<path d="M433 245v82m134-82v82M495 167q-15 23 5 41 20-18 5-41m-23 73q17 14 36 0m-41 24q24 22 47 0m-39 38q14 13 29 0" fill="none" stroke="#d98c74" stroke-width="3" opacity=".7"/>
+<path d="M389 342h222l29 38-29 20H389l-29-20Z" fill="#924b63" stroke="#e6ac66" stroke-width="4"/>
+<path d="M368 320h24v105h-24zm240 0h24v105h-24zm-229 96h24v50h-24zm218 0h24v50h-24z" fill="url(#m)" stroke="#78482f" stroke-width="3"/>
+<path d="M459 360l-7-30 26 15 22-27 22 27 26-15-7 30z" fill="url(#m)" stroke="#68442d" stroke-width="3"/>
+<path d="M460 361h80v10h-80z" fill="#efb86f" stroke="#68442d" stroke-width="3"/>
+<g fill="#f2bc72" opacity=".84"><circle cx="454" cy="329" r="5"/><circle cx="500" cy="319" r="6"/><circle cx="547" cy="329" r="5"/></g>
+</svg>

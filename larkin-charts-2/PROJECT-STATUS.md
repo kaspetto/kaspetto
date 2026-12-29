@@ -12,26 +12,26 @@ Complete means published and verified on the deployed site against the full acce
 | 28 | The Ages as Viewed from Different Standpoints | — | Outstanding | `../next-10/?embed=1#19` |
 | 12 | The Book of Revelation | — | Outstanding | `updated-revelation.html` |
 | 5 | The Church | church.html | Verified live — 20 lessons and navigation | `Larkin-The-Church.html` |
-| 9 | The Feasts of the Lord | feasts.html | Local verification passed for 17 lessons; live check pending | `Larkin-The-Feasts-of-the-Lord.html` |
+| 9 | The Feasts of the Lord | feasts.html | Verified live — 17 lessons and navigation | `Larkin-The-Feasts-of-the-Lord.html` |
 | 24 | The Four Gospels | — | Outstanding | `../next-10/?embed=1#13` |
-| 4 | The Gentile Nations | gentile-nations.html | Local verification passed for 19 lessons; live check pending | `Larkin-The-Gentile-Nations.html` |
+| 4 | The Gentile Nations | gentile-nations.html | Verified live — 19 lessons and navigation | `Larkin-The-Gentile-Nations.html` |
 | 14 | The Greater Life and Work of Christ | — | Outstanding | `updated-life-of-christ.html` |
 | 26 | The Holy City | — | Outstanding | `../next-10/?embed=1#17` |
 | 13 | The Jews | — | Outstanding | `updated-the-jews.html` |
 | 15 | The Judgment of Reward | — | Outstanding | `updated-judgment-of-reward.html` |
 | 21 | The Kingdom of God and the Kingdom of Heaven | — | Outstanding | `../next-10/?embed=1#7` |
-| 3 | The Mountain Peaks of Prophecy | — | Outstanding | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
+| 3 | The Mountain Peaks of Prophecy | mountain-peaks.html | Local verification passed for 16 lessons; live check pending | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
 | 18 | The Resurrections and Judgments | — | Outstanding | `updated-resurrections.html` |
 | 19 | The Royal Grant to Abraham | — | Outstanding | `../next-10/?embed=1#4` |
 | 8 | The Seven Churches | seven-churches.html | Verified live — 9 lessons and navigation | `Larkin-The-Seven-Churches.html` |
 | 2 | The Seven Thousand Years of Human History | — | Outstanding | `Larkin-The-Seven-Thousand-Years-of-Human-History.html` |
 | 27 | The Signs of the Times | — | Outstanding | `../next-10/?embed=1#18` |
-| 6 | The Spirit World | — | Outstanding | `Larkin-The-Spirit-World.html` |
-| 10 | The Tabernacle | — | Outstanding | `Larkin-The-Tabernacle.html` |
+| 6 | The Spirit World | spirit-world.html | Local verification passed for 24 lessons; live check pending | `Larkin-The-Spirit-World.html` |
+| 10 | The Tabernacle | tabernacle.html | Local verification passed for 19 lessons; live check pending | `Larkin-The-Tabernacle.html` |
 | 25 | The Three Stages of the Earth | — | Outstanding | `../next-10/?embed=1#16` |
 | 23 | The Three Tabernacles | — | Outstanding | `../next-10/?embed=1#9` |
 | 22 | The Threefold Nature of Man | — | Outstanding | `../next-10/?embed=1#8` |
-| 1 | The Two Comings | — | Outstanding | `Larkin-The-Two-Comings.html` |
+| 1 | The Two Comings | two-comings.html | Local verification passed for 14 lessons; live check pending | `Larkin-The-Two-Comings.html` |
 
 ## Latest verification
 
@@ -45,3 +45,7 @@ Complete means published and verified on the deployed site against the full acce
 
 - 5 of 28 verified live. Daniel’s Seventy Weeks (12), The Church (20) and The Seven Churches (9) passed their deployed desktop and mobile suite; the release added 41 study points. Across these three, all 456 KJV verse instances matched their stated ranges.
 - Original collection left unchanged. Next wave: The Gentile Nations and The Feasts of the Lord passed local QA; The Two Comings and The Mountain Peaks of Prophecy are in development.
+
+## Third release verification
+- 7 of 28 verified live. The Gentile Nations (19 lessons, 226 KJV verse instances) and The Feasts of the Lord (17 lessons, 208 KJV verse instances) passed deployed desktop and mobile tests.
+- Four additional local-tested studies are in the next release batch. The original chart collection remains unchanged.
