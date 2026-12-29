@@ -67,3 +67,7 @@ Complete means published and verified on the deployed site against the full acce
 - **28 of 28 charts live and verified** at https://kaspetto.github.io/kaspetto/larkin-charts-2/.
 - Verified every gallery link and thumbnail, then all **481 lessons** across the deployed collection at 1360px and 390px. The final two charts also passed their dedicated navigation, artwork, print, pan and pinch suites. Word of Truth preserves 91 study points; Revelation preserves 55 and its supplemental studies.
 - Final chart release commit: `5c379be5767e4634f0b5ecaa7ee5091d7dc2ef8f`. The original `clarence-larkin/` repository subtree was unchanged throughout.
+
+## Dec. 29 expansion — 10 additional studies
+
+The original 28 studies are retained. This expansion adds 10 studies and 94 lessons to the gallery; see [chart and scan details](DEC-29-CHARTS.json) and [illustration credits](DEC-29-ARTWORK-SOURCES.json). The original Clarence Larkin collection is unchanged.
