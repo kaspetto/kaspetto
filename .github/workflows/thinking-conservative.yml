@@ -68,9 +68,16 @@ jobs:
                           if not direct and not (metadata>=2 and article>=3 and re.search(r'church|christian|pastor|worship|gospel|faith',meta,re.I)): continue
                       if headline or metadata>=2 or article>=3 or (metadata and article):
                           categories[k].append({'title':title,'url':link,'source':source,'date':date,'image':(rsspic or pagepic) if urlparse(rsspic or pagepic).scheme in ('http','https') else '', 'basis':'headline' if headline else 'article/RSS text'})
+          # Backfill manually curated articles as well as RSS entries.
+          page=lh.parse('news/index.html')
+          links=list(dict.fromkeys(page.xpath('//section[@id]//article/a/@href')))
+          links=[u for u in links if u.startswith(('https://','http://'))]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              static_images={u:pic for u,(_,pic) in zip(links,pool.map(body,links)) if pic}
+          print('Thumbnail coverage', {k:sum(bool(x.get('image')) for x in v) for k,v in categories.items()}, 'curated',len(static_images),'of',len(links))
           print('Text coverage',coverage)
           print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
-          with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'counts':counts,'coverage':coverage},f)
+          with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'counts':counts,'coverage':coverage,'static_images':static_images},f)
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
