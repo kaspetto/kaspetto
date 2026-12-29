@@ -20,18 +20,18 @@ Complete means published and verified on the deployed site against the full acce
 | 13 | The Jews | — | Outstanding | `updated-the-jews.html` |
 | 15 | The Judgment of Reward | — | Outstanding | `updated-judgment-of-reward.html` |
 | 21 | The Kingdom of God and the Kingdom of Heaven | — | Outstanding | `../next-10/?embed=1#7` |
-| 3 | The Mountain Peaks of Prophecy | mountain-peaks.html | Local verification passed for 16 lessons; live check pending | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
+| 3 | The Mountain Peaks of Prophecy | mountain-peaks.html | Verified live — 16 lessons and navigation | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
 | 18 | The Resurrections and Judgments | — | Outstanding | `updated-resurrections.html` |
 | 19 | The Royal Grant to Abraham | — | Outstanding | `../next-10/?embed=1#4` |
 | 8 | The Seven Churches | seven-churches.html | Verified live — 9 lessons and navigation | `Larkin-The-Seven-Churches.html` |
 | 2 | The Seven Thousand Years of Human History | — | Outstanding | `Larkin-The-Seven-Thousand-Years-of-Human-History.html` |
 | 27 | The Signs of the Times | — | Outstanding | `../next-10/?embed=1#18` |
-| 6 | The Spirit World | spirit-world.html | Local verification passed for 24 lessons; live check pending | `Larkin-The-Spirit-World.html` |
-| 10 | The Tabernacle | tabernacle.html | Local verification passed for 19 lessons; live check pending | `Larkin-The-Tabernacle.html` |
+| 6 | The Spirit World | spirit-world.html | Verified live — 24 lessons and navigation | `Larkin-The-Spirit-World.html` |
+| 10 | The Tabernacle | tabernacle.html | Verified live — 19 lessons and navigation | `Larkin-The-Tabernacle.html` |
 | 25 | The Three Stages of the Earth | — | Outstanding | `../next-10/?embed=1#16` |
 | 23 | The Three Tabernacles | — | Outstanding | `../next-10/?embed=1#9` |
 | 22 | The Threefold Nature of Man | — | Outstanding | `../next-10/?embed=1#8` |
-| 1 | The Two Comings | two-comings.html | Local verification passed for 14 lessons; live check pending | `Larkin-The-Two-Comings.html` |
+| 1 | The Two Comings | two-comings.html | Verified live — 14 lessons and navigation | `Larkin-The-Two-Comings.html` |
 
 ## Latest verification
 
@@ -49,3 +49,7 @@ Complete means published and verified on the deployed site against the full acce
 ## Third release verification
 - 7 of 28 verified live. The Gentile Nations (19 lessons, 226 KJV verse instances) and The Feasts of the Lord (17 lessons, 208 KJV verse instances) passed deployed desktop and mobile tests.
 - Four additional local-tested studies are in the next release batch. The original chart collection remains unchanged.
+
+## Fourth release verification
+- 11 of 28 verified live. The Two Comings (14), Mountain Peaks of Prophecy (16), The Spirit World (24) and The Tabernacle (19) passed the deployed desktop and mobile test suites. This batch added 73 lessons; all 19 Tabernacle images were visually checked against the original chart, with no plate crops used as illustrations.
+- Next wave: Seven Thousand Years of Human History and The Judgment of Reward passed local QA. The Jews and The Resurrections and Judgments are in progress; they require additional original or appropriately licensed alternatives for repeated art.
