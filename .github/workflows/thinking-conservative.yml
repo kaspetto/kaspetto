@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '17 0 * * *'
   workflow_dispatch:
+concurrency:
+  group: news-feed-refresh
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -20,13 +23,46 @@ jobs:
           from urllib.parse import urljoin, urlparse
           from lxml import html as lh
           def clean(s): return html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))
+          def valid_pic(value, base):
+              if not isinstance(value,str): return ''
+              value=urljoin(base,value.strip())
+              if urlparse(value).scheme not in ('http','https'): return ''
+              if re.search(r'(?i)(favicon|tracking.pixel|spacer\.gif|blank\.gif|/logo[_.-])',value): return ''
+              return value
+          def embedded_pic(markup,base):
+              try:
+                  doc=lh.fragment_fromstring(markup or '',create_parent=True)
+                  return next((v for x in doc.xpath('//img/@data-src | //img/@src') if (v:=valid_pic(x,base))), '')
+              except Exception: return ''
           def body(link):
               try:
                   req=urllib.request.Request(link,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
-                  with urllib.request.urlopen(req,timeout=12) as r: raw=r.read(2000000)
+                  with urllib.request.urlopen(req,timeout=12) as r: raw=r.read(2000000); base=r.geturl()
                   doc=lh.fromstring(raw)
-                  pics=doc.xpath('//meta[@property="og:image"]/@content | //meta[@name="twitter:image"]/@content')
-                  return (trafilatura.extract(raw,include_comments=False,include_tables=False) or '',urljoin(link,pics[0]) if pics else '')
+                  pics=doc.xpath('//meta[@property="og:image:secure_url"]/@content | //meta[@property="og:image"]/@content | //meta[@name="twitter:image"]/@content | //meta[@name="twitter:image:src"]/@content | //link[@rel="image_src"]/@href | //meta[@itemprop="image"]/@content')
+                  photo=next((v for x in pics if (v:=valid_pic(x,base))), '')
+                  if not photo:
+                      for script in doc.xpath('//script[@type="application/ld+json"]/text()'):
+                          try:
+                              def json_images(node):
+                                  if isinstance(node,list):
+                                      for x in node: yield from json_images(x)
+                                  elif isinstance(node,dict):
+                                      typ=node.get('@type',[])
+                                      if isinstance(typ,str): typ=[typ]
+                                      if any(t in ('Article','NewsArticle','BlogPosting','VideoObject','ReportageNewsArticle','WebPage') for t in typ):
+                                          v=node.get('image') or node.get('thumbnailUrl') or []
+                                          for x in (v if isinstance(v,list) else [v]):
+                                              yield x.get('url') or x.get('contentUrl') if isinstance(x,dict) else x
+                                      if '@graph' in node: yield from json_images(node['@graph'])
+                              photo=next((v for x in json_images(json.loads(script)) if (v:=valid_pic(x,base))), '')
+                              if photo: break
+                          except Exception: pass
+                  if not photo:
+                      photo=next((v for x in doc.xpath('//article//img/@data-src | //article//img/@src | //main//figure//img/@src') if (v:=valid_pic(x,base))), '')
+                  try: full=trafilatura.extract(raw,include_comments=False,include_tables=False) or ''
+                  except Exception: full=''
+                  return full,photo
               except Exception: return ('','')
           feeds={'Windsor Star':'https://windsorstar.com/feed/','WindsoriteDOTca':'https://windsorite.ca/feed/','Windsor News Today':'https://windsornewstoday.ca/feed','AM800 CKLW':'https://www.iheartradio.ca/am800/news/rss','CTV Windsor':'https://windsor.ctvnews.ca/rss/ctv-news-windsor-1.822299','City of Windsor':'https://www.citywindsor.ca/newsroom/rss','Windsor Police':'https://windsorpolice.ca/feed/','Windsor-Essex Health Unit':'https://www.wechu.org/rss.xml','Invest WindsorEssex':'https://www.investwindsoressex.com/feed/','Thinking Conservative':'https://www.thethinkingconservative.com/feed/','Worthy News':'https://www.worthynews.com/feed','CBN News':'https://www1.cbn.com/rss-cbn-articles-cbnnews.xml','Christian News Network':'https://christiannews.net/feed/','WND':'https://www.wnd.com/feed/','LifeSiteNews':'https://www.lifesitenews.com/feed/','Christianity Today':'https://www.christianitytoday.com/feed/','Daily Signal':'https://www.dailysignal.com/feed/','Christian Post':'https://www.christianpost.com/rss','Christian Today':'https://www.christiantoday.com/rss','Family Research Council':'https://www.frc.org/rss'}
           patterns={'outreach':r'volunteer|food bank|food drive|clothing drive|homeless shelter|street outreach|church outreach|community meal|soup kitchen|charity|donation drive|warming centre|warming center|rescue mission','israel':r'\bisrael\b|jerusalem|west bank|gaza|third temple|abraham accords','church':r'\bchurch\b|christian|pastor|persecution|apostasy|heresy|religious freedom','archaeology':r'archaeolog|dead sea scroll|ancient inscription|biblical artifact','prophecy':r'prophecy|prophetic|antichrist|anti-christ|end times|third temple|mark of the beast','windsor':r'windsor.{0,40}ontario|ontario.{0,40}windsor|essex county','ai':r'\bAI\b|artificial intelligence|chatgpt|large language model|machine learning','blinding':r'pharmaceutical|psychoactive|opioid|drug addiction|substance abuse|sorcery|witchcraft|occult|dark magic|hypnos|mind control|psychological manipulation|entertainment addiction|screen addiction|propaganda|deliberate deception'}
@@ -46,7 +82,7 @@ jobs:
                       seen.add(key)
                       meta=' '.join(clean(x.text) for x in i if x.tag.split('}')[-1] in ('description','encoded','category','summary'))
                       pics=[x.get('url') for x in i.iter() if x.tag.split('}')[-1] in ('thumbnail','content','enclosure') and x.get('url') and (x.tag.endswith('thumbnail') or x.get('medium')=='image' or (x.get('type') or '').startswith('image/'))]
-                      candidates.append((title,link,source,i.findtext('pubDate'),meta,pics[0] if pics else ''))
+                      candidates.append((title,link,source,i.findtext('pubDate'),meta,next((v for x in pics if (v:=valid_pic(x,link))), '') or next((v for x in i if x.tag.split('}')[-1] in ('description','encoded','summary') and (v:=embedded_pic(x.text,link))), '')))
               except Exception as e: print(source,str(e))
           if not counts: raise RuntimeError('No feeds retrieved')
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
@@ -68,12 +104,24 @@ jobs:
                           if not direct and not (metadata>=2 and article>=3 and re.search(r'church|christian|pastor|worship|gospel|faith',meta,re.I)): continue
                       if headline or metadata>=2 or article>=3 or (metadata and article):
                           categories[k].append({'title':title,'url':link,'source':source,'date':date,'image':(rsspic or pagepic) if urlparse(rsspic or pagepic).scheme in ('http','https') else '', 'basis':'headline' if headline else 'article/RSS text'})
+          # Preserve previously retrieved publisher images when a temporary source failure occurs.
+          try:
+              with open('news/categorized-news.json') as f: previous=json.load(f)
+          except Exception: previous={}
+          cached=dict(previous.get('static_images',{}))
+          for rows in previous.get('categories',{}).values():
+              for row in rows:
+                  if row.get('image'): cached[row['url']]=row['image']
+          for rows in categories.values():
+              for row in rows:
+                  row['image']=row.get('image') or cached.get(row['url'],'')
           # Backfill manually curated articles as well as RSS entries.
           page=lh.parse('news/index.html')
           links=list(dict.fromkeys(page.xpath('//section[@id]//article/a/@href')))
           links=[u for u in links if u.startswith(('https://','http://'))]
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               static_images={u:pic for u,(_,pic) in zip(links,pool.map(body,links)) if pic}
+          static_images={u:static_images.get(u) or cached.get(u,'') for u in links if static_images.get(u) or cached.get(u)}
           print('Thumbnail coverage', {k:sum(bool(x.get('image')) for x in v) for k,v in categories.items()}, 'curated',len(static_images),'of',len(links))
           print('Text coverage',coverage)
           print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
@@ -81,6 +129,16 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add news/categorized-news.json
-          git diff --cached --quiet || git commit -m 'Refresh categorized news feeds'
-          git push
+          # Refresh only our output on top of the current branch. Never force push.
+          cp news/categorized-news.json "$RUNNER_TEMP/categorized-news.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/categorized-news.json" news/categorized-news.json
+            git add news/categorized-news.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh categorized news feeds with publisher thumbnails'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
