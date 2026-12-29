@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">A covenant with many</title><desc id="desc">Symbolic illustration of a formal agreement: three clay seals lie on a written scroll between two lamps.</desc>
+<defs><linearGradient id="bg" x2="0" y2="100%"><stop stop-color="#151824"/><stop offset="1" stop-color="#402524"/></linearGradient><linearGradient id="paper" x2="0" y2="100%"><stop stop-color="#f6d59b"/><stop offset="1" stop-color="#c99559"/></linearGradient><radialGradient id="light"><stop stop-color="#ffd386" stop-opacity=".6"/><stop offset="1" stop-color="#c67844" stop-opacity="0"/></radialGradient><pattern id="ink" width="177" height="23" patternUnits="userSpaceOnUse"><path d="M0 13h44m11 0h31m12 0h54m12 0h13" stroke="#65402c" stroke-width="3" stroke-linecap="round"/></pattern></defs>
+<path fill="url(#bg)" d="M0 0h960v640H0z"/><path d="M0 455h960v185H0z" fill="#33201b"/><path d="M0 470h960m-960 58h960m-960 65h960" stroke="#774936" stroke-width="3" opacity=".5"/>
+<path d="M280 391V211q0-104 200-148 200 44 200 148v180Z" fill="none" stroke="#ad7450" stroke-width="3" opacity=".38"/><path d="M304 391V214q0-89 176-131 176 42 176 131v177Z" fill="none" stroke="#ad7450" opacity=".38"/><path d="M480 83v149m-176-13h352" stroke="#ad7450" opacity=".38"/>
+<circle cx="151" cy="314" r="166" fill="url(#light)"/><circle cx="810" cy="314" r="166" fill="url(#light)"/>
+<g transform="translate(156 331)"><path d="M-17-32c7-11 14-17 16-35 15 15 25 35 11 47-16 10-34 1-27-12Z" fill="#ffc473"/><path d="M-6-26c8-12 7-14 9-21 8 12 9 25 3 30Z" fill="#fff0b4"/><path d="M-44 10q9 32 54 32t51-32L28-5-27-6Z" fill="#9d6949" stroke="#d99e69" stroke-width="2"/><ellipse cy="9" rx="44" ry="10" fill="#704535"/><path d="M-25 42q-6 14-29 17h110q-29-9-35-19" fill="#6d4538"/></g>
+<g transform="translate(805 331) scale(-1 1)"><path d="M-17-32c7-11 14-17 16-35 15 15 25 35 11 47-16 10-34 1-27-12Z" fill="#ffc473"/><path d="M-6-26c8-12 7-14 9-21 8 12 9 25 3 30Z" fill="#fff0b4"/><path d="M-44 10q9 32 54 32t51-32L28-5-27-6Z" fill="#9d6949" stroke="#d99e69" stroke-width="2"/><ellipse cy="9" rx="44" ry="10" fill="#704535"/><path d="M-25 42q-6 14-29 17h110q-29-9-35-19" fill="#6d4538"/></g>
+<ellipse cx="487" cy="505" rx="322" ry="34" fill="#221918" opacity=".75"/>
+<path d="M288 255q47 21 91 12l290-19-36 70 57 142q-31 30-97 33l-383 9 52-102-5-100Z" fill="url(#paper)" stroke="#815331" stroke-width="4" stroke-linejoin="round"/>
+<path d="M288 255q-35-8-48 20-13 25 19 39l45 4-23-18 34-30m356-22q34-6 42 16 10 29-28 35l-41 2 28-19-21-18" fill="#a77343" stroke="#815331" stroke-width="3"/>
+<path d="m320 303 294-10-21 101-318 16Z" fill="url(#ink)" opacity=".83"/>
+<path d="M426 442q24-19 52 9l21 28m30-47q18-14 45 15l22 29m-239-37q-17-9-22 10l-12 39" fill="none" stroke="#7d5037" stroke-width="4"/>
+<g fill="#a4503f" stroke="#71352d" stroke-width="4"><circle cx="327" cy="483" r="27"/><circle cx="504" cy="481" r="31"/><circle cx="601" cy="477" r="26"/></g><g fill="none" stroke="#e39468" stroke-width="2"><path d="M327 467v32m-14-16h28m-23-10 18 20m0-20-18 20"/><path d="M493 482l11-15 14 15-14 14Z"/><path d="m587 479 14-11 13 11-13 9Z"/></g>
+<path d="M211 511q17-18 47-19l381-12q35-1 47-20" fill="none" stroke="#f0c889" opacity=".7" stroke-width="2"/>
+</svg>

@@ -6,12 +6,12 @@ Complete means published and verified on the deployed site against the full acce
 |---|---|---|---|---|
 | 7 | Antichrist and the Times of the Gentiles | antichrist.html | Verified live — 26 lessons, all illustrations and navigation | `Larkin-Antichrist-and-the-Times-of-the-Gentiles.html` |
 | 16 | Daniel and Revelation Compared | daniel-revelation.html | Verified live — approved template, 12 lessons and navigation | `updated-compared.html` |
-| 17 | Daniel’s Seventy Weeks | Draft | In progress — 12 existing lessons staged; replace two shared images and review Mount of Olives art | `updated-weeks.html` |
+| 17 | Daniel’s Seventy Weeks | daniels-seventy-weeks.html | Local verification passed for 12 lessons; live check pending | `updated-weeks.html` |
 | 20 | Map of the Old Roman Empire | — | Outstanding | `../next-10/?embed=1#6` |
 | 11 | Rightly Dividing the Word of Truth | — | Outstanding | `updated-word-of-truth.html` |
 | 28 | The Ages as Viewed from Different Standpoints | — | Outstanding | `../next-10/?embed=1#19` |
 | 12 | The Book of Revelation | — | Outstanding | `updated-revelation.html` |
-| 5 | The Church | — | Outstanding | `Larkin-The-Church.html` |
+| 5 | The Church | church.html | Local verification passed for 20 lessons; live check pending | `Larkin-The-Church.html` |
 | 9 | The Feasts of the Lord | — | Outstanding | `Larkin-The-Feasts-of-the-Lord.html` |
 | 24 | The Four Gospels | — | Outstanding | `../next-10/?embed=1#13` |
 | 4 | The Gentile Nations | — | Outstanding | `Larkin-The-Gentile-Nations.html` |
@@ -23,7 +23,7 @@ Complete means published and verified on the deployed site against the full acce
 | 3 | The Mountain Peaks of Prophecy | — | Outstanding | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
 | 18 | The Resurrections and Judgments | — | Outstanding | `updated-resurrections.html` |
 | 19 | The Royal Grant to Abraham | — | Outstanding | `../next-10/?embed=1#4` |
-| 8 | The Seven Churches | — | Outstanding | `Larkin-The-Seven-Churches.html` |
+| 8 | The Seven Churches | seven-churches.html | Local verification passed for 9 lessons; live check pending | `Larkin-The-Seven-Churches.html` |
 | 2 | The Seven Thousand Years of Human History | — | Outstanding | `Larkin-The-Seven-Thousand-Years-of-Human-History.html` |
 | 27 | The Signs of the Times | — | Outstanding | `../next-10/?embed=1#18` |
 | 6 | The Spirit World | — | Outstanding | `Larkin-The-Spirit-World.html` |

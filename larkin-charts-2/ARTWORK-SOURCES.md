@@ -7,3 +7,17 @@
 - Point 25: original vector study illustration, drawn for Daniel 2:34–35, 44–45; both the stone striking the statue and the mountain are visible. No part of a Larkin scan was used.
 - Other points retain the existing distinct images from the prior study, reviewed as a contact sheet. Prior credited historical works and original illustrations retain their point captions.
 - Complete plate: Clarence Larkin, *Dispensational Truth*, [PDF p. 262](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=262), reproduced at 2022 × 914. The plate is for the chart and print only, never a point illustration.
+### Daniel’s Seventy Weeks
+
+- 5, “Messiah the Prince”: James Tissot, *The Procession in the Streets of Jerusalem*, 1886–1894, Brooklyn Museum; [public-domain image](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Procession_in_the_Streets_of_Jerusalem_(Le_cort%C3%A8ge_dans_les_rues_de_J%C3%A9rusalem)_-_James_Tissot.jpg).
+- 10, “A covenant with many”: original symbolic vector illustration made for this study; scroll and three clay seals, not a historical reconstruction.
+- 12, “The Lord comes”: *Mt. of Olives, Jerusalem*, American Colony Photo Department or Matson Photo Service, [Library of Congress LC-DIG-matpc-04923](https://www.loc.gov/pictures/item/2019697333/); no known restrictions on publication. This shows the physical setting of Zechariah 14:3–5, not a depiction of a future event.
+- Remaining illustrations are retained from the previously compiled chart after point relevance review.
+
+## The Seven Churches
+- Point 9: [Baptistry at Philippi](https://commons.wikimedia.org/wiki/File:BaptistryAtPhilippi.JPG), Ian W. Scott, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized. The photograph is of a modern outdoor chapel near the traditional baptism site, a geographic context for the Acts 16 lesson.
+- Points 1–8: original relevant artwork from the Revelation teaching materials, distinct within Larkin Charts 2. Reserve these art assets for this title during future Revelation rebuild.
+- Complete original plate: Clarence Larkin, *Dispensational Truth* [PDF p. 289](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=289), 1000 × 594; sharper than the compared 600 × 350 publisher preview and alternate 975 × 561 scan.
+
+## The Church
+- Complete clean original plate is 2024 × 890; the source link and per-point artwork credits are in the study. All twenty carried-forward images were visually reviewed and checked for duplicates against other V2 studies in the batch.
