@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title">
+<title id="title">Two lamps joined by one light, symbolizing the Spirit bearing witness with our spirit</title>
+<defs><radialGradient id="bg"><stop stop-color="#58465a"/><stop offset="1" stop-color="#172a3a"/></radialGradient><linearGradient id="glaze"><stop stop-color="#693f35"/><stop offset=".6" stop-color="#ca8c64"/><stop offset="1" stop-color="#734f49"/></linearGradient><radialGradient id="light"><stop stop-color="#fff7b7" stop-opacity=".6"/><stop offset="1" stop-color="#ffd478" stop-opacity="0"/></radialGradient></defs>
+<rect width="840" height="480" fill="url(#bg)"/><ellipse cx="420" cy="246" rx="284" ry="185" fill="url(#light)"/>
+<path d="M115 373Q420 341 725 373" fill="none" stroke="#b39786" opacity=".55" stroke-width="3"/>
+<g fill="url(#glaze)" stroke="#4b2c36" stroke-width="4"><path d="M174 330q55-25 103-25 43 1 65 29l51 10-74 24-125-2z"/><path d="M447 344l51-10q22-28 65-29 48 0 103 25l-20 36-125 2z"/></g>
+<g fill="none" stroke="#e0ad7f" stroke-width="4"><path d="M202 346q60-21 125-4m187 0q65-17 125 4"/><path d="M202 359q57-19 109-10m219 0q54-9 108 10"/></g>
+<path d="M276 301c-31-23-19-51 7-94-4 38 34 42 18 72-5 10-13 18-25 22Z" fill="#ffd477"/><path d="M557 301c-25-13-34-33-20-56 11-17 21-43 22-79 18 34 47 75 26 108-6 12-16 21-28 27Z" fill="#fff1a4"/>
+<g fill="#fff9de"><path d="M278 302c-13-14-11-30 2-50-1 18 14 22 9 35-2 7-6 12-11 15Z"/><path d="M556 299c-11-16-9-29 1-51 10 15 14 38-1 51Z"/></g>
+<g fill="none" stroke-linecap="round"><path d="M294 229C356 163 467 161 546 194" stroke="#ffe7a5" stroke-width="3"/><path d="M301 213c68-60 164-69 237-39m-226 60c66-43 140-48 212-26" stroke="#f4c680" stroke-width="2" stroke-dasharray="4 10"/></g>
+<rect x="16" y="16" width="808" height="448" fill="none" stroke="#cfac87" stroke-opacity=".65" stroke-width="2"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="t">
+<title id="t">The earth and its works revealed by fire, a symbolic illustration of Second Peter chapter three</title>
+<defs><radialGradient id="s"><stop stop-color="#754b55"/><stop offset="1" stop-color="#152232"/></radialGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="#fff0a6"/><stop offset=".55" stop-color="#ea9868"/><stop offset="1" stop-color="#913647"/></linearGradient><clipPath id="c"><circle cx="460" cy="319" r="168"/></clipPath></defs>
+<rect width="900" height="530" fill="url(#s)"/><g fill="#ffe8b4"><circle cx="111" cy="75" r="3"/><circle cx="205" cy="144" r="2"/><circle cx="766" cy="88" r="3"/><circle cx="695" cy="161" r="2"/><circle cx="822" cy="190" r="2"/><circle cx="115" cy="242" r="2"/></g>
+<circle cx="460" cy="319" r="181" fill="#b97369" opacity=".52"/><circle cx="460" cy="319" r="168" fill="#2c4c66" stroke="#f6b78b" stroke-width="4"/>
+<g clip-path="url(#c)"><path d="m351 196 31-16 38 26 40 0 22 26-26 28-33 12 1 30-39-9-17-29-23-15-33-2 1-24Z M490 345l36-31 49 13 36 37-26 45-52 36-33-20-27-10 6-38z" fill="#80946c"/><path d="M295 390q65-9 108-43-19 46-45 61 58-2 114-45-8 43-50 77 95-14 159-94 8 50-36 87 52-14 92-71l11 143H281z" fill="url(#f)"/><path d="m460 278 12 48 23-9-10 45m-92-44 21 22-16 35m102-144-14 47 30 11 7 45" fill="none" stroke="#fde199" stroke-width="5"/></g>
+<g fill="none" stroke-linecap="round" stroke="#facb89"><path d="M230 196q75-38 124-31M594 137q43 7 81 39M190 301q45-36 89-39M635 286q69-39 108-38" opacity=".6" stroke-width="3"/><path d="m213 104 37 22M692 64l-29 29M773 274l-42 14m-560 51-35 16" stroke-width="5"/></g>
+<rect x="14" y="14" width="872" height="502" fill="none" stroke="#d9b381" stroke-opacity=".65" stroke-width="2"/>
+</svg>

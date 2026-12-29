@@ -88,3 +88,25 @@
 - Old Roman Empire, *Dispensational Truth* p. 164, 1200 × 760; geographic markers were recalibrated on the complete plate.
 - Three Tabernacles, *Dispensational Truth* p. 229, 1000 × 590; Holy City p. 332, 1000 × 574. Both original plates are distinct from the independently illustrated lesson art.
 - The Four Gospels, *Dispensational Truth*, alternate facsimile p. 288, 1000 × 566. Used the complete historical scan rather than a sharper version cut off at the right. All seven relevant illustrations were retained from the previous study after review.
+
+## The Signs of the Times
+- Points 1–8 retain distinct subject-specific illustrations from the previous study. The images were visually reviewed, compared for duplicates against the other current/staged raster illustrations, and are not crops of the plate.
+- Complete historical plate: Clarence Larkin, *Dispensational Truth*, [PDF p. 391](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=391), 2139 × 1283. Cross-checked against the lower-resolution 1200 × 716 variant; all chart content and the frame are present in both, with a narrower outer right margin on the sharper copy. Only the source image is printed.
+
+## Later historical plates
+- The Kingdom of God and the Kingdom of Heaven: *Dispensational Truth* p. 195, 1000 × 566.
+- The Three Stages of the Earth: *Dispensational Truth* p. 323, 1000 × 567.
+- The Threefold Nature of Man: [historical 1918 original, p. 1](https://prophecycountdown.com/wp-content/uploads/2019/11/Threefold-Nature-of-Man.pdf#page=1), 1321 × 1609. Clean print is portrait for this unusually tall plate.
+
+## The Greater Life and Work of Christ
+- Point 18: Original vector illustration for 2 Peter 3. The study retains its 21 lessons and the complete sharp 1740 × 970 plate.
+- Point 3: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Masaccio-TheExpulsionOfAdamAndEveFromEden-Restoration.jpg).
+- Point 5: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Teaches_the_People_by_the_Sea_%28J%C3%A9sus_enseigne_le_peuple_pr%C3%A8s_de_la_mer%29_-_James_Tissot_-_overall.jpg).
+- Point 6: [artwork and rights record](https://commons.wikimedia.org/wiki/File:San_Vitale_Sacrifice_of_Isaac_Mosaic.jpg). Resized for the study. Point 6: Conor Manley, CC BY-SA 4.0; remaining listed sources are public-domain reproductions or Open Access.
+- Point 7: [artwork and rights record](https://commons.wikimedia.org/wiki/File:La_adoraci%C3%B3n_de_los_pastores_%28El_Greco%29.jpg).
+- Point 9: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg).
+- Point 10: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Wga_Garofalo_Ascension_of_Christ.jpg).
+- Point 13: [artwork and rights record](https://commons.wikimedia.org/wiki/File:La_%C3%9Altima_Cena_%28Juan_de_Juanes%29_%28restaurada%29.jpg).
+- Point 14: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Stefan_Lochner_-_The_Last_Judgment_-_WGA13345.jpg).
+- Point 19: [artwork and rights record](https://commons.wikimedia.org/wiki/File:Engel_toont_Johannes_het_nieuwe_Jeruzalem_Illumina_mysertiorum_revelatio_%28titel_op_object%29_Emblemata_Novi_Testamenti_%28serietitel%29_Emblemata_Sacra_%C3%A8_praecipuis_utriusque_testamenti_historiis_concinnata_%28Nieuwe_Testamen%2C_BI-1919-77-99.jpg).
+- The Threefold Nature of Man, point 3: original vector with two lamps, drawn for the witness image in Romans 8:16. Replaces an illustration used earlier in The Jews.
