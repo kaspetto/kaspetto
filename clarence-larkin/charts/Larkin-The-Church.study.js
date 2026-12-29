@@ -22,6 +22,7 @@ $('source').onclick=()=>{detailed=!detailed;$('source').setAttribute('aria-press
 $('print').onclick=()=>window.print();
 const contacts=new Map();let oldDistance=0;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');if(contacts.size===2){let [a,b]=[...contacts.values()];oldDistance=Math.hypot(a.x-b.x,a.y-b.y);}});stage.addEventListener('pointermove',e=>{if(!contacts.has(e.pointerId))return;let prev=contacts.get(e.pointerId);contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(contacts.size===2){let [a,b]=[...contacts.values()],dist=Math.hypot(a.x-b.x,a.y-b.y);if(oldDistance)zoom(z*dist/oldDistance);oldDistance=dist}else{panX+=e.clientX-prev.x;panY+=e.clientY-prev.y;draw()}});function up(e){contacts.delete(e.pointerId);oldDistance=0;if(!contacts.size)stage.classList.remove('dragging')}stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.addEventListener('wheel',e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.13:1/1.13))},{passive:false});new ResizeObserver(draw).observe(stage);draw();
 
+
 const desktop=matchMedia('(min-width: 700px)');
 const main=document.querySelector('main'),reader=$('reader'),aside=reader.parentElement;
 const left=document.createElement('section');left.id='new-study-left';
