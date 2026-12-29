@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title">
+  <title id="title">Daniel’s vision: a stone strikes the statue, then becomes a great mountain</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#112434"/><stop offset="1" stop-color="#775342"/></linearGradient>
+    <linearGradient id="stone" x2=".7" y2="1"><stop stop-color="#f4d29a"/><stop offset="1" stop-color="#9f653e"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#64594f"/><stop offset=".6" stop-color="#d6be92"/><stop offset="1" stop-color="#826e54"/></linearGradient>
+  </defs>
+  <rect width="900" height="520" fill="url(#sky)"/>
+  <circle cx="673" cy="167" r="84" fill="#eac588" opacity=".9"/>
+  <path d="M0 407 123 329 195 372 289 297 338 340 388 303 443 373 550 306 647 368 772 323 900 399V520H0Z" fill="#302e32"/>
+  <path d="M348 418 447 347 520 327 634 196 663 209 700 267 723 277 782 362 845 381 900 435V520H348Z" fill="url(#stone)" stroke="#2e2d32" stroke-width="5"/>
+  <path d="m635 198-81 179 45-17 62-148 30 53 32 13 53 77-72-54-35-12-31 62-48 31-54 62-87 1 80-92Z" fill="#f0cc8c" opacity=".65"/>
+  <path d="m540 456 69-55 56-44 17-38m-88 137 49-31 36-34 49-37m-55 107 41-26 38-46" fill="none" stroke="#714837" stroke-width="4" opacity=".8"/>
+  <path d="M0 451 98 439l69 9 87-9 109 19 69 62H0Z" fill="#4a3936"/>
+  <g stroke="#2d2929" stroke-width="4" stroke-linejoin="round">
+    <path d="m198 197 37-8 22 18-7 43-18 13-26-12Z" fill="#d3a957"/>
+    <path d="m190 204 9-17 32-13 21 4 11 21-14 6-20-7-21 13Z" fill="#b77c37"/>
+    <path d="m204 256 26 10 22-12 18 13 25 74-48 18-56-10-11-59Z" fill="url(#metal)"/>
+    <path d="m190 279-28 41-40 20 7 15 49-12 26-34m55-41 31 43 22 6-5 21-27-1-27-37" fill="#b69c75"/>
+    <path d="m190 347 54 4-10 49-11 39-42-1 14-47Z" fill="#8b8279"/>
+    <path d="m243 354 46-11 6 34-8 16-19 1-13 15-11-12Z" fill="#75665a"/>
+    <path d="m182 437 44 1 7 10-12 12-59 0 2-13Z" fill="#b48165"/>
+    <path d="m260 409 14-11 13 10-2 24-22 8-8-14Z" fill="#b48165"/>
+    <path d="m310 382 22-38 44-13 32 29-14 40-45 22Z" fill="url(#stone)"/>
+    <path d="m310 382 44-8 22-43m-22 43 40 26m-40-26-5 48" fill="none" stroke="#84593d"/>
+  </g>
+  <path d="m310 389-18 12m24 8-20 17m12-53-20-4" fill="none" stroke="#f0c885" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#c0a48e"><path d="m244 433 8-10 11 19-16 6Z"/><path d="m288 442 16-7 10 16-23 4Z"/><path d="m230 461 12-5 13 10-19 5Z"/></g>
+  <rect x="14" y="14" width="872" height="492" fill="none" stroke="#d9b381" stroke-opacity=".65" stroke-width="2"/>
+</svg>

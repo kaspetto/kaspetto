@@ -4,7 +4,7 @@ Complete means published and verified on the deployed site against the full acce
 
 | # | Chart | v2 page | Status | Legacy source |
 |---|---|---|---|---|
-| 7 | Antichrist and the Times of the Gentiles | antichrist.html | In progress: 26 lessons passed desktop and mobile QA; deploy check pending | `Larkin-Antichrist-and-the-Times-of-the-Gentiles.html` |
+| 7 | Antichrist and the Times of the Gentiles | antichrist.html | In progress: 26 lessons passed desktop and mobile QA; three shared images replaced, final live recheck pending | `Larkin-Antichrist-and-the-Times-of-the-Gentiles.html` |
 | 16 | Daniel and Revelation Compared | daniel-revelation.html | Approved template; 12 lessons passed desktop and mobile QA for next deployment | `updated-compared.html` |
 | 17 | Daniel’s Seventy Weeks | — | Outstanding | `updated-weeks.html` |
 | 20 | Map of the Old Roman Empire | — | Outstanding | `../next-10/?embed=1#6` |
