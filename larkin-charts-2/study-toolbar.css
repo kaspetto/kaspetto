@@ -1,0 +1,73 @@
+/* Shared layout correction. Existing chart content and study handlers are unchanged. */
+@media screen {
+  body > nav, body > header > nav {
+    display:flex!important; flex-flow:row nowrap!important;
+    justify-content:flex-start!important; align-items:center!important;
+    white-space:nowrap; overflow-x:auto!important; overflow-y:hidden!important;
+    min-width:0; max-width:100%; gap:6px!important;
+    padding:6px 8px!important; flex-shrink:0;
+  }
+  body > nav .study-nav, body > nav .study-arrows {display:contents!important}
+  body > nav > *, body > header > nav > *,
+  body > nav .study-nav > *, body > nav .study-arrows > * {flex:none!important;white-space:nowrap}
+  @media (max-width:710px) {
+    body > nav, body > header > nav {gap:2px!important;padding:4px!important}
+    body > nav #begin, body > header > nav #begin {
+      font:700 12px system-ui!important;padding:0 5px!important;
+      min-width:0!important;width:auto!important;height:40px!important;
+    }
+    body > nav #count, body > header > nav #count {
+      font:600 11px system-ui!important;min-width:0!important;width:auto!important;padding:0 2px!important;
+    }
+    body > nav :is(#prev,#next,#pins,#print,#printChart,#less,#more,#minus,#plus),
+    body > header > nav :is(#prev,#next,#pins,#print,#printChart,#less,#more,#minus,#plus) {
+      min-width:30px!important;width:30px!important;height:40px!important;padding:0!important;margin:0!important;
+    }
+    body > nav #source {font:600 11px system-ui!important;padding:0 5px!important;height:40px!important}
+    body > header > nav #zoom {display:none}
+  }
+}
+
+/* The scan's real proportions determine the reading panel's starting position. */
+@media screen {
+  html:not(.larkin-reading-mode) body main:has(> #stage + aside) {
+    flex-direction:column!important;
+  }
+  html:not(.larkin-reading-mode) body main > #stage {
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:var(--scan-ratio)!important;
+    max-height:56dvh;
+    min-height:0!important;
+  }
+  html:not(.larkin-reading-mode) body main > #stage + aside {
+    flex:1 1 0!important; height:auto!important;
+    width:100%!important; max-width:none!important;
+    min-height:0!important; overflow:auto;
+  }
+  html.larkin-reading-mode body main > #stage {max-height:none}
+  /* Text labels make the visibility action unambiguous. */
+  body > nav #pins, body > header > nav #pins {
+    display:inline-flex!important;align-items:center;justify-content:center;
+    width:auto!important; min-width:0!important; font:600 13px system-ui!important;
+    padding:0 8px!important;white-space:nowrap;
+  }
+  body > nav #pins::before, body > header > nav #pins::before {display:none!important;content:none!important}
+  body > nav #pins svg, body > header > nav #pins svg {display:none!important}
+  body > nav #pins span, body > header > nav #pins span {display:inline!important}
+  @media(max-width:710px) {
+    body > nav #pins, body > header > nav #pins {font-size:11px!important;padding:0 5px!important}
+  }
+}
+@media screen and (max-width:420px) {
+  body > nav, body > header > nav {gap:2px!important;padding:4px 2px!important}
+  body > nav #begin,body > header > nav #begin {font-size:11px!important;padding:0 4px!important}
+  body > nav #count,body > header > nav #count {font-size:10px!important;padding:0 1px!important}
+  body > nav #pins,body > header > nav #pins {font-size:10px!important;padding:0 4px!important}
+  body > nav #source {font-size:10px!important;padding:0 4px!important}
+  body > nav :is(#prev,#next,#print,#printChart,#less,#more,#minus,#plus),
+  body > header > nav :is(#prev,#next,#print,#printChart,#less,#more,#minus,#plus) {
+    min-width:26px!important;width:26px!important;
+  }
+}

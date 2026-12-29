@@ -17,18 +17,85 @@ html body.new-full main>aside{display:none!important}
 .supporting-kjv details,.passage{background:#fffdf6!important;color:#000!important}.supporting-kjv details *,.passage *{color:#000!important}
 `;document.head.append(style);
 let expanded=false;
+let artResizeObserver;
 const expand=document.createElement('button');expand.id='new-expand';expand.style.cssText='position:absolute;top:8px;right:8px;z-index:1000';stage.append(expand);
 const oldToggle=$('chartSizeToggle');const navToggle=document.createElement('button');document.querySelector('nav').append(navToggle);
-function layout(){const active=desktop.matches&&selected>=0;document.body.classList.toggle('new-study',active&&!expanded);document.body.classList.toggle('new-full',active&&expanded);if(active){document.documentElement.classList.remove('larkin-reading-mode');oldToggle.style.setProperty('display','none','important');expand.style.display='block';navToggle.style.display='';setIcon(expand,false,'chart');navToggle.style.display='none';if(!expanded){if(left.parentNode!==main)main.prepend(left);if(stage.parentNode!==left&&!chartOpen)left.prepend(stage);if(artPanel.parentNode!==left)left.append(artPanel);const art=$('lesson-art');if(art){const img=art.cloneNode();img.removeAttribute('id');img.onclick=()=>openImage(art.src);const cap=document.createElement('div');cap.textContent=$('art-caption').textContent;const enlarge=document.createElement('button');setIcon(enlarge,false,'illustration');enlarge.style.cssText+=';position:absolute;right:8px;top:8px;z-index:2';enlarge.onclick=()=>openImage(art.src);const frame=document.createElement('div');frame.style.cssText='position:relative;width:100%;flex:1;min-height:0;overflow:hidden';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain';frame.append(img,enlarge);artPanel.replaceChildren(frame,cap);const align=()=>{if(!img.naturalWidth)return;const w=frame.clientWidth,h=frame.clientHeight,scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;enlarge.style.setProperty('top',((h-ih)/2+8)+'px','important');enlarge.style.setProperty('right',((w-iw)/2+8)+'px','important')};img.addEventListener('load',align);new ResizeObserver(align).observe(frame);requestAnimationFrame(align);}}else{main.prepend(stage);left.remove();}}else{main.prepend(stage);left.remove();oldToggle.style.removeProperty('display');expand.style.display='none';navToggle.style.display='none';}requestAnimationFrame(draw);}
+function layout(){const active=desktop.matches&&selected>=0;document.body.classList.toggle('new-study',active&&!expanded);document.body.classList.toggle('new-full',active&&expanded);if(active){document.documentElement.classList.remove('larkin-reading-mode');oldToggle.style.setProperty('display','none','important');expand.style.display='block';navToggle.style.display='';setIcon(expand,false,'chart');navToggle.style.display='none';if(!expanded){if(left.parentNode!==main)main.prepend(left);if(stage.parentNode!==left&&!chartOpen)left.prepend(stage);if(artPanel.parentNode!==left)left.append(artPanel);const art=$('lesson-art');if(art){const img=art.cloneNode();img.removeAttribute('id');img.onclick=()=>openImage(art.src);const cap=document.createElement('div');cap.textContent=$('art-caption').textContent;const enlarge=document.createElement('button');setIcon(enlarge,false,'illustration');enlarge.style.cssText+=';position:absolute;right:8px;top:8px;z-index:2';enlarge.onclick=()=>openImage(art.src);const frame=document.createElement('div');frame.style.cssText='position:relative;width:100%;flex:1;min-height:0;overflow:hidden';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain';frame.append(img,enlarge);artPanel.replaceChildren(frame,cap);const align=()=>{if(!img.naturalWidth)return;const w=frame.clientWidth,h=frame.clientHeight,scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;enlarge.style.setProperty('top',((h-ih)/2+8)+'px','important');enlarge.style.setProperty('right',((w-iw)/2+8)+'px','important')};img.addEventListener('load',align);artResizeObserver?.disconnect();artResizeObserver=new ResizeObserver(align);artResizeObserver.observe(frame);requestAnimationFrame(align);}}else{main.prepend(stage);left.remove();}}else{main.prepend(stage);left.remove();oldToggle.style.removeProperty('display');expand.style.display='none';navToggle.style.display='none';}requestAnimationFrame(draw);}
 
 function setIcon(b,small,name){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(small?'M4 20L10 14 M4 14H10V20 M20 4L14 10 M14 4V10H20':'M4 20L20 4 M4 12V20H12 M12 4H20V12')+'"/></svg>';b.removeAttribute('title');b.setAttribute('aria-label',(small?'Minimize ':'Expand ')+name);for(const [k,v] of Object.entries({'width':'30px','height':'30px','min-width':'30px','max-width':'30px','min-height':'30px','max-height':'30px','box-sizing':'border-box','padding':'0','margin':'0','display':'grid','place-items':'center','flex':'0 0 30px','border-radius':'3px','line-height':'1'}))b.style.setProperty(k,v,'important');b.firstElementChild.style.cssText='display:block;width:18px;height:18px;margin:0;padding:0';}
 function floating(name){const p=document.createElement('section');p.style.cssText='position:fixed;z-index:10000;left:5vw;top:7vh;width:75vw;height:75vh;min-width:240px;min-height:160px;max-width:98vw;max-height:95vh;resize:both;overflow:hidden;background:#263643;border:1px solid #7893a5;box-shadow:0 8px 28px #0009;display:none;flex-direction:column';const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:5px 9px;background:#344451;color:#dce6ee;cursor:move;touch-action:none';bar.append(document.createTextNode(name));const close=document.createElement('button');setIcon(close,true,name);bar.append(close);const body=document.createElement('div');body.style.cssText='position:relative;flex:1;min-height:0;overflow:hidden';p.append(bar,body);document.body.append(p);let drag=null;bar.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX-p.offsetLeft,e.clientY-p.offsetTop];bar.setPointerCapture(e.pointerId)};bar.onpointermove=e=>{if(!drag)return;p.style.left=Math.max(0,Math.min(innerWidth-60,e.clientX-drag[0]))+'px';p.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-drag[1]))+'px'};bar.onpointerup=bar.onpointercancel=()=>drag=null;p.onpointerdown=()=>{p.style.zIndex=String(++topLayer)};return {p,body,close};}
 let topLayer=10000;const chartWin=floating('Interactive chart'),imageWin=floating('Study illustration');let chartOpen=false;
-function openChart(){if(chartOpen)return;chartOpen=true;chartWin.body.append(stage);stage.style.setProperty('height','100%','important');stage.style.setProperty('width','100%','important');expand.style.display='none';chartWin.p.style.display='flex';chartWin.p.style.zIndex=String(++topLayer);requestAnimationFrame(draw)}
-function closeChart(){chartOpen=false;chartWin.p.style.display='none';stage.style.removeProperty('height');stage.style.removeProperty('width');layout()}
+function openChart(){if(chartOpen)return;chartOpen=true;chartWin.body.append(stage);stage.style.setProperty('height','100%','important');stage.style.setProperty('width','100%','important');stage.style.setProperty('position','absolute','important');stage.style.inset='0';expand.style.display='none';chartWin.p.style.display='flex';chartWin.p.style.zIndex=String(++topLayer);requestAnimationFrame(draw)}
+function closeChart(){chartOpen=false;chartWin.p.style.display='none';stage.style.removeProperty('height');stage.style.removeProperty('width');stage.style.removeProperty('position');stage.style.removeProperty('inset');layout()}
 chartWin.close.onclick=closeChart;expand.onclick=openChart;
 function openImage(src){const img=document.createElement('img');img.src=src;img.style.cssText='width:100%;height:100%;object-fit:contain';imageWin.body.replaceChildren(img);imageWin.p.style.display='flex';imageWin.p.style.zIndex=String(++topLayer)}
 imageWin.close.onclick=()=>imageWin.p.style.display='none';
 desktop.addEventListener('change',()=>{if(chartOpen)closeChart();else layout()});new MutationObserver(()=>{if(chartOpen){const a=$('lesson-art');if(a&&imageWin.p.style.display==='flex')openImage(a.src);return}layout();const a=$('lesson-art');if(a&&imageWin.p.style.display==='flex')openImage(a.src)}).observe(reader,{childList:true});layout();
 
-(function(){const nav=document.querySelector('nav'),reader=document.getElementById('reader');if(!nav||!reader)return;const title=document.title.split(' · ')[0];const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 12px;background:#344654;color:#e1efff;flex-shrink:0';const name=document.createElement('strong');name.textContent=title;name.style.cssText='flex:1;min-width:0;font-size:clamp(13px,2vw,19px)';const ret=document.createElement('button');ret.textContent='Return to beginning';ret.hidden=true;ret.onclick=()=>location.reload();const home=document.createElement('button');home.textContent='Home';home.onclick=()=>location.assign(new URL('../../larkin-charts-2/',document.baseURI));bar.append(name,ret,home);nav.before(bar);new MutationObserver(()=>{ret.hidden=!reader.querySelector('.passage-summary')}).observe(reader,{childList:true});})();
+(function () {
+  const nav = document.querySelector('nav');
+  const reader = document.getElementById('reader');
+  if (!nav || !reader) return;
+  const root = new URL('./', location.href);
+  const bar = document.createElement('header');
+  bar.id = 'v2-study-header';
+  const name = document.createElement('h1');
+  name.textContent = document.title.split(' · ')[0];
+  const ret = document.createElement('button');
+  ret.id = 'return-to-beginning';
+  ret.textContent = 'Return to Beginning';
+  ret.hidden = true;
+  ret.onclick = () => location.reload();
+  const home = document.createElement('a');
+  home.href = root.href;
+  home.className = 'v2-home';
+  home.textContent = 'Home';
+  const picker = document.createElement('select');
+  picker.id = 'switch-chart';
+  picker.setAttribute('aria-label', 'Choose another chart');
+  picker.append(new Option('Choose a chart', ''));
+  picker.addEventListener('change', () => {
+    if (picker.value) location.assign(new URL(picker.value, root));
+  });
+  fetch(new URL('index.html', root)).then(response => {
+    if (!response.ok) throw new Error('Gallery unavailable');
+    return response.text();
+  }).then(html => {
+    const catalog = new DOMParser().parseFromString(html, 'text/html');
+    for (const card of catalog.querySelectorAll('article')) {
+      const a = card.querySelector('a[href]'), title = card.querySelector('h2');
+      if (!a || !title) continue;
+      const url = new URL(a.getAttribute('href'), root);
+      if (url.origin === root.origin && url.pathname.startsWith(root.pathname)) {
+        picker.append(new Option(title.textContent, url.href));
+      }
+    }
+  }).catch(() => { picker.disabled = true; picker.title = 'Chart list unavailable; use Home'; });
+  bar.append(name, picker, home, ret);
+  nav.before(bar);
+  new MutationObserver(() => { ret.hidden = selected < 0; }).observe(reader, { childList: true });
+  if (!document.getElementById('source')) {
+    const detailButton = document.createElement('button');
+    detailButton.id = 'source';
+    detailButton.textContent = 'PDF detail';
+    detailButton.setAttribute('aria-pressed', 'false');
+    detailButton.onclick = () => {
+      const active = detailButton.getAttribute('aria-pressed') !== 'true';
+      detailButton.setAttribute('aria-pressed', String(active));
+      detailButton.textContent = active ? 'Full scan' : 'PDF detail';
+      zoom(active ? 3 : 1);
+    };
+    $('print').before(detailButton);
+  }
+  const css = document.createElement('style');
+  css.textContent = `
+    #v2-study-header{background:#344654;color:#e1efff;flex-shrink:0;padding:7px 12px}
+    #v2-study-header h1{flex:1;min-width:180px;margin:0;font:700 clamp(15px,2vw,20px) system-ui}
+    #switch-chart,.v2-home{font:inherit;background:#263643;color:#e1efff;border:1px solid #7893a5;border-radius:6px;padding:9px;max-width:min(34vw,290px)}
+    .v2-home{text-decoration:none}
+    #return-to-beginning[hidden]{display:none}
+    @media(max-width:620px){#v2-study-header{gap:6px;padding:6px 8px}#v2-study-header h1{flex-basis:100%;min-width:0}#switch-chart{max-width:47vw}#v2-study-header button,#switch-chart,.v2-home{font-size:12px;padding:7px}}
+    @media print{#v2-study-header{display:none!important}}
+  `;
+  document.head.append(css);
+})();
