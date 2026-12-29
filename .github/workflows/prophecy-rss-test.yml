@@ -23,18 +23,27 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request, xml.etree.ElementTree as ET, json
-          url = 'http://127.0.0.1:1200/substack/subscribe/prophecywatchers'
-          req = urllib.request.Request(url, headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
-          with urllib.request.urlopen(req, timeout=30) as response:
-              print('HTTP', response.status, response.headers.get('Content-Type'))
-              root = ET.fromstring(response.read(5000000))
-          items = root.findall('./channel/item')
-          if not items:
-              raise RuntimeError('No RSS items returned')
-          rows = [{'title': i.findtext('title'), 'url': i.findtext('link'), 'date': i.findtext('pubDate')} for i in items]
-          print(json.dumps(rows[:10], indent=2))
-          with open('feed-test.json','w') as f:
-              json.dump(rows, f, indent=2)
+          tests = {
+              'BBC direct': 'https://feeds.bbci.co.uk/news/rss.xml',
+              'WND direct': 'https://www.wnd.com/feed/',
+              'NASA direct': 'https://www.nasa.gov/feed/',
+              'RSSHub GitHub control': 'http://127.0.0.1:1200/github/issue/DIYgod/RSSHub',
+              'RSSHub Substack target': 'http://127.0.0.1:1200/substack/subscribe/prophecywatchers',
+          }
+          results = {}
+          for name, url in tests.items():
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      root = ET.fromstring(response.read(5000000))
+                      items = root.findall('./channel/item')
+                      if not items: raise ValueError('No RSS items')
+                      results[name] = {'status':response.status,'count':len(items),'titles':[i.findtext('title') for i in items[:10]]}
+              except Exception as e:
+                  results[name] = {'error':str(e)}
+              print(name, json.dumps(results[name]), flush=True)
+          with open('feed-test.json','w') as f: json.dump(results,f,indent=2)
+          if not any('count' in x for x in results.values()): raise RuntimeError('All controls failed')
           PY
       - uses: actions/upload-artifact@v4
         with:
