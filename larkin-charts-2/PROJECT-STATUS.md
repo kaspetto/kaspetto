@@ -4,9 +4,9 @@ Complete means published and verified on the deployed site against the full acce
 
 | # | Chart | v2 page | Status | Legacy source |
 |---|---|---|---|---|
-| 7 | Antichrist and the Times of the Gentiles | antichrist.html | In progress: 26 lessons passed desktop and mobile QA; three shared images replaced, final live recheck pending | `Larkin-Antichrist-and-the-Times-of-the-Gentiles.html` |
-| 16 | Daniel and Revelation Compared | daniel-revelation.html | Approved template; 12 lessons passed desktop and mobile QA for next deployment | `updated-compared.html` |
-| 17 | Daniel’s Seventy Weeks | — | Outstanding | `updated-weeks.html` |
+| 7 | Antichrist and the Times of the Gentiles | antichrist.html | Verified live — 26 lessons, all illustrations and navigation | `Larkin-Antichrist-and-the-Times-of-the-Gentiles.html` |
+| 16 | Daniel and Revelation Compared | daniel-revelation.html | Verified live — approved template, 12 lessons and navigation | `updated-compared.html` |
+| 17 | Daniel’s Seventy Weeks | Draft | In progress — 12 existing lessons staged; replace two shared images and review Mount of Olives art | `updated-weeks.html` |
 | 20 | Map of the Old Roman Empire | — | Outstanding | `../next-10/?embed=1#6` |
 | 11 | Rightly Dividing the Word of Truth | — | Outstanding | `updated-word-of-truth.html` |
 | 28 | The Ages as Viewed from Different Standpoints | — | Outstanding | `../next-10/?embed=1#19` |
@@ -32,3 +32,11 @@ Complete means published and verified on the deployed site against the full acce
 | 23 | The Three Tabernacles | — | Outstanding | `../next-10/?embed=1#9` |
 | 22 | The Threefold Nature of Man | — | Outstanding | `../next-10/?embed=1#8` |
 | 1 | The Two Comings | — | Outstanding | `Larkin-The-Two-Comings.html` |
+
+## Latest verification
+
+- GitHub Pages: 2 charts, 38 study points checked at widths of 1,360 and 390 px.
+- All 408 displayed KJV verse instances matched the reference corpus after ignoring punctuation/case and normalizing book aliases; all cited ranges included every verse.
+- Each chart’s clean printed page embeds its complete high-resolution original scan, without numbered study pins. Gallery Home, chart dropdown and Return to Beginning verified.
+- Three images shared between the first two charts were replaced in Antichrist; replacements were inspected and checked on the deployed site.
+- Legacy directory tree is unchanged. Next: Daniel’s Seventy Weeks, then remaining charts in the checklist.
