@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="t"><title id="t">Symbolic scene of Jerusalem under a darkened sky</title>
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#172035"/><stop offset=".77" stop-color="#5e4b65"/><stop offset="1" stop-color="#b36d63"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe5af" stop-opacity=".65"/><stop offset="1" stop-color="#f2b575" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="620" fill="url(#s)"/><circle cx="756" cy="177" r="153" fill="url(#glow)"/><circle cx="756" cy="177" r="71" fill="#f1bb90"/><circle cx="733" cy="153" r="69" fill="#3b364e"/>
+<g fill="#ede0b0" opacity=".7"><circle cx="134" cy="99" r="3"/><circle cx="263" cy="118" r="2"/><circle cx="417" cy="85" r="2"/><circle cx="556" cy="132" r="3"/><circle cx="877" cy="92" r="2"/><circle cx="917" cy="232" r="3"/></g>
+<path d="M0 272q127-45 304 6t355 6q188-41 341 18v53q-178-72-380-24t-424-7Q71 301 0 334Z" fill="#42384d" opacity=".8"/>
+<path d="m0 418 165-102 158 75 109-49 132 65 124-60 119 40 111-58 82 50v241H0Z" fill="#57465b"/>
+<g fill="#3a3544" stroke="#bd886e" stroke-opacity=".55" stroke-width="3"><path d="M168 429v-67h20v-17h15v17h21v-17h15v17h21v67Zm127 24v-83h25v-22h19v22h21v-22h19v22h23v83Zm179-9v-95l63-50 63 50v95Zm151 36v-86h31v-20h19v20h24v-20h19v20h18v86Zm147-13v-96h25v-17h17v17h19v-17h17v17h22v96Z"/></g>
+<g fill="#302b3b" stroke="#a47468" stroke-width="3"><path d="M78 531v-82h33v-19h21v19h23v-19h21v19h27v-19h21v19h28v-19h21v19h30v-19h21v19h26v82Zm296 12v-96h30v-21h21v21h30v-21h21v21h28v-21h21v21h30v-21h21v21h27v-21h23v21h29v96Zm316 6v-87h31v-19h20v19h29v-19h20v19h30v-19h22v19h28v-19h22v19h30v87Z"/></g>
+<path d="M0 525q124-39 255-11l166 28 203-15q209-65 376-9v102H0Z" fill="#232334"/><path d="M415 620q44-41 54-82 21-10 48 10-12 28 53 72Z" fill="#6d5061"/>
+<g fill="#1c2333" stroke="#96727a" stroke-width="2"><path d="m112 584 13-68 10-10 12 10 10 68Zm42 2 11-57 10-9 10 9 11 57Z"/><circle cx="135" cy="500" r="10"/><circle cx="175" cy="515" r="9"/></g>
+</svg>

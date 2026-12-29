@@ -49,3 +49,25 @@
 ## The Tabernacle
 - All 19 point illustrations were visually compared with the historical plate. They are separately illustrated scenes, not crops of the chart.
 - Complete historical print scan: 1658 × 930. The chart identifies the source and credits inherited illustrations.
+
+## The Seven Thousand Years of Human History
+
+- 1, “The creative week”: original six-scene illustration plus a separate day-of-rest symbol; replaces shared Word of Truth artwork.
+- 12, “Tribulation”: original symbolic illustration associated with Matthew 24; replaces shared artwork from Daniel’s Seventy Weeks.
+- 15, “Satan’s final end”: original symbolic illustration keyed to Revelation 20:7–10; replaces an image from the Revelation study.
+- Other illustrated points retain the original image captions, including the indicated public-domain Gustave Doré engravings.
+- Complete historical plate: Clarence Larkin, *Dispensational Truth*, [PDF page 41](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=41), 1200 × 715.
+
+## The Judgment of Reward
+- Point 5: [Bema of Corinth](https://commons.wikimedia.org/wiki/File:Bema_of_Corinth,_203028.jpg), Zde, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized. The ancient platform provides historical context for Larkin’s Bema analogy.
+- Point 14: [Apocalypse, the rider Faithful and True](https://commons.wikimedia.org/wiki/File:Apocalypse_(BM_1909,0403.45).jpg), Hans Burgkmair the Elder, British Museum, public domain. All other point art retained after review.
+
+## The Resurrections and Judgments
+- Point 2 and point 6: Metropolitan Museum of Art [object 342736](https://www.metmuseum.org/art/collection/search/342736) and [object 337967](https://www.metmuseum.org/art/collection/search/337967), Open Access.
+- Point 4: original vector of the meeting in the air. Point 7: Wilhelm von Kaulbach, [The Destruction of Jerusalem by Titus](https://commons.wikimedia.org/wiki/File:Wilhelm_von_Kaulbach_-_The_Destruction_of_Jerusalem_by_Titus_-_WGA12102.jpg), public domain. Other sources are recorded in the study captions.
+
+2 Marcantonio Raimondi, after Albrecht Dürer — The Resurrection (The Met, public domain) https://images.metmuseum.org/CRDImages/dp/original/DP820333.jpg
+6 Anonymous Netherlandish — The Wedding of the Lamb, 15th-century Apocalypse block book (The Met, public domain) https://images.metmuseum.org/CRDImages/dp/original/DP873407.jpg
+7 Wilhelm von Kaulbach — The Destruction of Jerusalem by Titus (public domain; historical illustration) https://upload.wikimedia.org/wikipedia/commons/3/31/Wilhelm_von_Kaulbach_-_The_Destruction_of_Jerusalem_by_Titus_-_WGA12102.jpg
+9 The Separation of the Sheep and Goats, reproduction of a Ravenna mosaic (The Met, CC0) https://upload.wikimedia.org/wikipedia/commons/8/83/Separation_of_Sheep_and_Goats_MET_cdi24-144-4s1.jpg
+11 John Martin — The Last Judgement (public domain; symbolic illustration) https://upload.wikimedia.org/wikipedia/commons/7/7e/Martin%2C_John_-_The_Last_Judgement_-_1853.jpg

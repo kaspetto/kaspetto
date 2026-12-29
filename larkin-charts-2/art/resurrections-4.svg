@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="478" viewBox="0 0 850 478" role="img" aria-labelledby="title desc">
+<title id="title">Meeting the Lord in the air</title><desc id="desc">A stylized triptych-like sky showing a descending figure surrounded by gilded clouds and a gathered company rising from the earth below.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#26395a"/><stop offset=".46" stop-color="#69758c"/><stop offset="1" stop-color="#dba777"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#fff4c8"/><stop offset=".37" stop-color="#f5c881" stop-opacity=".66"/><stop offset="1" stop-color="#ecc58e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cloud" x2=".3" y2="1"><stop stop-color="#f5d6a5"/><stop offset="1" stop-color="#8c7990"/></linearGradient>
+  <g id="figure"><circle cx="0" cy="-24" r="8"/><path d="M-4-15Q-14-16-17-4L-24-18l-5 3 9 20 9 1-6 26Q1 41 17 32L11 5l9-3 8-18-5-3-8 13Q13-17 5-15Z"/></g>
+</defs>
+<rect width="850" height="478" fill="url(#sky)"/>
+<ellipse cx="425" cy="147" rx="265" ry="205" fill="url(#light)"/>
+<g fill="none" stroke="#ffde9f" opacity=".65">
+<ellipse cx="425" cy="151" rx="86" ry="95" stroke-width="2"/><ellipse cx="425" cy="151" rx="97" ry="106" stroke-width="1"/>
+<path d="M425 23v42m-117 1 35 36m199-36-35 36m-203 52h36m170 0h36m-234 79 30-31m165 0 30 31" stroke-width="2"/>
+</g>
+<path d="M0 210Q45 159 99 179q57-37 110 13 65-24 110 30 48-2 73 38H0ZM850 190q-84-39-126 9-55-28-92 7-71 7-122 48h340Z" fill="url(#cloud)" opacity=".87"/>
+<path d="M0 285q45-44 103-18 77-31 127 15 51-12 94 24 65-42 111-17 51-35 115-7 82-47 130-12 80-32 170 23v58H0Z" fill="#e0c4a5" opacity=".65"/>
+<path d="M0 342q47-34 94-11 47-24 89 7 46-20 93 8 70-25 121 9 56-16 103 6 77-33 143 3 75-22 105 7 54-28 102-5v66H0Z" fill="#b68f89" opacity=".76"/>
+<path d="M0 423q102-30 173-15 81-23 152 8 81-22 130 4 96-17 166 12 112-38 229-5v51H0Z" fill="#34364b"/>
+<path d="M0 445q103-15 183 2 64-12 140 6 78-16 129-5 125-8 205 7 76-13 193-7v30H0Z" fill="#262d42"/>
+<g fill="#543e50" opacity=".93" stroke="#eccca5" stroke-width="1">
+  <use href="#figure" transform="translate(282 364) rotate(15) scale(.83)"/><use href="#figure" transform="translate(343 304) rotate(11) scale(.72)"/>
+  <use href="#figure" transform="translate(376 378) rotate(6) scale(.75)"/><use href="#figure" transform="translate(424 297) scale(.88)"/>
+  <use href="#figure" transform="translate(485 366) rotate(-8) scale(.72)"/><use href="#figure" transform="translate(504 305) rotate(-11) scale(.8)"/>
+  <use href="#figure" transform="translate(581 370) rotate(-13) scale(.77)"/>
+</g>
+<circle cx="425" cy="122" r="17" fill="none" stroke="#ffedb9" stroke-width="2"/>
+<path d="M425 121c-8-4-15 8-9 16h12c6-2 5-12-3-16Z" fill="#624956"/>
+<path d="M414 138q10-4 20 1l22 29 23 5-2 8-26-3-15-15 19 63q-30 11-61-1l17-63-15 15-27 4-1-9 24-5Z" fill="#fff3d2" stroke="#875e5d" stroke-width="1.4"/>
+<path d="M416 145q24 27 26 76l-12 3-10-58-12 53-8 3 12-65Z" fill="#d7a887" opacity=".7"/>
+<path d="M153 445v-18h36m-18 18v-13m481 11v-19h34m-17 20v-14" stroke="#816f7d" stroke-width="3" fill="none"/>
+<rect x="10" y="10" width="830" height="458" fill="none" stroke="#e6bd83" opacity=".65"/>
+</svg>

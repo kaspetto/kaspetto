@@ -18,13 +18,13 @@ Complete means published and verified on the deployed site against the full acce
 | 14 | The Greater Life and Work of Christ | — | Outstanding | `updated-life-of-christ.html` |
 | 26 | The Holy City | — | Outstanding | `../next-10/?embed=1#17` |
 | 13 | The Jews | — | Outstanding | `updated-the-jews.html` |
-| 15 | The Judgment of Reward | — | Outstanding | `updated-judgment-of-reward.html` |
+| 15 | The Judgment of Reward | judgment-of-reward.html | Local verification passed for 14 lessons; live check pending | `updated-judgment-of-reward.html` |
 | 21 | The Kingdom of God and the Kingdom of Heaven | — | Outstanding | `../next-10/?embed=1#7` |
 | 3 | The Mountain Peaks of Prophecy | mountain-peaks.html | Verified live — 16 lessons and navigation | `Larkin-The-Mountain-Peaks-of-Prophecy.html` |
-| 18 | The Resurrections and Judgments | — | Outstanding | `updated-resurrections.html` |
+| 18 | The Resurrections and Judgments | resurrections.html | Local verification passed for 12 lessons; live check pending | `updated-resurrections.html` |
 | 19 | The Royal Grant to Abraham | — | Outstanding | `../next-10/?embed=1#4` |
 | 8 | The Seven Churches | seven-churches.html | Verified live — 9 lessons and navigation | `Larkin-The-Seven-Churches.html` |
-| 2 | The Seven Thousand Years of Human History | — | Outstanding | `Larkin-The-Seven-Thousand-Years-of-Human-History.html` |
+| 2 | The Seven Thousand Years of Human History | seven-thousand-years.html | Local verification passed for 16 lessons; live check pending | `Larkin-The-Seven-Thousand-Years-of-Human-History.html` |
 | 27 | The Signs of the Times | — | Outstanding | `../next-10/?embed=1#18` |
 | 6 | The Spirit World | spirit-world.html | Verified live — 24 lessons and navigation | `Larkin-The-Spirit-World.html` |
 | 10 | The Tabernacle | tabernacle.html | Verified live — 19 lessons and navigation | `Larkin-The-Tabernacle.html` |
