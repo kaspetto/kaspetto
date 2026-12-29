@@ -23,15 +23,7 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request, xml.etree.ElementTree as ET, json
-          tests = {
-              'Thinking Conservative': 'https://www.thethinkingconservative.com/feed/',
-              'Thinking Conservative Corsi index': 'https://www.thethinkingconservative.com/jerome-corsis-substack/feed/',
-              'BBC direct': 'https://feeds.bbci.co.uk/news/rss.xml',
-              'WND direct': 'https://www.wnd.com/feed/',
-              'NASA direct': 'https://www.nasa.gov/feed/',
-              'RSSHub GitHub control': 'http://127.0.0.1:1200/github/issue/DIYgod/RSSHub',
-              'RSSHub Substack target': 'http://127.0.0.1:1200/substack/subscribe/prophecywatchers',
-          }
+          tests = {"Worthy News":"https://www.worthynews.com/feed","CBN News":"https://www1.cbn.com/rss-cbn-articles-cbnnews.xml","Christian Post":"https://www.christianpost.com/rss-feed.html","Christian News Network":"https://christiannews.net/feed/","WND":"https://www.wnd.com/feed/","Christian Today":"https://www.christiantoday.com/rss-feeds","Family Research Council":"https://www.frc.org/rss-feeds","LifeSiteNews":"https://www.lifesitenews.com/feed/","Christianity Today":"https://www.christianitytoday.com/feed/","Daily Signal":"https://www.dailysignal.com/feed/"}
           results = {}
           for name, url in tests.items():
               try:
