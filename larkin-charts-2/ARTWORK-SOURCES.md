@@ -71,3 +71,20 @@
 7 Wilhelm von Kaulbach — The Destruction of Jerusalem by Titus (public domain; historical illustration) https://upload.wikimedia.org/wikipedia/commons/3/31/Wilhelm_von_Kaulbach_-_The_Destruction_of_Jerusalem_by_Titus_-_WGA12102.jpg
 9 The Separation of the Sheep and Goats, reproduction of a Ravenna mosaic (The Met, CC0) https://upload.wikimedia.org/wikipedia/commons/8/83/Separation_of_Sheep_and_Goats_MET_cdi24-144-4s1.jpg
 11 John Martin — The Last Judgement (public domain; symbolic illustration) https://upload.wikimedia.org/wikipedia/commons/7/7e/Martin%2C_John_-_The_Last_Judgement_-_1853.jpg
+
+## The Jews
+- Point 1: Gustave Doré, [*Abraham Goes to the Land of Canaan*](https://commons.wikimedia.org/wiki/File:011.Abraham_Goes_to_the_Land_of_Canaan.jpg), 1866 public-domain illustration, resized.
+- Point 3: [*Joseph Kisses Jacob*](https://commons.wikimedia.org/wiki/File:Foster_Bible_Pictures_0055-1_Joseph_Kisses_Jacob.jpg), illustrated edition of Charles Foster’s *Bible Pictures and What They Teach Us* (1897), public domain in the United States, resized.
+- Points 4, 7, 8, 10, 11, 14, 17, 18 and 19: new original SVG illustrations for this title, following the subject of each lesson rather than reused art or chart details.
+- The other point illustrations keep their individual credits, including previously compiled relevant Gustave Doré and Theodor Galle works. No chart crop is used as a lesson illustration.
+- Clarence Larkin’s complete 1916 plate: 2020 × 804 display scan, 4004 × 1548 clean scan for PDF Detail and printing, both carried from the previous edition; no study-point overlay in print.
+
+## The Ages as Viewed from Different Standpoints
+- Points 1–7 retain the seven distinct subject-specific illustrations from the existing study. Relevance and uniqueness were inspected, and a perceptual comparison found no overlap with the raster artwork of other currently staged or published charts.
+- Clarence Larkin’s complete historical plate, *Dispensational Truth*, [PDF p. 14](https://www.crcnh.org/downloads/bible-study-tools/larkin/Dispensational-Truth.pdf#page=14), 2012 × 900. Marker positions were recalibrated against the full scan; source plate only in clean print.
+
+## Historical plates in release five
+- Royal Grant, *Dispensational Truth* p. 149, 1000 × 595; Royal Grant's geographical markers were recalibrated.
+- Old Roman Empire, *Dispensational Truth* p. 164, 1200 × 760; geographic markers were recalibrated on the complete plate.
+- Three Tabernacles, *Dispensational Truth* p. 229, 1000 × 590; Holy City p. 332, 1000 × 574. Both original plates are distinct from the independently illustrated lesson art.
+- The Four Gospels, *Dispensational Truth*, alternate facsimile p. 288, 1000 × 566. Used the complete historical scan rather than a sharper version cut off at the right. All seven relevant illustrations were retained from the previous study after review.
