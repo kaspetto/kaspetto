@@ -51,7 +51,12 @@ article small{line-height:1.4}
  }
  function allThumbnails(){document.querySelectorAll('section[id] article').forEach(a=>thumbnail(a))}
  allThumbnails();
- fetch('./categorized-news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json()}).then(d=>{
+ const fetchFeed=async()=>{
+   const local=fetch('./categorized-news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Local feed unavailable');return r.json()}).catch(()=>null);
+   const remote=fetch('https://raw.githubusercontent.com/kaspetto/kaspetto/main/news/categorized-news.json',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(r=>{if(!r.ok)throw Error('Repository feed unavailable');return r.json()}).catch(()=>null);
+   const [a,b]=await Promise.all([local,remote]);const latest=(!a||b&&Date.parse(b.updated)>Date.parse(a.updated))?b:a;if(!latest)throw Error('Feed unavailable');return latest;
+ };
+ fetchFeed().then(d=>{
    for(const [url,image] of Object.entries(d.static_images||{}))if(image)images.set(url,image);
    for(const items of Object.values(d.categories||{}))for(const item of items)if(item.image)images.set(item.url,item.image);
    allThumbnails();
