@@ -8,9 +8,9 @@ Complete means published and verified on the deployed site against the full acce
 | 16 | Daniel and Revelation Compared | daniel-revelation.html | Verified live — approved template, 12 lessons and navigation | `updated-compared.html` |
 | 17 | Daniel’s Seventy Weeks | daniels-seventy-weeks.html | Verified live — 12 lessons and navigation | `updated-weeks.html` |
 | 20 | Map of the Old Roman Empire | old-roman-empire.html | Verified live — 6 lessons and navigation | `../next-10/?embed=1#6` |
-| 11 | Rightly Dividing the Word of Truth | word-of-truth.html | Local verification passed for 91 lessons; live check pending | `updated-word-of-truth.html` |
+| 11 | Rightly Dividing the Word of Truth | word-of-truth.html | Verified live — 91 lessons and navigation | `updated-word-of-truth.html` |
 | 28 | The Ages as Viewed from Different Standpoints | ages-standpoints.html | Verified live — 7 lessons and navigation | `../next-10/?embed=1#19` |
-| 12 | The Book of Revelation | book-of-revelation.html | Local verification passed for 55 lessons; live check pending | `updated-revelation.html` |
+| 12 | The Book of Revelation | book-of-revelation.html | Verified live — 55 lessons and navigation | `updated-revelation.html` |
 | 5 | The Church | church.html | Verified live — 20 lessons and navigation | `Larkin-The-Church.html` |
 | 9 | The Feasts of the Lord | feasts.html | Verified live — 17 lessons and navigation | `Larkin-The-Feasts-of-the-Lord.html` |
 | 24 | The Four Gospels | four-gospels.html | Verified live — 7 lessons and navigation | `../next-10/?embed=1#13` |
@@ -62,3 +62,8 @@ Complete means published and verified on the deployed site against the full acce
 
 ## Seventh release verification
 - 26 of 28 verified live. The Greater Life and Work of Christ, The Threefold Nature of Man, The Kingdom of God and the Kingdom of Heaven, The Three Stages of the Earth, and The Signs of the Times passed deployed desktop and mobile checks.
+
+## Complete — Dec. 29, 2026
+- **28 of 28 charts live and verified** at https://kaspetto.github.io/kaspetto/larkin-charts-2/.
+- Verified every gallery link and thumbnail, then all **481 lessons** across the deployed collection at 1360px and 390px. The final two charts also passed their dedicated navigation, artwork, print, pan and pinch suites. Word of Truth preserves 91 study points; Revelation preserves 55 and its supplemental studies.
+- Final chart release commit: `5c379be5767e4634f0b5ecaa7ee5091d7dc2ef8f`. The original `clarence-larkin/` repository subtree was unchanged throughout.
