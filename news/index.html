@@ -51,7 +51,8 @@ article small{line-height:1.4}
  }
  function allThumbnails(){document.querySelectorAll('section[id] article').forEach(a=>thumbnail(a))}
  allThumbnails();
- fetch('./categorized-news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json()}).then(d=>{
+ fetch('./categorized-news.json?v=publisher-thumbnails-2',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json()}).then(d=>{
+   if(d.updated){const date=new Date(d.updated);if(!Number.isNaN(date.getTime()))document.querySelector('header p').textContent='Feed refreshed '+date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+' · News, archived articles and prophetic commentary.';}
    for(const [url,image] of Object.entries(d.static_images||{}))if(image)images.set(url,image);
    for(const items of Object.values(d.categories||{}))for(const item of items)if(item.image)images.set(item.url,item.image);
    allThumbnails();
