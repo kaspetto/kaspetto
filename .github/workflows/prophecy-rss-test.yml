@@ -24,6 +24,8 @@ jobs:
           python - <<'PY'
           import urllib.request, xml.etree.ElementTree as ET, json
           tests = {
+              'Thinking Conservative': 'https://www.thethinkingconservative.com/feed/',
+              'Thinking Conservative Corsi index': 'https://www.thethinkingconservative.com/jerome-corsis-substack/feed/',
               'BBC direct': 'https://feeds.bbci.co.uk/news/rss.xml',
               'WND direct': 'https://www.wnd.com/feed/',
               'NASA direct': 'https://www.nasa.gov/feed/',
