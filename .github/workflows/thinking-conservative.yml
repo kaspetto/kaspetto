@@ -54,6 +54,13 @@ jobs:
                       if k=='outreach' and not (local or re.search(patterns['windsor'],title+' '+meta+' '+full,re.I)): continue
                       metadata=len(re.findall(p,meta,re.I))
                       article=len(re.findall(p,full,re.I))
+                      if k=='church':
+                          direct=bool(re.search(r'\b(church(?:es)?|christians?|pastors?|bishops?|clergy|congregations?|apostasy|heresy|religious freedom|gospel|worship|christian persecution|christianity)\b',title,re.I))
+                          publisher=bool(re.search(r"Christian Post|Christianity Today",title,re.I))
+                          israel_primary=bool(re.search(r'Israel|Tel Aviv|Netanyahu|Hamas|Hezbollah|Abraham Accords|IDF',title,re.I))
+                          church_primary=bool(re.search(r'persecut|church|pastor|bishop|worship|congregation|christian community|christian families',title,re.I))
+                          if publisher or (israel_primary and not church_primary): continue
+                          if not direct and not (metadata>=2 and article>=3 and re.search(r'church|christian|pastor|worship|gospel|faith',meta,re.I)): continue
                       if headline or metadata>=2 or article>=3 or (metadata and article):
                           categories[k].append({'title':title,'url':link,'source':source,'date':date,'basis':'headline' if headline else 'article/RSS text'})
           print('Text coverage',coverage)
