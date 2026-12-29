@@ -12,4 +12,70 @@ for(const section of document.querySelectorAll('section[id]')){
   const toggle=document.createElement('button');toggle.textContent=heading.textContent;heading.replaceChildren(toggle);toggle.setAttribute('aria-expanded','true');toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));};
  }
 }
-</script><button id="back-top" type="button" aria-label="Return to top" title="Return to top" onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">↑</button></main></html><script>fetch('./categorized-news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{for(const a of document.querySelectorAll('section[id] article > a')){const src=d.static_images?.[a.href];if(src&&/^https?:\/\//i.test(src)){const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';img.className='rss-thumb';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();a.before(img)}}for(const [category,items] of Object.entries(d.categories)){const section=document.getElementById(category==='outreach'?'windsor-outreach':category);if(!section)continue;const box=document.createElement('div');const heading=document.createElement('h3');heading.textContent='Latest RSS matches';box.append(heading);const existing=new Set(Array.from(section.querySelectorAll('a')).map(a=>a.href));for(const item of items){if(existing.has(item.url))continue;const a=document.createElement('a');a.href=item.url;a.textContent=item.title;a.target='_blank';a.rel='noopener noreferrer';const p=document.createElement('article');if(item.image&&/^https?:\/\//i.test(item.image)){const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.className='rss-thumb';img.onerror=()=>img.remove();p.append(img)}p.append(a);const s=document.createElement('small');s.textContent=' · '+item.source+' · '+(item.date||'');p.append(s);box.append(p)}section.insertBefore(box,section.children[1])}}).catch(()=>{});</script><style>section article a.article-read,section article a.article-read:visited{color:#ffdf57!important}</style><script>(()=>{const key='kaspetto-read-articles-v1';let read=new Set();try{read=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){}function mark(){document.querySelectorAll('section article a[href]').forEach(a=>{if(read.has(a.href))a.classList.add('article-read')})}function opened(e){if(e.type==='auxclick'&&e.button!==1)return;const a=e.target.closest('section article a[href]');if(!a)return;read.add(a.href);try{localStorage.setItem(key,JSON.stringify([...read]))}catch(e){}mark()}document.addEventListener('click',opened);document.addEventListener('auxclick',opened);new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark()})();</script>
+</script><button id="back-top" type="button" aria-label="Return to top" title="Return to top" onclick="window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">↑</button></main></html><style>
+article:not([hidden]){display:flow-root;min-height:102px}
+.article-thumbnail{float:left;position:relative;display:block;width:128px;height:88px;margin:0 12px 5px 0;border:1px solid #506779;border-radius:5px;overflow:hidden;background:linear-gradient(140deg,#344957,#17242e);box-shadow:0 2px 5px #0008;color:#a9c6d8;text-align:center;box-sizing:border-box}
+.article-thumbnail .thumb-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;font-size:11px;line-height:1.15}
+.article-thumbnail .thumb-placeholder b{font-size:26px;line-height:1;font-weight:400}
+.article-thumbnail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+.article-thumbnail.has-photo img{opacity:1}
+.article-thumbnail.has-photo .thumb-placeholder{visibility:hidden}
+article small{line-height:1.4}
+@media(max-width:700px){.article-thumbnail{width:108px;height:76px;margin-right:9px}article:not([hidden]){min-height:92px}}
+@media(max-width:350px){.article-thumbnail{width:90px;height:68px}}
+</style><script>
+(()=>{
+ const safeImage=(value,base)=>{try{const u=new URL(value,base);return /^https?:$/.test(u.protocol)&&value?u.href:''}catch{return ''}};
+ const images=new Map();
+ function thumbnail(article,src){
+   let frame=article.querySelector(':scope > .article-thumbnail');
+   if(!frame){
+     frame=document.createElement('span');frame.className='article-thumbnail';
+     frame.setAttribute('aria-label','Publisher image unavailable');
+     const fallback=document.createElement('span');fallback.className='thumb-placeholder';
+     const icon=document.createElement('b');icon.textContent='▤';icon.setAttribute('aria-hidden','true');
+     const label=document.createElement('span');label.textContent='No image available';
+     fallback.append(icon,label);frame.append(fallback);article.prepend(frame);
+   }
+   const link=article.querySelector('a[href]');
+   const url=safeImage(src||images.get(link?.href),link?.href||location.href);
+   if(!url||frame.dataset.src===url)return;
+   frame.dataset.src=url;
+   frame.classList.remove('has-photo');
+   frame.querySelector('img')?.remove();
+   const img=document.createElement('img');
+   img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+   img.addEventListener('load',()=>{if(img.naturalWidth>30&&img.naturalHeight>30){frame.classList.add('has-photo');frame.setAttribute('aria-label','Publisher article image')}else img.remove()},{once:true});
+   img.addEventListener('error',()=>{img.remove();frame.classList.remove('has-photo');frame.setAttribute('aria-label','Publisher image unavailable')},{once:true});
+   frame.append(img);img.src=url;
+ }
+ function allThumbnails(){document.querySelectorAll('section[id] article').forEach(a=>thumbnail(a))}
+ allThumbnails();
+ fetch('./categorized-news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json()}).then(d=>{
+   for(const [url,image] of Object.entries(d.static_images||{}))if(image)images.set(url,image);
+   for(const items of Object.values(d.categories||{}))for(const item of items)if(item.image)images.set(item.url,item.image);
+   allThumbnails();
+   for(const [category,items] of Object.entries(d.categories||{})){
+     const section=document.getElementById(category==='outreach'?'windsor-outreach':category);if(!section)continue;
+     const box=document.createElement('div');const heading=document.createElement('h3');heading.textContent='Latest RSS matches';box.append(heading);
+     const existing=new Set(Array.from(section.querySelectorAll('a[href]')).map(a=>a.href));
+     const cards=[];
+     for(const item of items){
+       let url;try{url=new URL(item.url);if(!/^https?:$/.test(url.protocol))continue}catch{continue}
+       if(existing.has(url.href))continue;existing.add(url.href);
+       const a=document.createElement('a');a.href=url.href;a.textContent=item.title;a.target='_blank';a.rel='noopener noreferrer';
+       const card=document.createElement('article');card.append(a);
+       if(item.summary||item.description){const p=document.createElement('p');p.className='blurb';p.textContent=item.summary||item.description;card.append(p)}
+       const info=document.createElement('small');info.textContent=' · '+item.source+' · '+(item.date||'');card.append(info);
+       thumbnail(card,item.image);box.append(card);cards.push(card);
+     }
+     if(!cards.length)continue;
+     let shown=5;const more=document.createElement('button');more.className='more';more.type='button';more.textContent='More';box.append(more);
+     const render=()=>{cards.forEach((a,i)=>a.hidden=i>=shown);more.hidden=shown>=cards.length};
+     more.onclick=()=>{shown+=5;render()};render();
+     section.insertBefore(box,section.children[1]||null);
+   }
+ }).catch(e=>console.warn('News feed:',e.message));
+ new MutationObserver(records=>{for(const record of records)for(const el of record.addedNodes){if(el.nodeType!==1)continue;if(el.matches('section[id] article'))thumbnail(el);el.querySelectorAll('section[id] article').forEach(a=>thumbnail(a))}}).observe(document.body,{childList:true,subtree:true});
+})();
+</script><style>section article a.article-read,section article a.article-read:visited{color:#ffdf57!important}</style><script>(()=>{const key='kaspetto-read-articles-v1';let read=new Set();try{read=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){}function mark(){document.querySelectorAll('section article a[href]').forEach(a=>{if(read.has(a.href))a.classList.add('article-read')})}function opened(e){if(e.type==='auxclick'&&e.button!==1)return;const a=e.target.closest('section article a[href]');if(!a)return;read.add(a.href);try{localStorage.setItem(key,JSON.stringify([...read]))}catch(e){}mark()}document.addEventListener('click',opened);document.addEventListener('auxclick',opened);new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark()})();</script>
