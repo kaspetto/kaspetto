@@ -12,9 +12,9 @@ Complete means published and verified on the deployed site against the full acce
 | 28 | The Ages as Viewed from Different Standpoints | — | Outstanding | `../next-10/?embed=1#19` |
 | 12 | The Book of Revelation | — | Outstanding | `updated-revelation.html` |
 | 5 | The Church | church.html | Verified live — 20 lessons and navigation | `Larkin-The-Church.html` |
-| 9 | The Feasts of the Lord | — | Outstanding | `Larkin-The-Feasts-of-the-Lord.html` |
+| 9 | The Feasts of the Lord | feasts.html | Local verification passed for 17 lessons; live check pending | `Larkin-The-Feasts-of-the-Lord.html` |
 | 24 | The Four Gospels | — | Outstanding | `../next-10/?embed=1#13` |
-| 4 | The Gentile Nations | — | Outstanding | `Larkin-The-Gentile-Nations.html` |
+| 4 | The Gentile Nations | gentile-nations.html | Local verification passed for 19 lessons; live check pending | `Larkin-The-Gentile-Nations.html` |
 | 14 | The Greater Life and Work of Christ | — | Outstanding | `updated-life-of-christ.html` |
 | 26 | The Holy City | — | Outstanding | `../next-10/?embed=1#17` |
 | 13 | The Jews | — | Outstanding | `updated-the-jews.html` |

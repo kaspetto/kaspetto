@@ -21,3 +21,12 @@
 
 ## The Church
 - Complete clean original plate is 2024 × 890; the source link and per-point artwork credits are in the study. All twenty carried-forward images were visually reviewed and checked for duplicates against other V2 studies in the batch.
+
+## The Gentile Nations
+- Point 14: [The Siege and Destruction of Jerusalem](https://commons.wikimedia.org/wiki/File:Roberts_Siege_and_Destruction_of_Jerusalem.jpg), Louis Haghe after David Roberts, 1850, public domain. This illustration gives historical context to Luke 21:20–24; it is not a depiction of every claim in Larkin’s timeline.
+- Complete historical plate: 2024 × 888; full archive link and credited artwork are in the study.
+
+## The Feasts of the Lord
+- Point 10: El Greco, [Pentecost](https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg), c. 1600, public domain.
+- Point 17: [The Feast of Tabernacles (Sukkot)](https://commons.wikimedia.org/wiki/File:The_feast_of_tabernacles_(Sukkot).jpg), historical depiction, public domain.
+- All other illustrations were carried forward after relevance and repetition checks. Complete historical plate: 2016 × 886, not used as lesson art.
