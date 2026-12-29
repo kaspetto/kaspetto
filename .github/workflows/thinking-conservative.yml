@@ -14,21 +14,32 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python - <<'PY'
-          import urllib.request, xml.etree.ElementTree as ET, json, datetime
-          req=urllib.request.Request('https://www.thethinkingconservative.com/feed/',headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
-          with urllib.request.urlopen(req,timeout=30) as r: root=ET.fromstring(r.read(5000000))
-          items=[]; seen=set()
-          for i in root.findall('./channel/item'):
-              url=i.findtext('link') or ''
-              if not url.startswith(('https://','http://')) or url in seen: continue
-              seen.add(url)
-              items.append({'title':i.findtext('title'),'url':url,'date':i.findtext('pubDate')})
-          if not items: raise RuntimeError('Empty feed')
-          print('Verified entries:',len(items))
-          with open('news/thinking-conservative.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'items':items},f)
+          import urllib.request, xml.etree.ElementTree as ET, json, datetime, re
+          feeds={'Thinking Conservative':'https://www.thethinkingconservative.com/feed/','Worthy News':'https://www.worthynews.com/feed','CBN News':'https://www1.cbn.com/rss-cbn-articles-cbnnews.xml','Christian News Network':'https://christiannews.net/feed/','WND':'https://www.wnd.com/feed/','LifeSiteNews':'https://www.lifesitenews.com/feed/','Christianity Today':'https://www.christianitytoday.com/feed/','Daily Signal':'https://www.dailysignal.com/feed/','Christian Post':'https://www.christianpost.com/rss','Christian Today':'https://www.christiantoday.com/rss','Family Research Council':'https://www.frc.org/rss'}
+          patterns={'israel':r'\bisrael\b|jerusalem|west bank|gaza|third temple|abraham accords','church':r'\bchurch\b|christian|pastor|persecution|apostasy|heresy|religious freedom','archaeology':r'archaeolog|dead sea scroll|ancient inscription|biblical artifact','prophecy':r'prophecy|prophetic|antichrist|anti-christ|end times|third temple|mark of the beast','windsor':r'windsor.{0,40}ontario|ontario.{0,40}windsor|essex county','ai':r'\bAI\b|artificial intelligence|chatgpt|large language model|machine learning','blinding':r'pharmaceutical|psychoactive|opioid|drug addiction|substance abuse|sorcery|witchcraft|occult|dark magic|hypnos|mind control|psychological manipulation|entertainment addiction|screen addiction|propaganda|deliberate deception'}
+          categories={k:[] for k in patterns}; seen=set(); counts={}
+          for source,url in feeds.items():
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
+                  with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(5000000))
+                  entries=root.findall('./channel/item')
+                  if not entries: raise ValueError('No RSS items')
+                  counts[source]=len(entries)
+                  for i in entries:
+                      title=i.findtext('title') or ''; link=i.findtext('link') or ''
+                      if not link.startswith(('https://','http://')): continue
+                      key=re.sub(r'\W+','',title.lower())
+                      if not key or key in seen: continue
+                      seen.add(key)
+                      for k,p in patterns.items():
+                          if re.search(p,title,re.I): categories[k].append({'title':title,'url':link,'source':source,'date':i.findtext('pubDate')})
+              except Exception as e: print(source,str(e))
+          if not counts: raise RuntimeError('No feeds retrieved')
+          print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
+          with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'counts':counts},f)
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add news/categorized-news.json
-          git commit -m 'Refresh categorized news feeds'
+          git diff --cached --quiet || git commit -m 'Refresh categorized news feeds'
           git push
