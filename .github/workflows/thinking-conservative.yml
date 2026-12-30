@@ -69,6 +69,8 @@ jobs:
           drudge_feeds=['https://rssfeedermvc.azurewebsites.net/api/rss/drudge-report','https://feedpress.me/drudgereportfeed']
           feeds={'Drudge Report':drudge_feeds[0],**feeds}
           feeds.update({'CNET':'https://www.cnet.com/rss/news/','New Atlas':'https://newatlas.com/index.rss','IEEE Spectrum':'https://spectrum.ieee.org/feeds/feed.rss','MIT News Innovation':'https://news.mit.edu/rss/topic/innovation'})
+          defense_feeds={'Defense News Unmanned':'https://www.defensenews.com/arc/outboundfeeds/rss/category/unmanned/','Breaking Defense':'https://breakingdefense.com/feed/','The Defense Post':'https://www.thedefensepost.com/feed/','Army Technology':'https://www.army-technology.com/feed/'}
+          feeds.update(defense_feeds)
           def fetch_entries(url):
               req=urllib.request.Request(url,headers={'User-Agent':'KaspettoNews/1.0 RSS reader'})
               with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(5000000))
@@ -81,7 +83,7 @@ jobs:
               wrappers=('drudgereport.com','drudgereportfeed.com','feedpress.me','feedpress.com','feedburner.com','rssfeedermvc.azurewebsites.net')
               return bool(u.scheme in ('https','http') and host and (u.path.strip('/') or u.query) and not any(host==h or host.endswith('.'+h) for h in wrappers))
           patterns={'outreach':r'volunteer|food bank|food drive|clothing drive|homeless shelter|street outreach|church outreach|community meal|soup kitchen|charity|donation drive|warming centre|warming center|rescue mission','israel':r'\bisrael\b|jerusalem|west bank|gaza|third temple|abraham accords','church':r'\bchurch\b|christian|pastor|persecution|apostasy|heresy|religious freedom','archaeology':r'archaeolog|dead sea scroll|ancient inscription|biblical artifact','prophecy':r'prophecy|prophetic|antichrist|anti-christ|end times|third temple|mark of the beast','windsor':r'windsor.{0,40}ontario|ontario.{0,40}windsor|essex county','ai':r'\bAI\b|artificial intelligence|chatgpt|large language model|machine learning','blinding':r'pharmaceutical|psychoactive|opioid|drug addiction|substance abuse|sorcery|witchcraft|occult|dark magic|hypnos|mind control|psychological manipulation|entertainment addiction|screen addiction|propaganda|deliberate deception'}
-          categories={k:[] for k in patterns}; categories['technology']=[]; categories['drudge']=[]; seen=set(); counts={}; candidates=[]; coverage={'full_text':0,'rss_only':0}
+          categories={k:[] for k in patterns}; categories['technology']=[]; categories['military-robots']=[]; categories['drudge']=[]; seen=set(); counts={}; candidates=[]; coverage={'full_text':0,'rss_only':0}
           texts={}; search={}
           for source,url in feeds.items():
               try:
@@ -142,8 +144,13 @@ jobs:
                   device=r'\b(?:robots?|robotics|humanoids?|exoskeletons?|prosthe\w+|implants?|batter(?:y|ies)|solar (?:cells?|panels?|powered|rock)|energy storage|fusion reactors?|heat pumps?|desalination|water purifi\w+|3d.print\w*|motors?|engines?|turbines?|power lines?|electric (?:aircraft|seaglider|trucks?|cars?)|microcars?|drones?|wheelchairs?|quantum comput\w+|semiconductors?|manufacturing process|smart glass|wearable sensors?|medical devices?|fuel cells?|solid.state|superconduct\w+|industrial machines?|autonomous vehicles?|recycling process|home appliances?)\b'
                   advance=r'\b(?:first|new|novel|breakthrough|invent\w*|prototype|demonstrat\w+|develop\w+|unveil\w*|launch\w*|enables?|allows?|improves?|reduces?|replaces?|eliminates?|without|doubles?|triples?|twice|faster|cheaper|more efficient|takes flight|record.breaking|magnet.free|can now|commercializ\w+|pilot plant)\b'
                   lead=title+' '+meta[:400]+' '+full[:450]
-                  if not re.search(r'\b(?:deals?|coupons?|discounts?|reviews?|gift guide|black friday|prime day|best buys?|rumors?|opinions?|rights|stock price)\b|^best |^top \d+',title,re.I) and re.search(device,title+' '+meta[:160],re.I) and re.search(advance,lead,re.I):
+                  if not re.search(r'\b(?:programming language|deals?|coupons?|discounts?|reviews?|gift guide|black friday|prime day|best buys?|rumors?|opinions?|rights|stock price)\b|^best |^top \d+',title,re.I) and re.search(device,title+' '+meta[:160],re.I) and re.search(advance,lead,re.I):
                       ranked.append((20,'technology'))
+                  robotics=r'\b(?:robots?|robotic\w*|drones?|U[AGSU]Vs?|UAS|uncrewed|unmanned|loitering munitions?|autonomous (?:vehicles?|warfare|systems?|vessels?|aircraft|submarines?|ships?|weapons?|units?|platforms?)|quadrupeds?|robot dogs?)\b'
+                  military=r'\b(?:military|arm(?:y|ies)|naval|navy|navies|air force|marines|combat|battlefield|armed forces|pentagon|soldiers?|troops?|NATO|warfare|defen[cs]e ministry)\b'
+                  if re.search(robotics,title+' '+meta[:200],re.I) and (source in defense_feeds or re.search(military,lead,re.I)):
+                      if not re.search(r'\b(?:drone strike|drone attack|shot down|intercepted|casualties|death toll)\b',title,re.I) or re.search(r'robot|autonom|prototype|unmanned|uncrewed',title,re.I):
+                          ranked.append((30,'military-robots'))
                   if ranked:
                           k=max(ranked)[1]
                           categories[k].append({'title':title,'url':link,'source':source,'date':date,'image':(rsspic or pagepic) if urlparse(rsspic or pagepic).scheme in ('http','https') else '', 'basis':'headline' if headline else 'article/RSS text'})
