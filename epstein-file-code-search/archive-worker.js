@@ -1,4 +1,4 @@
-importScripts('catalog.js','readable.js')
+importScripts('catalog.js?v=ac9123d','readable.js?v=ac9123d')
 let resume,interval=0,since=0
 onmessage=async({data:d})=>{
  if('interval' in d){
@@ -8,7 +8,7 @@ onmessage=async({data:d})=>{
  }
  if(d.more){resume?.();return}
  let batch
- try{if(d.batch)batch=(await import('./multi.mjs')).accumulator(d.batch)}catch(e){postMessage({error:e.message});return}
+ try{if(d.batch)batch=(await import('./multi.mjs?v=ac9123d')).accumulator(d.batch)}catch(e){postMessage({error:e.message});return}
  let scanned=0,hits=0,missing=0
  const report=(msg,complete=false)=>postMessage({msg,scanned,hits,missing,complete,failed:errors.length>0})
  const terms=d.q.toLowerCase().split(/\s+/)

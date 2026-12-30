@@ -1,4 +1,4 @@
-import {normalize,initialStream,search} from './engine.mjs'
+import {normalize,initialStream,search} from './engine.mjs?v=ac9123d'
 export const labels={els:'ELS',word:'Word initials',sentence:'Sentence initials',paragraph:'Paragraph initials'}
 export function stream(text,key,options){
  return key==='els'?normalize(text,options):initialStream(text,key,options)

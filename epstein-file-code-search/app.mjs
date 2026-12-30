@@ -1,6 +1,6 @@
-import {stream,labels} from './multi.mjs'
+import {stream,labels} from './multi.mjs?v=ac9123d'
 let batch=null
-import {normalize,plan,verify,initialStream} from './engine.mjs';
+import {normalize,plan,verify,initialStream} from './engine.mjs?v=ac9123d';
 const $=id=>document.getElementById(id);
 let imported=null, snapshot=null, result=null, worker=null, busy=false;
 const status=(id,msg,error=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',error)};
@@ -21,7 +21,7 @@ function invalidate(){
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=Object.assign(document.createElement('a'),{href:u,download:name});a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function inputs(){const n=batch?{letters:[]}:norm(), terms=$('terms').value.split(/\r?\n/).map(x=>normalize(x,opts()).letters).filter(x=>x.length);const unique=[...new Map(terms.map(t=>[t.join(''),t])).values()];if(!batch&&!n.letters.length)throw Error('Import or paste a document first.');if(!unique.length)throw Error('Enter at least one search term.');const min=Number($('min').value),max=Number($('max').value),direction=$('direction').value;const cost=plan(n.letters.length,unique,min,max,direction);if(cost>150000000)throw Error('This search is too large for a mobile browser. Narrow the maximum skip, term count or source text.');return {...n,terms:unique,min,max,direction,cost,source:$('source').value};}
-function runWorker(data,progress){return new Promise((resolve,reject)=>{if(worker)worker.terminate();worker=data.batch?new Worker('./archive-worker.js'):new Worker('./search-worker.mjs',{type:'module'});const w=worker;w.onmessage=e=>{if(e.data.msg){status('searchStatus',e.data.scanned.toLocaleString()+' checked · '+e.data.msg);return}if(e.data.cacheFailed)return;if(e.data.progress){progress?.(e.data.progress,e.data.hits);return;}w.terminate();if(worker===w)worker=null;e.data.error?reject(Error(e.data.error)):resolve(e.data.result);};w.onerror=e=>{w.terminate();worker=null;reject(Error(e.message||'Search worker failed.'));};w.postMessage(data);});}
+function runWorker(data,progress){return new Promise((resolve,reject)=>{if(worker)worker.terminate();worker=data.batch?new Worker('./archive-worker.js?v=ac9123d'):new Worker('./search-worker.mjs?v=ac9123d',{type:'module'});const w=worker;w.onmessage=e=>{if(e.data.msg){status('searchStatus',e.data.scanned.toLocaleString()+' checked · '+e.data.msg);return}if(e.data.cacheFailed)return;if(e.data.progress){progress?.(e.data.progress,e.data.hits);return;}w.terminate();if(worker===w)worker=null;e.data.error?reject(Error(e.data.error)):resolve(e.data.result);};w.onerror=e=>{w.terminate();worker=null;reject(Error(e.message||'Search worker failed.'));};w.postMessage(data);});}
 function displayResult(r){$('total').textContent=r.count.toLocaleString();$('scanned').textContent=(r.letters??snapshot.letters.length).toLocaleString();$('tested').textContent=snapshot.terms.length;
 $('matches').className='';$('matches').replaceChildren();
 const counts=el('p',snapshot.terms.map((t,i)=>t.join('')+': '+r.byTerm[i]).join(' · '),'hint');$('matches').append(counts);
@@ -241,7 +241,7 @@ $('lookup').onsubmit=e=>{
  const q=$('query').value.trim(),ids=indices(),file=ids.length?null:$('dump').files[0]
  endScan();list.replaceChildren();view++;pages=[];tail=[];page=0;query=q;scanField=$('field').selectedOptions[0].text;controls()
  if(!q||(!ids.length&&!file)){status('log','Enter keywords and select a source.');return}
- $('nextSet').disabled=false;scan=new Worker('./archive-worker.js')
+ $('nextSet').disabled=false;scan=new Worker('./archive-worker.js?v=ac9123d')
  const current=scan
  $('stopScan').hidden=false
  status('log','Opening '+pick.selectedOptions[0].text+'…')
