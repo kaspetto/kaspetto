@@ -1,11 +1,10 @@
 export function normalize(text, options={}) {
   const letters=[], offsets=[];
   let pos=0;
-  const finals={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
   for(const ch of String(text)) {
     for(let c of ch.normalize('NFKD').toUpperCase().replace(/\p{M}/gu,'')) {
       if (/\p{L}/u.test(c) || (options.digits && /\p{N}/u.test(c))) {
-        letters.push(options.finals===false?c:finals[c]||c); offsets.push(pos);
+        letters.push(c); offsets.push(pos);
       }
     }
     pos+=ch.length;
