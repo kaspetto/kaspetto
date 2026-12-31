@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bible Survey</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui, sans-serif;background:#111315;color:#eee}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(#303438,#1c1e20);border-bottom:1px solid #42474c;flex:none}
+h1{font-size:17px;letter-spacing:.01em;font-weight:600;margin:0;white-space:nowrap}
+.status{color:#e6c68a;font-size:13px}
+#stage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:4px 12px;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#stage.zoomed{display:block}
+#book{display:flex;flex:none;align-items:stretch;justify-content:center;margin:auto;box-shadow:0 8px 28px #000b;isolation:isolate;position:relative}
+#book.turn{animation:turn .21s ease-out}@keyframes turn{from{opacity:.65;transform:scale(.993)}to{opacity:1;transform:scale(1)}}
+.page{position:relative;overflow:hidden;background:#393939;flex:none;aspect-ratio:1187/1536}
+.page img{position:absolute;max-width:none;display:block;width:200%;height:200%;pointer-events:none;user-select:none}
+.page img.enhanced{width:100%;height:100%;left:0;top:0}.page+.page{border-left:1px solid #161616}
+.rotate-hint{display:none}
+@media(orientation:portrait) and (max-width:900px){.rotate-hint{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;padding:10px 12px;background:#282d31;border-bottom:1px solid #59606a;color:#f3e7cd;font-size:14px;text-align:center}.rotate-hint svg{width:29px;height:29px;flex:none}.rotate-hint strong{display:block;color:#fff}}
+.missing{background:#26292c;display:grid;place-items:center;text-align:center;padding:12px;color:#aeb3b9}
+.missing strong{display:block;color:#f0f1f2;font-size:clamp(14px,3vw,24px);margin-bottom:8px}
+.missing span{font-size:clamp(11px,2vw,15px)}
+footer{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 8px max(7px,env(safe-area-inset-bottom));background:linear-gradient(#272a2d,#151719);border-top:1px solid #41454a}
+button,select{font:inherit;background:#30353a;color:#f7f7f7;border:1px solid #52585e;border-radius:5px;padding:7px 10px;cursor:pointer;min-height:34px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible{outline:2px solid #a9c6ff;outline-offset:2px}
+#counter{font-size:14px;font-variant-numeric:tabular-nums;min-width:86px;text-align:center}
+#jump{max-width:185px}
+#zoom{min-width:74px}
+@media(max-width:700px){header{padding:5px 8px;gap:3px}h1{font-size:15px}.status{font-size:12px}footer{gap:5px;padding:5px 5px max(5px,env(safe-area-inset-bottom))}button,select{font-size:13px;padding:5px 7px;min-height:30px}#counter{min-width:0;font-size:12px}#jump{max-width:115px}#zoom{min-width:0}}
+@media(orientation:portrait){#stage{padding:8px}}
+@media(prefers-reduced-motion:reduce){#book.turn{animation:none}}
+</style></head><body>
+<header><h1>Bible Survey</h1><div class="status">Pages 17–36 not yet available</div></header>
+<div class="rotate-hint" role="note"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="6" width="12" height="21" rx="2"/><path d="M20 9h7v17H19M19 4a10 10 0 0 1 10 10m-4-3 4 3 2-4"/></svg><span><strong>Rotate your phone sideways</strong> Landscape mode gives you a larger, easier-to-read two-page spread.</span></div>
+<main id="stage" aria-label="Book reader"><div id="book"></div></main>
+<footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Zoom">Fit</button><button id="full" aria-label="Toggle fullscreen">Full screen</button></footer>
+<script>
+const scan=(file,q,label)=>({file,q,label});
+const pages=[scan('1 front.webp',1,'Front cover'),scan('1 back 1.webp',0,'Inside front cover'),scan('1 front.webp',3,'Title page'),scan('1 back 1.webp',2,'Preface')];
+for(let p=1;p<=55;p++){
+ let f=null,q=null;
+ if(p<=16){let s=2+Math.floor((p-1)/4),i=(p-1)%4;f=s+(i%2?' back.webp':' front.webp');q=[1,0,3,2][i];}
+ else if(p>=37&&p<=52){let s=2+Math.floor((52-p)/4),i=(52-p)%4;f=s+(i%2?' back.webp':' front.webp');q=[0,1,2,3][i];}
+ else if(p===53){f='1 back 1.webp';q=3;}
+ else if(p===54){f='1 front.webp';q=2;}
+ else if(p===55){f='1 back 1.webp';q=1;}
+ pages.push({file:f,q,label:'Page '+p});
+}
+pages.push(scan('1 front.webp',0,'Back cover'));
+const spreads=[[pages[0]]];
+for(let i=1;i<pages.length-1;i+=2)spreads.push(pages.slice(i,i+2));
+spreads.push([pages.at(-1)]);
+let current=0,zoom=1;
+const stage=document.querySelector('#stage'),book=document.querySelector('#book'),jump=document.querySelector('#jump'),prev=document.querySelector('#prev'),next=document.querySelector('#next'),zoomButton=document.querySelector('#zoom'),full=document.querySelector('#full');
+function name(s){return s.length===1?s[0].label:s.map(p=>p.label).join(' / ')}
+spreads.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name(s);jump.append(o)});
+function measure(){
+ const n=spreads[current].length, r=1187/1536;
+ const style=getComputedStyle(stage),padX=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight),padY=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+ const fit=Math.max(45,Math.min((stage.clientWidth-padX)/n,(stage.clientHeight-padY)*r));
+ book.style.width=(fit*n*zoom)+'px';
+ for(const el of book.children){el.style.width=(fit*zoom)+'px';el.style.height=(fit*zoom/r)+'px';}
+ stage.classList.toggle('zoomed',zoom>1);
+}
+function render(anim=false){
+ book.replaceChildren();
+ for(const p of spreads[current]){
+  const el=document.createElement('div');el.className='page';el.setAttribute('role','img');el.setAttribute('aria-label',p.label+(p.file?'':' — not uploaded'));
+  if(p.file){const im=document.createElement('img');im.alt='';im.draggable=false;im.className='enhanced';im.src='enhanced/'+encodeURIComponent(p.file.replace(/\.webp$/, '')+'-'+p.q+'.png');el.append(im)}
+  else{el.classList.add('missing');const wrap=document.createElement('div'),title=document.createElement('strong'),msg=document.createElement('span');title.textContent=p.label;msg.textContent='Scan not yet uploaded';wrap.append(title,msg);el.append(wrap)}
+  book.append(el)
+ }
+ jump.value=current;prev.disabled=current===0;next.disabled=current===spreads.length-1;
+ document.querySelector('#counter').textContent=(current+1)+' / '+spreads.length;
+ measure();stage.scrollLeft=0;stage.scrollTop=0;
+ if(anim){book.classList.remove('turn');void book.offsetWidth;book.classList.add('turn');}
+}
+function go(i){i=Math.max(0,Math.min(spreads.length-1,i));if(i!==current){current=i;render(true)}}
+prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);jump.onchange=()=>go(+jump.value);
+zoomButton.onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2.5:1;zoomButton.textContent=zoom===1?'Fit':zoom+'×';measure();stage.scrollLeft=0;stage.scrollTop=0};
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='Unavailable'}};
+if(!document.fullscreenEnabled)full.hidden=true;
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';measure()});
+document.addEventListener('keydown',e=>{if(e.target.matches('select,button'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(spreads.length-1)}});
+let touch=null;
+stage.addEventListener('touchstart',e=>{if(e.touches.length===1&&zoom===1){const t=e.touches[0];touch=[t.clientX,t.clientY]}else touch=null},{passive:true});
+stage.addEventListener('touchend',e=>{if(touch&&zoom===1){let t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)go(current+(dx<0?1:-1));}touch=null},{passive:true});
+stage.addEventListener('touchcancel',()=>touch=null,{passive:true});
+new ResizeObserver(measure).observe(stage);render();
+</script></body></html>
