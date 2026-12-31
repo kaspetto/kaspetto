@@ -70,7 +70,7 @@ function render(anim=false){
  book.replaceChildren();
  for(const p of spreads[current]){
   const el=document.createElement('div');el.className='page';el.setAttribute('role','img');el.setAttribute('aria-label',p.label+(p.file?'':' — not uploaded'));
-  if(p.file){const im=document.createElement('img');im.alt='';im.draggable=false;im.className='enhanced';im.src='enhanced/'+encodeURIComponent(p.file.replace(/\.webp$/, '')+'-'+p.q+'.png');im.onerror=()=>{im.remove();el.classList.add('missing');el.textContent=p.label+' — image unavailable'};el.append(im)}
+  if(p.file){const im=document.createElement('img');im.alt='';im.draggable=false;im.className='enhanced';im.src='enhanced/'+encodeURIComponent(p.file.replace(/\.webp$/, '')+'-'+p.q+'.png')+(p.label==='Page 43'?'?v=restored-43':'');im.onerror=()=>{im.remove();el.classList.add('missing');el.textContent=p.label+' — image unavailable'};el.append(im)}
   else{el.classList.add('missing');const wrap=document.createElement('div'),title=document.createElement('strong'),msg=document.createElement('span');title.textContent=p.label;msg.textContent='Scan not yet uploaded';wrap.append(title,msg);el.append(wrap)}
   book.append(el)
  }
