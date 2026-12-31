@@ -9,7 +9,8 @@ FEEDS=[
  ('gary','https://www.spreaker.com/show/7148238/episodes/feed'),
  ('missler','https://feeds.soundcloud.com/users/soundcloud:users:654886917/sounds.rss'),
  ('mcgee','https://www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast.xml'),
- ('mcgee','https://kcasradio.org/wire/podcast-thrubible.rss'),
+ ('mcgee','https://www.lighthouse.radio/feed/podcast/thru-the-bible/'),
+ ('mcgee','https://www.670kltt.com/podcast/thru-the-bible/feed/?post_type=episode'),
  ('mitchell','https://feeds.simplecast.com/0XkBQua6')]
 SOURCES={'gary':'https://studies.prophecywatchers.com/','missler':'https://www.khouse.org/on-demand','mcgee':'https://ttb.org/','mitchell':'https://www.biblemysteriespodcast.com/listen','mitchell-study':'https://www.biblemysteriespodcast.com/listen'}
 def plain(v): return ' '.join(html.unescape(re.sub(r'<[^>]*>',' ',v or '')).split())
