@@ -7,7 +7,7 @@ let miniDrag=null,fullMode=false,nativeFullscreen=false,previousFocus=null;
 const local=Array.from({length:7},(_,i)=>({x:i*12288,w:Math.min(12288,W-i*12288),img:new Image()}));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
-let done=new Set(read('adams-studied-v1',[])), notes=read('adams-notes-v1',{});
+let done=new Set(read('adams-studied-v1',[]));
 const date=e=>e.year<0?Math.abs(e.year)+' BC':e.year+' AD';
 overview.onload=schedule;overview.onerror=()=>{$('status').textContent='Overview unavailable'};overview.src='chart-overview.jpg';
 local.forEach((t,i)=>{t.img.onload=schedule;t.img.src='tiles/'+i+'.jpg'});
@@ -106,9 +106,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullMode){e.prevent
 $('print').onclick=()=>{document.querySelectorAll('.verse').forEach(d=>d.open=true);window.print()};
 function displayResults(){let q=$('query').value.trim().toLowerCase().replace(/\s+/g,' '),filter=$('filter').value;let matches=entries.filter(e=>(filter==='all'||filter===e.category)&&(!q||[e.title,e.summary,date(e),e.category,...e.verses.map(v=>v[0])].join(' ').toLowerCase().includes(q)));$('count').textContent=matches.length+' topics';$('results').replaceChildren(...matches.map(e=>{let b=document.createElement('button');b.className='result';let a=document.createElement('span');a.textContent=(done.has(e.id)?'✓ ':'')+e.title;let d=document.createElement('span');d.textContent=date(e);b.append(a,d);b.onclick=()=>select(e.id-1);return b}));if(!matches.length){let p=document.createElement('p');p.textContent='No matching topics. Try a name or period.';$('results').append(p)}}
 $('query').oninput=displayResults;$('filter').onchange=displayResults;
-function select(i){if(window.chartSearch?.active)window.chartSearch.leave();selected=(i+entries.length)%entries.length;let e=entries[selected];$('find').classList.add('hide');$('study').classList.add('open');$('category').textContent=e.category;$('topic').textContent=e.title;$('date').textContent=date(e)+' · chronological region';$('summary').textContent=e.summary;$('question').textContent=e.question;$('progress').textContent=(selected+1)+' / '+entries.length;$('done').textContent=done.has(e.id)?'✓ Studied':'Mark studied';$('note').value=notes[e.id]||'';
- $('verses').replaceChildren(...e.verses.map(([ref,verse],idx)=>{let d=document.createElement('details');d.className='verse';d.open=idx===0;let s=document.createElement('summary');s.textContent=ref+' · KJV';let p=document.createElement('p');p.textContent=verse;d.append(s,p);return d}));focusAt(e.x,e.y)}
-$('note').oninput=()=>{if(selected<0)return;notes[entries[selected].id]=$('note').value;save('adams-notes-v1',notes)};
+
+function renderMissler(e){
+ const host=$('missler-study'), video=window.misslerVideos[e.title];host.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='Chuck Missler · Video study';host.append(heading);
+ if(!video||!video.id){const p=document.createElement('p');p.className='missler-unavailable';p.textContent='No sufficiently relevant Chuck Missler video was verified for this historical topic.';host.append(p);return}
+ const a=document.createElement('a');a.className='missler-video';a.href='https://www.youtube.com/watch?v='+video.id+(Number.isInteger(video.startSeconds)&&video.startSeconds>=0?'&t='+video.startSeconds+'s':'');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Watch '+video.title+' on YouTube');
+ const img=document.createElement('img');img.src='missler-thumbs/'+video.id+'.jpg';img.alt='Original YouTube thumbnail for '+video.title;img.width=480;img.height=360;
+ const text=document.createElement('div'), title=document.createElement('strong');title.textContent=video.title;
+ const meta=document.createElement('small');meta.textContent='Koinonia House'+(video.duration?' · '+video.duration:'');
+ const scope=document.createElement('small');scope.className='scope';scope.textContent=video.scope==='direct'?'Topic study':'Related overview';
+ const formatTime=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=String(t%60).padStart(2,'0');return (h?h+':'+String(m).padStart(2,'0'):m)+':'+sec};
+ const timestamp=document.createElement('small');timestamp.className='missler-time';
+ if(Number.isInteger(video.startSeconds)&&video.startSeconds>=0){const approx=/approximate/i.test(video.timeMethod||'');timestamp.textContent=(approx?'≈ ':'')+formatTime(video.startSeconds)+' · '+(video.chapterLabel||'Relevant section')+' · tap to jump'}
+ else{timestamp.textContent=video.scope==='direct'?'Topic-specific lecture · exact segment time not verified':'Topic timestamp not verified · full lecture'}
+ text.append(title,meta,scope,timestamp);a.append(img,text);host.append(a);
+ if(video.additional?.length){const list=document.createElement('div');list.className='missler-chapters';for(const ch of video.additional){const link=document.createElement('a');link.className='missler-chapter';link.href='https://www.youtube.com/watch?v='+video.id+'&t='+ch.seconds+'s';link.target='_blank';link.rel='noopener noreferrer';link.textContent=formatTime(ch.seconds)+' · '+ch.label;list.append(link)}host.append(list)}
+ const why=document.createElement('p');why.className='missler-topic-reason';why.textContent=video.why;host.append(why)
+}
+
+function select(i){if(window.chartSearch?.active)window.chartSearch.leave();selected=(i+entries.length)%entries.length;let e=entries[selected];$('find').classList.add('hide');$('study').classList.add('open');$('category').textContent=e.category;$('topic').textContent=e.title;$('date').textContent=date(e)+' · chronological region';$('summary').textContent=e.summary;$('question').textContent=e.question;$('progress').textContent=(selected+1)+' / '+entries.length;$('done').textContent=done.has(e.id)?'✓ Studied':'Mark studied';
+ $('verses').replaceChildren(...e.verses.map(([ref,verse],idx)=>{let d=document.createElement('details');d.className='verse';d.open=idx===0;let s=document.createElement('summary');s.textContent=ref+' · KJV';let p=document.createElement('p');p.textContent=verse;d.append(s,p);return d}));renderMissler(e);focusAt(e.x,e.y)}
+
 $('done').onclick=()=>{let id=entries[selected].id;if(done.has(id))done.delete(id);else done.add(id);save('adams-studied-v1',[...done]);$('done').textContent=done.has(id)?'✓ Studied':'Mark studied';schedule()};
 $('back').onclick=()=>{$('find').classList.remove('hide');$('study').classList.remove('open');displayResults()};
 $('begin').onclick=()=>select(Math.max(0,entries.findIndex(e=>!done.has(e.id))));$('prev').onclick=()=>window.chartSearch?.active?window.chartSearch.previous():select(selected<0?0:selected-1);$('next').onclick=()=>window.chartSearch?.active?window.chartSearch.next():select(selected+1);
