@@ -2,6 +2,8 @@
 const $=id=>document.getElementById(id), stage=$('stage'), canvas=$('canvas'), ctx=canvas.getContext('2d'), W=80890,H=8618, base='https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~226099~5505934';
 let sw=0,sh=0,scale=0,ox=0,oy=0,dpr=1,show=true,selected=-1,frame=0,failures=0;
 let cache=new Map(), pointers=new Map(), drag=null, overview=new Image();
+const mini=$('mini'), fullButton=$('max'), fullMain=document.querySelector('main');
+let miniDrag=null,fullMode=false,nativeFullscreen=false,previousFocus=null;
 const local=Array.from({length:7},(_,i)=>({x:i*12288,w:Math.min(12288,W-i*12288),img:new Image()}));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
@@ -29,7 +31,7 @@ function render(){frame=0;if(!sw||!scale)return;ctx.setTransform(dpr,0,0,dpr,0,0
  $('quality').textContent=requested?(loaded===requested?'High-resolution archive tiles':failures?'Some archive detail unavailable; overview retained':'Loading archival detail…'):'Archival image · 80,890 × 8,618 px';
  $('status').textContent=Math.round(scale/minScale()*100)+'% · '+(window.chartSearch?.active?window.chartSearch.status():done.size+'/'+entries.length+' studied');
  if(window.chartSearch?.active)window.chartSearch.draw(ctx);
- let left=Math.max(0,-ox/(W*scale)),right=Math.min(1,(sw-ox)/(W*scale));$('extent').style.left=(left*100)+'%';$('extent').style.width=((right-left)*100)+'%';
+ let left=Math.max(0,-ox/(W*scale)),right=Math.min(1,(sw-ox)/(W*scale));$('extent').style.left=(left*100)+'%';$('extent').style.width=((right-left)*100)+'%';let center=Math.round((left+right)*50);mini.setAttribute('aria-valuenow',center);mini.setAttribute('aria-valuetext',center+'% across chart');
  for(const [i,m] of markerEls.entries()){const e=entries[i],x=ox+e.x*W*scale;let y=oy+e.y*H*scale;const zoomed=scale/minScale()>2.6;const crowded=!zoomed&&i!==selected&&i%3!==0;const off=x<0||x>sw||y<0||y>sh;m.style.display=!show||window.chartSearch?.active||off||crowded?'none':'grid';m.style.left=x+'px';m.style.top=(y-(zoomed?(i%3)*22:0))+'px';m.classList.toggle('sel',i===selected);}
 }
 const markerEls=entries.map((e,i)=>{const b=document.createElement('button');b.className='marker';b.textContent=e.id;b.title=e.title;b.setAttribute('aria-label',e.title);b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',ev=>{ev.stopPropagation();select(i)});$('markers').append(b);return b});
@@ -41,11 +43,66 @@ stage.addEventListener('pointerdown',e=>{if(e.button!==0)return;window.chartSear
 stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,coord(e));let g=geometry();if(drag&&g){if(g.d&&drag.d)zoom(g.d/drag.d,drag.x,drag.y);ox+=g.x-drag.x;oy+=g.y-drag.y;constrain();schedule()}drag=g});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{if(event==='pointerup')window.chartSearch?.pointerUp(e);pointers.delete(e.pointerId);drag=geometry()});
 stage.addEventListener('dblclick',e=>{let p=coord(e);zoom(2,p.x,p.y)});
-$('mini').addEventListener('pointerdown',e=>{let r=$('mini').getBoundingClientRect();let x=(e.clientX-r.left)/r.width;if(scale<minScale()*2)focusAt(x);else{ox=sw/2-x*W*scale;constrain();schedule()}});
+// Drag the highlighted viewport with its original grab offset. Tapping beyond it jumps there.
+function miniPosition(e){let r=mini.getBoundingClientRect();return r.width?Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)):0}
+function miniCenter(x){ox=sw/2-Math.max(0,Math.min(1,x))*W*scale;constrain();schedule()}
+mini.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||miniDrag||!scale)return;
+ e.preventDefault();const x=miniPosition(e),left=Math.max(0,-ox/(W*scale)),right=Math.min(1,(sw-ox)/(W*scale)),center=(left+right)/2;
+ let offset=0;
+ if(scale<minScale()*2)focusAt(x);
+ else if(x>=left&&x<=right)offset=x-center;
+ else miniCenter(x);
+ miniDrag={id:e.pointerId,offset};mini.setPointerCapture(e.pointerId);mini.classList.add('dragging');
+});
+mini.addEventListener('pointermove',e=>{if(miniDrag?.id===e.pointerId)miniCenter(miniPosition(e)-miniDrag.offset)});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])mini.addEventListener(event,e=>{
+ if(miniDrag?.id!==e.pointerId)return;
+ if(event==='pointerup')miniCenter(miniPosition(e)-miniDrag.offset);
+ miniDrag=null;mini.classList.remove('dragging');
+ if(mini.hasPointerCapture(e.pointerId))mini.releasePointerCapture(e.pointerId);
+});
+mini.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(e.key)||!scale)return;
+ e.preventDefault();e.stopPropagation();
+ let center=Math.max(0,Math.min(1,(sw/2-ox)/(W*scale)));
+ let step=(e.key==='PageUp'||e.key==='PageDown')?sw/(W*scale):sw/(W*scale)*.25;
+ let next=e.key==='Home'?0:e.key==='End'?1:center+(e.key==='ArrowLeft'||e.key==='PageUp'?-step:step);
+ if(scale<minScale()*2)focusAt(next);else miniCenter(next);
+});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='+'||e.key==='='){zoom(1.5);e.preventDefault()}if(e.key==='-'){zoom(1/1.5);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ox+=(e.key==='ArrowLeft'?1:-1)*sw*.17;constrain();schedule()}});
 $('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(1/1.6);$('fit').onclick=fit;
 $('points').onclick=()=>{if(window.chartSearch?.active){window.chartSearch.toggleMarkers();return}show=!show;$('points').textContent=show?'Hide Points':'Show Points';$('points').classList.toggle('active',show);schedule()};
-$('max').onclick=()=>{document.body.classList.toggle('maximize');$('max').textContent=document.body.classList.contains('maximize')?'▣':'⛶'};
+function activeFullscreen(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function fullscreenUI(on){
+ fullMode=on;document.body.classList.toggle('chart-fullscreen',on);
+ fullButton.textContent=on?'⛶ Exit Full Screen':'⛶ Full Screen';
+ fullButton.setAttribute('aria-pressed',String(on));
+ fullButton.setAttribute('aria-label',on?'Exit full screen':'Enter full screen');
+ fullButton.title=on?'Return to normal chart view':'View chart full screen';
+ requestAnimationFrame(resize);
+}
+async function enterFull(){
+ previousFocus=document.activeElement;nativeFullscreen=false;
+ // Browser fullscreen where supported. The fixed viewport mode works on phones without that API.
+ fullscreenUI(true);
+ const request=fullMain.requestFullscreen||fullMain.webkitRequestFullscreen;
+ if(request){try{await request.call(fullMain);nativeFullscreen=activeFullscreen()===fullMain}catch{/* Fixed viewport fallback remains active. */}}
+ fullButton.focus({preventScroll:true});
+}
+async function leaveFull(){
+ const exit=document.exitFullscreen||document.webkitExitFullscreen;
+ if(activeFullscreen()===fullMain&&exit){try{await exit.call(document)}catch{/* Restore normal layout regardless. */}}
+ nativeFullscreen=false;fullscreenUI(false);previousFocus?.focus?.({preventScroll:true});
+}
+fullButton.onclick=()=>{if(fullMode)leaveFull();else enterFull()};
+function onNativeFullscreen(){
+ if(activeFullscreen()===fullMain){nativeFullscreen=true;fullscreenUI(true)}
+ else if(nativeFullscreen){nativeFullscreen=false;fullscreenUI(false);previousFocus?.focus?.({preventScroll:true})}
+}
+document.addEventListener('fullscreenchange',onNativeFullscreen);
+document.addEventListener('webkitfullscreenchange',onNativeFullscreen);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullMode){e.preventDefault();leaveFull()}});
 $('print').onclick=()=>{document.querySelectorAll('.verse').forEach(d=>d.open=true);window.print()};
 function displayResults(){let q=$('query').value.trim().toLowerCase().replace(/\s+/g,' '),filter=$('filter').value;let matches=entries.filter(e=>(filter==='all'||filter===e.category)&&(!q||[e.title,e.summary,date(e),e.category,...e.verses.map(v=>v[0])].join(' ').toLowerCase().includes(q)));$('count').textContent=matches.length+' topics';$('results').replaceChildren(...matches.map(e=>{let b=document.createElement('button');b.className='result';let a=document.createElement('span');a.textContent=(done.has(e.id)?'✓ ':'')+e.title;let d=document.createElement('span');d.textContent=date(e);b.append(a,d);b.onclick=()=>select(e.id-1);return b}));if(!matches.length){let p=document.createElement('p');p.textContent='No matching topics. Try a name or period.';$('results').append(p)}}
 $('query').oninput=displayResults;$('filter').onchange=displayResults;
