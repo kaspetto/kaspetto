@@ -30,7 +30,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #a9c6ff;outline-offs
 @media(orientation:portrait){#stage{padding:8px}}
 @media(prefers-reduced-motion:reduce){#book.turn{animation:none}}
 </style></head><body>
-<header><h1>Bible Survey</h1><div class="status">Pages 17–36 not yet available</div></header>
+<header><h1>Bible Survey</h1><div class="status">Complete edition · 55 numbered pages</div></header>
 <div class="rotate-hint" role="note"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="6" width="12" height="21" rx="2"/><path d="M20 9h7v17H19M19 4a10 10 0 0 1 10 10m-4-3 4 3 2-4"/></svg><span><strong>Rotate your phone sideways</strong> Landscape mode gives you a larger, easier-to-read two-page spread.</span></div>
 <main id="stage" aria-label="Book reader"><div id="book"></div></main>
 <footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Zoom">Fit</button><button id="full" aria-label="Toggle fullscreen">Full screen</button></footer>
@@ -40,6 +40,9 @@ const pages=[scan('1 front.webp',1,'Front cover'),scan('1 back 1.webp',0,'Inside
 for(let p=1;p<=55;p++){
  let f=null,q=null;
  if(p<=16){let s=2+Math.floor((p-1)/4),i=(p-1)%4;f=s+(i%2?' back.webp':' front.webp');q=[1,0,3,2][i];}
+ else if(p>=17&&p<=24){let s=6+Math.floor((p-17)/4),i=(p-17)%4;f=s+(i%2?' back.webp':' front.webp');q=[1,0,3,2][i];}
+ else if(p>=25&&p<=28){f=(p===25||p===28)?'8 front.webp':'8 back.webp';q=(p===25||p===27)?1:0;}
+ else if(p>=29&&p<=36){let s=6+Math.floor((36-p)/4),i=(36-p)%4;f=s+(i%2?' back.webp':' front.webp');q=[0,1,2,3][i];}
  else if(p>=37&&p<=52){let s=2+Math.floor((52-p)/4),i=(52-p)%4;f=s+(i%2?' back.webp':' front.webp');q=[0,1,2,3][i];}
  else if(p===53){f='1 back 1.webp';q=3;}
  else if(p===54){f='1 front.webp';q=2;}
@@ -88,3 +91,4 @@ stage.addEventListener('touchend',e=>{if(touch&&zoom===1){let t=e.changedTouches
 stage.addEventListener('touchcancel',()=>touch=null,{passive:true});
 new ResizeObserver(measure).observe(stage);render();
 </script></body></html>
+
