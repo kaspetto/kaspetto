@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#222731">
-<title>Kaspetto News</title>
+<title>Daily News and Podcasts | Kaspetto</title>
 <style>:root{
  color-scheme:dark;--edge:#080a10;--sky:#90c9ff;--warm:#ffcd61;--metal:linear-gradient(#5f6879,#444d5e 43%,#384150 51%,#353d49 92%,#2c3340);
  --lift:inset 1px 1px #a2abba,inset -1px -1px #1b202b,inset 2px 2px #ffffff14,0 1px #ffffff13;
@@ -128,13 +128,14 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
  #choose b{font-size:11px;padding:1px 4px}
 }
 </style>
+<link rel="stylesheet" href="./podcasts.css">
 </head>
 <body>
 <div class="rack">
 <header>
   <div class="rail">
     <div class="brand">
-      <h1>Kaspetto <em>News</em></h1>
+      <h1>Daily News <em>and Podcasts</em></h1>
       <a class="home" href="https://kaspetto.github.io/kaspetto/">Kaspetto Home</a>
     </div>
     <div class="ribs" aria-hidden="true"></div>
@@ -149,9 +150,16 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
     </aside>
   </div>
 </header>
+<section id="podcasts" aria-label="Daily podcasts">
+<div class="pod-head"><h2>Daily Podcasts</h2><a href="#feed">News categories</a></div>
+<div class="pod-player"><div class="pod-now"><strong id="podNowTitle">Choose a podcast episode</strong><small id="podNowMeta">Now playing</small><a id="podOpen" target="_blank" rel="noopener noreferrer" hidden>Publisher episode</a></div><div class="pod-audio"><audio id="podAudio" controls preload="none" aria-label="Podcast audio player"></audio><label class="pod-speed">Playback speed <select id="podSpeed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><div class="pod-player-actions"><button class="key" id="podSave" disabled>Save ☆</button><button class="key" id="podPin" disabled>Highlight ◇</button><button class="key" id="podDownload" disabled>Download</button></div></div>
+<div class="pod-operation" id="podNotice" role="status">Loading podcast index…</div>
+<div class="pod-highlights"><h3>Podcast highlights</h3><div id="podFeatures" class="pod-feature-grid"></div></div>
+<div class="pod-controls"><button class="key" data-pod-mode="latest" aria-pressed="true">Latest</button><button class="key" data-pod-mode="archive">Gary's archive</button><button class="key" id="podSavedTab" data-pod-mode="saved">Saved</button><button class="key" id="podHighlightTab" data-pod-mode="highlighted">Highlighted</button><div class="pod-filter"><select id="podShow" aria-label="Podcast presenter"><option value="all">All podcasts</option><option value="gary">Gary Stearman only</option><option value="missler">Chuck Missler — 66/40</option><option value="mcgee">J. Vernon McGee — Bible Bus</option><option value="mitchell">Scott Mitchell — Bible Mysteries</option><option value="mitchell-study">Scott Mitchell — Sunday studies</option></select><input id="podSearch" type="search" placeholder="Search podcasts" aria-label="Search podcast titles"></div></div>
+<div class="pod-list" id="podList"></div><div class="pod-foot"><span id="podCount"></span><button class="key" id="podMore" hidden>More episodes</button><span id="podStatus"></span><div class="pod-source-links"><a href="https://studies.prophecywatchers.com/" target="_blank" rel="noopener">Studies with Stearman archive</a><a href="https://www.khouse.org/on-demand" target="_blank" rel="noopener">Koinonia House 66/40</a><a href="https://ttb.org/" target="_blank" rel="noopener">Bible Bus</a><a href="https://www.biblemysteriespodcast.com/listen" target="_blank" rel="noopener">Scott Mitchell's studies</a></div></div></section>
 <main id="feed" aria-label="News categories"></main>
 <footer><details><summary>Sources &amp; feed status</summary><div id="publishers"></div>
-<div id="network"><a href="https://www.thethinkingconservative.com/jerome-corsis-substack/">Jerome Corsi index</a> · <a href="https://prophecywatchers.substack.com/s/news">Substack News</a> · <a href="https://prophecywatchers.substack.com/archive">Substack archive</a> · <a href="https://prophecywatchers.substack.com/t/articles">Substack articles</a> · <a href="https://prophecywatchers.com/articles/">Website articles</a> · <a href="https://prophecywatchers.com/videos/">Video archive</a> · <a href="https://prophecywatchers.com/radio/">Radio archive</a> · <a href="https://www.youtube.com/channel/UC3X8sYjKJuDefK1kiY9H4LA">YouTube channel</a> · <a href="https://prophecywatchers.substack.com/feed">Substack RSS</a> · <a href="https://podcasts.subsplash.com/03fe243/podcast.rss">Podcast RSS</a> · <a href="https://news-discovery-v1.jovialtiger512.chatgpt.site/">Original aggregator framework</a></div>
+<div id="network"><a href="https://www.thethinkingconservative.com/jerome-corsis-substack/">Jerome Corsi index</a> · <a href="https://studies.prophecywatchers.com/">Studies with Stearman archive</a> · <a href="https://news-discovery-v1.jovialtiger512.chatgpt.site/">Original aggregator framework</a></div>
 <p>Topics group related coverage. Theological interpretations and commentary reflect the views of their respective authors.</p>
 </details><span id="update" role="status"></span></footer>
 </div>
@@ -224,6 +232,11 @@ function ingest(data){
   for(const pub of Object.keys(data.counts||{}))publishers.add(pub.toLowerCase());
   function put(row,id,topic=''){
     const url=safe(row.url);if(!url||!row.title)return;
+    const origin=(row.source||'')+' '+(row.info||'')+' '+url;
+    if(/prophecy\s*watchers|prophecywatchers/i.test(origin)){
+      const title=row.title||'', description=(row.blurb||row.summary||row.description||'').slice(0,450);
+      if(!/\bstudies\s+with\s+stearman\b/i.test(title)&&!/\bgary stearman\b.*\b(?:studies|examines|teaches|discusses|explains|on|interviews|joins|welcomes)\b|\b(?:by|with)\s+gary stearman\b/i.test(title)&&!/\bGary Stearman\s+(?:welcomes|joins|teaches|explains|discusses|presents|examines|interviews|continues|explores|shares|speaks|looks|answers|takes|talks)\b/i.test(description))return;
+    }
     if(!index.has(url))index.set(url,{...row,url,ids:new Set()});
     const r=index.get(url);
     if(row.image&&!r.image)r.image=row.image;
@@ -413,4 +426,5 @@ async function start(){
 }
 ingest({});start();
 </script>
+<script src="./podcasts.js" defer></script>
 </body></html>

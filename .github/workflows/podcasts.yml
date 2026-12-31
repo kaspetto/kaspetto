@@ -1,0 +1,36 @@
+name: Refresh daily podcasts
+on:
+  push:
+    paths: ['.github/workflows/podcasts.yml','news/refresh-podcasts.py']
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+concurrency:
+  group: news-feed-refresh
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve public podcast RSS metadata
+        run: python3 news/refresh-podcasts.py
+      - name: Save podcast index
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp news/podcasts.json "$RUNNER_TEMP/podcasts.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/podcasts.json" news/podcasts.json
+            git add news/podcasts.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh filtered daily podcasts and archives'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
