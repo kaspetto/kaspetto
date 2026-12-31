@@ -7,12 +7,13 @@ body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(#303438,#1c1e20);border-bottom:1px solid #42474c;flex:none}
 h1{font-size:17px;letter-spacing:.01em;font-weight:600;margin:0;white-space:nowrap}
 .status{color:#e6c68a;font-size:13px}
-#stage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:4px 12px;overscroll-behavior:contain;touch-action:pan-x pan-y}
-#stage.zoomed{display:block}
+#stage{flex:1;min-height:0;overflow:auto;padding:4px 12px;overscroll-behavior:contain;touch-action:none;scrollbar-width:thin;user-select:none;cursor:grab}
+#stage.dragging{cursor:grabbing}
+#reader-space{display:flex;min-width:100%;min-height:100%;width:max-content;height:max-content;align-items:center;justify-content:center}
 #book{display:flex;flex:none;align-items:stretch;justify-content:center;margin:auto;box-shadow:0 8px 28px #000b;isolation:isolate;position:relative}
 #book.turn{animation:turn .21s ease-out}@keyframes turn{from{opacity:.65;transform:scale(.993)}to{opacity:1;transform:scale(1)}}
 .page{position:relative;overflow:hidden;background:#393939;flex:none;aspect-ratio:1187/1536}
-.page img{position:absolute;max-width:none;display:block;width:200%;height:200%;pointer-events:none;user-select:none}
+.page img{position:absolute;max-width:none;display:block;width:100%;height:100%;left:0;top:0;pointer-events:none;user-select:none}
 .page img.enhanced{width:100%;height:100%;left:0;top:0}.page+.page{border-left:1px solid #161616}
 .rotate-hint{display:none}
 @media(orientation:portrait) and (max-width:900px){.rotate-hint{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;padding:10px 12px;background:#282d31;border-bottom:1px solid #59606a;color:#f3e7cd;font-size:14px;text-align:center}.rotate-hint svg{width:29px;height:29px;flex:none}.rotate-hint strong{display:block;color:#fff}}
@@ -32,8 +33,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #a9c6ff;outline-offs
 </style></head><body>
 <header><h1>Bible Survey</h1><div class="status">Complete edition · 55 numbered pages</div></header>
 <div class="rotate-hint" role="note"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="6" width="12" height="21" rx="2"/><path d="M20 9h7v17H19M19 4a10 10 0 0 1 10 10m-4-3 4 3 2-4"/></svg><span><strong>Rotate your phone sideways</strong> Landscape mode gives you a larger, easier-to-read two-page spread.</span></div>
-<main id="stage" aria-label="Book reader"><div id="book"></div></main>
-<footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Zoom">Fit</button><button id="full" aria-label="Toggle fullscreen">Full screen</button></footer>
+<main id="stage" aria-label="Book reader: pinch to zoom, drag to scroll, swipe at fit to turn pages" tabindex="0"><div id="reader-space"><div id="book"></div></div></main>
+<footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Change zoom level" title="Pinch to zoom or click to change zoom">Fit</button><button id="full" aria-label="Toggle fullscreen">Full screen</button></footer>
 <script>
 const scan=(file,q,label)=>({file,q,label});
 const pages=[scan('1 front.webp',1,'Front cover'),scan('1 back 1.webp',0,'Inside front cover'),scan('1 front.webp',3,'Title page'),scan('1 back 1.webp',2,'Preface')];
@@ -63,13 +64,13 @@ function measure(){
  const fit=Math.max(45,Math.min((stage.clientWidth-padX)/n,(stage.clientHeight-padY)*r));
  book.style.width=(fit*n*zoom)+'px';
  for(const el of book.children){el.style.width=(fit*zoom)+'px';el.style.height=(fit*zoom/r)+'px';}
- stage.classList.toggle('zoomed',zoom>1);
+ zoomButton.textContent=zoom<=1.001?'Fit':Math.round(zoom*100)+'%';
 }
 function render(anim=false){
  book.replaceChildren();
  for(const p of spreads[current]){
   const el=document.createElement('div');el.className='page';el.setAttribute('role','img');el.setAttribute('aria-label',p.label+(p.file?'':' — not uploaded'));
-  if(p.file){const im=document.createElement('img');im.alt='';im.draggable=false;im.className='enhanced';im.src='enhanced/'+encodeURIComponent(p.file.replace(/\.webp$/, '')+'-'+p.q+'.png');el.append(im)}
+  if(p.file){const im=document.createElement('img');im.alt='';im.draggable=false;im.className='enhanced';im.src='enhanced/'+encodeURIComponent(p.file.replace(/\.webp$/, '')+'-'+p.q+'.png');im.onerror=()=>{im.remove();el.classList.add('missing');el.textContent=p.label+' — image unavailable'};el.append(im)}
   else{el.classList.add('missing');const wrap=document.createElement('div'),title=document.createElement('strong'),msg=document.createElement('span');title.textContent=p.label;msg.textContent='Scan not yet uploaded';wrap.append(title,msg);el.append(wrap)}
   book.append(el)
  }
@@ -80,15 +81,76 @@ function render(anim=false){
 }
 function go(i){i=Math.max(0,Math.min(spreads.length-1,i));if(i!==current){current=i;render(true)}}
 prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);jump.onchange=()=>go(+jump.value);
-zoomButton.onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2.5:1;zoomButton.textContent=zoom===1?'Fit':zoom+'×';measure();stage.scrollLeft=0;stage.scrollTop=0};
+function center(){const r=stage.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
+function changeZoom(z,from=center(),to=from){
+ const old=book.getBoundingClientRect(),fx=(from.x-old.left)/old.width,fy=(from.y-old.top)/old.height;
+ zoom=Math.max(1,Math.min(5,z));if(zoom<1.01)zoom=1;
+ measure();
+ const now=book.getBoundingClientRect();
+ stage.scrollLeft+=now.left+fx*now.width-to.x;
+ stage.scrollTop+=now.top+fy*now.height-to.y;
+}
+zoomButton.onclick=()=>changeZoom(zoom<1.49?1.5:zoom<2.49?2.5:zoom<3.99?4:1);
+stage.addEventListener('wheel',e=>{
+ if(!(e.ctrlKey||e.metaKey))return;
+ e.preventDefault();const point={x:e.clientX,y:e.clientY};changeZoom(zoom*Math.exp(-e.deltaY*.008),point);
+},{passive:false});
+stage.addEventListener('dblclick',e=>{const point={x:e.clientX,y:e.clientY};changeZoom(zoom>1?1:2,point)});
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='Unavailable'}};
 if(!document.fullscreenEnabled)full.hidden=true;
 document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';measure()});
-document.addEventListener('keydown',e=>{if(e.target.matches('select,button'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(spreads.length-1)}});
-let touch=null;
-stage.addEventListener('touchstart',e=>{if(e.touches.length===1&&zoom===1){const t=e.touches[0];touch=[t.clientX,t.clientY]}else touch=null},{passive:true});
-stage.addEventListener('touchend',e=>{if(touch&&zoom===1){let t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)go(current+(dx<0?1:-1));}touch=null},{passive:true});
-stage.addEventListener('touchcancel',()=>touch=null,{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.matches('select,button'))return;if(e.key==='+'||e.key==='='){e.preventDefault();changeZoom(zoom*1.25)}else if(e.key==='-'){e.preventDefault();changeZoom(zoom/1.25)}else if(e.key==='0'){e.preventDefault();changeZoom(1)}else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(spreads.length-1)}});
+const pointers=new Map();
+let gesture=null,usedPinch=false;
+const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const position=e=>({x:e.clientX,y:e.clientY});
+function beginPinch(){
+ const [a,b]=pointers.values();
+ gesture={kind:'pinch',mid:midpoint(a,b),dist:Math.max(1,distance(a,b))};
+ usedPinch=true;stage.classList.add('dragging');
+}
+stage.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ if(pointers.size===0)usedPinch=false;
+ const p=position(e);
+ pointers.set(e.pointerId,p);
+ stage.setPointerCapture(e.pointerId);
+ if(pointers.size===2)beginPinch();
+ else if(pointers.size===1)gesture={kind:zoom>1?'pan':'swipe',start:p,last:p};
+});
+stage.addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const p=position(e);pointers.set(e.pointerId,p);
+ if(pointers.size>=2){
+  if(!gesture||gesture.kind!=='pinch')beginPinch();
+  const [a,b]=pointers.values(),mid=midpoint(a,b),dist=Math.max(1,distance(a,b));
+  changeZoom(zoom*dist/gesture.dist,gesture.mid,mid);
+  gesture={kind:'pinch',mid,dist};
+ }else if(gesture?.kind==='pan'){
+  stage.classList.add('dragging');stage.scrollLeft+=gesture.last.x-p.x;stage.scrollTop+=gesture.last.y-p.y;gesture.last=p;
+ }
+});
+function finishPointer(e,cancelled=false){
+ if(!pointers.has(e.pointerId))return;
+ const p=position(e),g=gesture;
+ pointers.delete(e.pointerId);
+ if(pointers.size>=2)beginPinch();
+ else if(pointers.size===1){
+  const rem=pointers.values().next().value;
+  gesture={kind:'pan',start:rem,last:rem};
+ }else{
+  if(!cancelled&&!usedPinch&&g?.kind==='swipe'&&zoom===1&&e.pointerType!=='mouse'){
+   const dx=p.x-g.start.x,dy=p.y-g.start.y;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)go(current+(dx<0?1:-1));
+  }
+  gesture=null;usedPinch=false;stage.classList.remove('dragging');
+ }
+}
+stage.addEventListener('pointerup',e=>finishPointer(e));
+stage.addEventListener('pointercancel',e=>finishPointer(e,true));
+stage.addEventListener('lostpointercapture',e=>finishPointer(e,true));
 new ResizeObserver(measure).observe(stage);render();
 </script></body></html>
+
 
