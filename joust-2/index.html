@@ -1,0 +1,366 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07131a"><title>Joust 2 | Mountain Spire</title><style>
+*{box-sizing:border-box}canvas,.wing,.controls{touch-action:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07131a;color:#c5f7f2;font:14px system-ui,sans-serif;user-select:none}canvas{display:block;width:100%;height:100%;position:absolute;inset:0}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #3c8387;background:#0a2028da;border-radius:9px;padding:10px 12px;font-weight:650;touch-action:none}button:active,.pressed{background:#256c70;color:#fff;box-shadow:0 0 20px #5affdb55}button:focus-visible{outline:2px solid white}.top{position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}.top>*{pointer-events:auto}.brand{letter-spacing:.16em;font-size:17px;font-weight:800;color:#e6fff8}.subtitle{font:11px ui-monospace,monospace;letter-spacing:.1em;color:#79adae;margin-top:4px}.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:12px;padding:9px 10px}.stats{position:absolute;left:max(12px,env(safe-area-inset-left));top:78px;display:grid;gap:8px;pointer-events:none}.stat{border-left:2px solid #45caaf;padding-left:10px;text-shadow:0 1px 6px #000}.stat span{display:block;font:10px ui-monospace,monospace;letter-spacing:.12em;color:#89b9b9}.stat strong{font:700 23px ui-monospace,monospace;color:#d8fff0}.mode{position:absolute;top:78px;left:50%;transform:translateX(-50%);color:#f4ffdb;font:700 12px ui-monospace,monospace;letter-spacing:.14em;padding:7px 11px;border:1px solid #539997;background:#0b2024bb;border-radius:5px;white-space:nowrap;pointer-events:none}.axis{position:absolute;right:max(12px,env(safe-area-inset-right));top:78px;width:105px;font:11px ui-monospace,monospace;padding:9px;background:#091b22d9;border:1px solid #285456;border-radius:8px;pointer-events:none}.axis label{display:flex;justify-content:space-between;margin:5px 0 2px}.track{height:3px;background:#213e45;position:relative}.track i{position:absolute;height:5px;width:7px;top:-1px;background:#74f9d5;left:50%}.controls{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}.wing{pointer-events:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:clamp(92px,18vw,154px);height:clamp(88px,21vh,130px);border-radius:17px;background:#0c2831de;border:1.5px solid #70d9c5;font-size:13px;letter-spacing:.09em;box-shadow:inset 0 0 30px #31998d19}.wing svg{width:50px;height:35px;margin-bottom:3px}.wing small{font-size:10px;font-weight:400;letter-spacing:0;color:#9bc4c5}.mid{pointer-events:none;text-align:center;flex:1;max-width:330px;display:grid;justify-items:center;gap:6px}.hint{font-size:11px;line-height:1.35;color:#b6d5d3;text-shadow:0 1px 5px #000}.fallback{pointer-events:auto;font-size:11px;display:flex;gap:4px;align-items:center}.fallback button{padding:7px 9px}.toast{position:absolute;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 145px);left:50%;transform:translateX(-50%);font-size:12px;padding:9px 14px;background:#102e33e8;border:1px solid #5bad9e;border-radius:7px;max-width:85%;text-align:center;pointer-events:none;display:none}.modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#06151acb;z-index:5;padding:16px;touch-action:pan-y}.panel{width:min(460px,100%);background:#0d252e;border:1px solid #438f8b;border-radius:14px;padding:20px;max-height:95%;overflow:auto;touch-action:pan-y;box-shadow:0 12px 50px #0008}.panel h1{margin:0 0 6px;font-size:26px;letter-spacing:-.03em}.panel p{line-height:1.4;color:#a4caca;margin:8px 0}.guide{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.guide div{background:#163740;padding:9px;border-radius:7px}.guide b{display:block;color:#e4fff5}.guide small{color:#a2c7c7;line-height:1.3}.panel .actions{display:flex;gap:8px}.primary{background:#7ce8cb;color:#08292b;border-color:#7ce8cb;flex:1}.panel .secondary{flex:1}.modal[hidden]{display:none}@media(max-height:460px){.top{top:8px}.stats,.axis,.mode{top:55px}.stats{gap:4px}.stat strong{font-size:18px}.wing{height:82px}.hint{font-size:10px}.panel{padding:12px}.panel h1{font-size:22px}.guide{margin:8px 0}.guide div{padding:6px}.toast{bottom:96px}}@media(max-width:480px){.brand{font-size:14px}.subtitle{font-size:9px}.tools button{font-size:10px;padding:7px}.axis{width:88px}.mode{font-size:10px}.stats{top:70px}.axis,.mode{top:70px}.fallback button{padding:5px 6px}.wing{width:90px}.hint{font-size:10px}}
+.rotate-screen{display:none;position:absolute;inset:0;z-index:10;background:#07181f;align-items:center;justify-content:center;padding:24px;text-align:center}.rotate-screen .panel{max-width:360px}.rotate-screen svg{width:86px;height:86px;margin-bottom:10px;stroke:#8ee8cf;fill:none;stroke-width:2}.rotate-screen button{margin-top:12px;width:100%}@media(orientation:portrait){.rotate-screen{display:flex}}@media(orientation:landscape) and (max-height:360px){.panel{font-size:12px}.guide{grid-template-columns:repeat(4,1fr)}.panel p{margin:5px 0}.panel h1{font-size:20px}.wing{height:70px}.wing svg{height:26px}.stats{gap:2px}.stat strong{font-size:15px}.hint{font-size:9px}}
+.landing-info{position:absolute;top:115px;left:50%;transform:translateX(-50%);color:#f7d88b;text-shadow:0 1px 5px #000;font:700 11px ui-monospace,monospace;white-space:nowrap;pointer-events:none}@media(max-height:460px){.landing-info{top:90px}} 
+.modal .panel{display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 24px);touch-action:pan-y;overscroll-behavior:contain}.modal .actions{position:sticky;top:0;z-index:2;flex-shrink:0;background:#0d252e;padding:3px 0}.modal .actions button{min-height:44px;touch-action:manipulation}.modal h1,.modal p{flex-shrink:0}.modal .guide{flex-shrink:0}.modal .panel button{touch-action:manipulation}#calStatus{font-size:12px;color:#a4caca;margin:0}.modal[hidden]{display:none}@media(orientation:landscape) and (max-height:460px){.modal .panel{width:min(650px,100%);padding:10px;max-height:calc(100dvh - 12px);gap:3px}.modal{padding:6px}.modal .guide{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px 0}.modal .guide small{font-size:11px}.modal .panel h1{font-size:20px}.modal .panel p{font-size:12px;margin:2px 0}.modal .actions button{min-height:42px}}
+body.calibrating .rotate-screen{display:none!important}
+.hide-flight-data .mode.active-flight-mode{display:block;pointer-events:none;background:#102b34b9;padding:4px 7px;border-radius:5px;}
+.weapon-select{position:absolute;z-index:3;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px;border:1px solid #9e824e;background:#1b2426ed;border-radius:9px}.weapon-select button{height:38px;min-width:53px;padding:5px 8px;font-size:12px;color:#f5dba5;border-color:transparent;background:transparent;touch-action:manipulation}.weapon-select button[aria-pressed=true]{background:#d7aa5f;color:#17262c}.archery-score{position:absolute;left:50%;top:145px;transform:translateX(-50%);color:#ffdd97;font:700 12px ui-monospace,monospace;text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}.archery-on canvas{cursor:crosshair}.archery-on .hint{color:#ffe1a1}.archery-on .mode{border-color:#e1ad60;color:#ffdf9a}.top .tools{max-width:41vw}.top>div:first-child{max-width:29vw}.top .subtitle{white-space:nowrap}@media(max-height:460px){.archery-score{top:107px}.weapon-select button{height:35px}}@media(max-width:760px){.top .tools{gap:3px}.top .tools button{font-size:10px;padding:8px 6px}.top .subtitle{font-size:9px}.weapon-select button{min-width:43px;padding:4px 6px}}
+
+/* Contrast for the daylight arena */
+.top>div:first-child{background:#102b34cc;padding:7px 10px;border-radius:8px}.stats{padding:8px 10px;background:#102b34b9;border-radius:8px}.stat span{color:#cde6e5}.archery-score,.landing-info{background:#18333bd9;border-radius:5px;padding:3px 6px}.hint{background:#102b34a8;border-radius:5px;padding:3px 5px}.subtitle{color:#b6dedc}
+
+/* Compact camera/HUD controls and two-thumb speed strokes. */
+.top>div:first-child{padding:5px 7px}.camera-tools{display:flex;gap:4px;margin-top:5px}.camera-tools button{padding:6px 7px;font-size:12px;white-space:nowrap}
+.stats{top:115px}.hide-flight-data .stats,.hide-flight-data .axis,.hide-flight-data .mode,.hide-flight-data .landing-info,.hide-flight-data .archery-score{display:none}
+.stroke-handle{position:absolute;z-index:2;width:clamp(46px,8.2vw,84px);height:44px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;line-height:1.1;gap:2px;padding:3px;border-radius:13px;background:#142f38b8;border:1px solid #b0d5cc;color:#e8fff4;touch-action:none;user-select:none;transform:translateX(-50%);}
+.stroke-handle[data-side=L]{left:35%}.stroke-handle[data-side=R]{left:65%}.stroke-handle[data-dir=boost]{top:26%}.stroke-handle[data-dir=brake]{bottom:23%;border-color:#e2ba7d;color:#ffe8bc}.stroke-handle.stroking{background:#33796b;box-shadow:0 0 20px #acf7d0}.stroke-handle b{font-size:17px}.stroke-handle small{font-size:10px}
+.crashing .stroke-handle,.crashing .controls{opacity:.35;pointer-events:none}.dead-modal .panel{text-align:center}.dead-modal .panel button{width:100%;min-height:48px}.dead-modal .panel h1{color:#ffdeac}
+@media(max-height:460px){.stats{top:102px;padding:5px 6px}.camera-tools button{font-size:11px;padding:4px 5px}.stroke-handle{height:37px}.stroke-handle[data-dir=boost]{top:29%}.stroke-handle[data-dir=brake]{bottom:24%}.stroke-handle b{font-size:14px}.stroke-handle small{font-size:9px}.top>div:first-child{padding:3px 5px}.subtitle{margin-top:1px}.mode,.axis{top:55px}.archery-score{top:116px}}
+@media(max-width:850px) and (orientation:landscape){.camera-tools button{font-size:10px}.top{gap:3px}.tools{gap:3px}.tools button{font-size:10px;padding:6px}.weapon-select button{min-width:40px;padding:3px;font-size:10px}.weapon-select{left:49%;top:5px}}
+
+/* Unified side-mounted flap and speed controls. All central play space remains clear. */
+.top{z-index:4}
+.top .tools{max-width:66vw;align-items:center}
+.top .weapon-select{position:static;transform:none;display:flex;gap:2px;padding:2px;border-radius:8px;align-items:center}
+.top .weapon-select button{height:auto;min-width:36px;padding:6px 7px}
+.controls{top:clamp(79px,22vh,110px);bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));align-items:stretch;gap:0;z-index:2}
+.controls .wing{width:clamp(76px,12vw,128px);height:100%;min-height:0;border-radius:14px;background:linear-gradient(#14232c82,#18263338,#14232c82);text-shadow:0 1px 3px #000;justify-content:space-between;padding:clamp(10px,3vh,24px) 5px;letter-spacing:.04em;position:relative;overflow:hidden;touch-action:none;-webkit-touch-callout:none}
+.controls .wing svg{width:42px;height:30px;margin:0;flex-shrink:0}
+.controls .wing small{font-size:11px;color:#c6ebdf;line-height:1.2}
+.controls .wing.pressed{background:#256c70cc;box-shadow:inset 0 0 22px #5affdb44}
+.controls .wing.stroke-boost{background:#24785cdd}
+.controls .wing.stroke-brake{background:#8c6036dd}
+.controls .mid{display:none}
+.hide-flight-data .toast[data-flight-data="true"]{display:none!important}
+.stats{left:calc(max(8px,env(safe-area-inset-left)) + clamp(76px,12vw,128px) + 8px)}
+.axis{right:calc(max(8px,env(safe-area-inset-right)) + clamp(76px,12vw,128px) + 8px)}
+.crashing .controls .wing{pointer-events:none}
+@media(max-height:460px){.top .tools{max-width:64vw}.top .weapon-select button{padding:4px 5px;font-size:10px}.controls{top:78px}.controls .wing{padding:12px 4px}.controls .wing svg{height:28px}.controls .wing small{font-size:10px}.toast{bottom:10px}}
+
+#eggWeapon{background:#fff0ca;color:#3c3018;border-color:#ffe2a2}#eggWeapon[aria-pressed=true]{background:#ffcc52;color:#352809}#eggWeapon[hidden]{display:none}#upgradeStatus{position:absolute;left:50%;top:51px;transform:translateX(-50%);font-size:12px;color:#fff3cd;text-shadow:0 1px 4px #000;background:#192f35ba;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none}@media(max-height:460px){#upgradeStatus{top:47px;font-size:11px}}.wing.stroke-brake{background:#816133;color:#fff3c7}
+#nestProgress{position:absolute;left:50%;bottom:19px;transform:translateX(-50%);z-index:3;pointer-events:none;width:min(47vw,320px);text-align:center;background:#152d35ec;border:1px solid #e8be7d;padding:10px 13px;border-radius:9px;color:#fff0ba;font-size:14px}#nestProgress[hidden]{display:none}.nest-track{height:7px;background:#0a2029;border-radius:5px;margin-top:7px;overflow:hidden}.nest-track i{display:block;height:100%;width:0;background:#f5b94b;border-radius:5px}.toast{bottom:75px}
+ .top button:not([aria-pressed=true]){background:linear-gradient(#3b4249ed,#151c22ed);border-color:#738087;color:#edf4f6}</style><link href="gold.css" rel="stylesheet"></head><body class="hide-flight-data splash"><canvas id="world" aria-hidden="true"></canvas>
+<canvas id="view" aria-label="First-person textured arena flight simulation"></canvas>
+<div class="top"><div><div class="brand">JOUST 2</div><div class="subtitle">MOUNTAIN SPIRE</div><div class="camera-tools"><button id="cameraMode" type="button">First person</button><button id="dataToggle" type="button" aria-pressed="false">Data off</button></div></div><div class="tools"><div class="weapon-select" role="group" aria-label="Weapon selection"><button id="bow" type="button" aria-pressed="true">BOW</button><button id="gun" type="button" aria-pressed="false">GUN</button><button id="flame" hidden type="button" aria-pressed="false">FLAME</button><button id="eggWeapon" hidden type="button" aria-pressed="false">EGG</button></div><button id="tilt">Enable tilt</button><button id="center">Recenter</button><button id="calibrate">Calibrate</button><button id="reset">Reset</button><button id="nestTest" type="button">Nest test</button><button id="help" aria-label="Pause and flight guide">Ⅱ</button></div></div>
+<div id="upgradeStatus" aria-live="polite">SHIELD 0 · ARMOR 0 · SPEED +0%</div><div id="nestProgress" hidden role="status"><strong id="nestText"></strong><div class="nest-track"><i id="nestBar"></i></div></div><div class="archery-score" id="archeryScore">HITS 0 · SHOTS 0</div>
+<div class="stats"><div class="stat"><span>ALTITUDE</span><strong id="alt">42 m</strong></div><div class="stat"><span>AIRSPEED</span><strong id="spd">0 m/s</strong></div><div class="stat"><span>V. SPEED</span><strong id="vs">0 m/s</strong></div><div class="stat"><span>HEADING</span><strong id="hdg">000°</strong></div></div>
+<div class="mode" id="mode">GLIDING</div><div class="landing-info" id="landingInfo"></div><div class="axis"><label>ROLL <span id="rv">0°</span></label><div class="track"><i id="rb"></i></div><label>PITCH <span id="pv">0°</span></label><div class="track"><i id="pb"></i></div><label>YAW <span id="yv">0°</span></label><div class="track"><i id="yb"></i></div><div id="fps"></div><div id="sensor" style="margin-top:8px;color:#90c8c6;font-size:10px">TOUCH / KEYS</div></div>
+<div class="controls"><button class="wing" id="left"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M54 29 Q30 1 4 7 Q9 22 26 31 L51 35Z M47 29L11 10 M43 31L17 20 M34 30L22 26"/></svg>LEFT FLAP<small>↓ Thrust</small><small>↑ Brake</small><small>Hold both up to land</small></button>
+<div class="mid"><div class="hint" id="controlHint">Tap the view to shoot while coasting.<br>Use either wing to return to flying.</div></div>
+<button class="wing" id="right"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.5"><g transform="translate(60 0) scale(-1 1)"><path d="M54 29 Q30 1 4 7 Q9 22 26 31 L51 35Z M47 29L11 10 M43 31L17 20 M34 30L22 26"/></g></svg>RIGHT FLAP<small>↓ Thrust</small><small>↑ Brake</small><small>Hold both up to land</small></button></div>
+<div class="toast" id="toast"></div>
+<div class="modal dead-modal" id="deathPanel" hidden><div class="panel"><h1>Bird lost</h1><p id="deathReason"></p><p id="deathScore"></p><button id="regenerate" class="primary">Regenerate</button><button class="homeBtn">Main menu</button></div></div>
+<div class="modal" id="intro">
+ <div class="cover">
+  <div class="wordmark">
+   <svg class="crest" viewBox="0 0 296 65" aria-hidden="true">
+    <defs><linearGradient id="gilt" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset="1" stop-color="#d68d37"/></linearGradient>
+     <g id="plume"><path d="M123 26L18 7Q23 17 45 20L115 34ZM115 37L48 24Q55 34 76 37L119 42ZM118 45L78 41Q88 52 121 49Z"/></g></defs>
+    <g fill="url(#gilt)"><use href="#plume"/><use href="#plume" transform="translate(296) scale(-1 1)"/>
+    <path d="M148 1L176 17L168 44L148 64L128 44L120 17Z"/></g>
+    <path fill="#922723" d="M148 5L172 19L165 42L148 59L131 42L124 19Z"/>
+    <path fill="#fff0b7" d="M148 11L163 40L148 31L133 40ZM139 40L148 35L157 40L148 49Z"/>
+   </svg>
+   <h1>JOUST <em>2</em></h1>
+   <div class="episode">Mountain Spire</div>
+  </div>
+  <div class="launch">
+   <div class="choices" role="group" aria-label="Game mode"><button id="free" aria-pressed="true">Free Flight</button><button id="raid" aria-pressed="false">Summit Drill</button></div>
+   <p id="choice"></p>
+   <div class="startButtons"><button id="startTouch" aria-label="Play with touch or keyboard"><svg viewBox="0 0 22 22"><path d="M5 2l14 9-14 9z" fill="currentColor"/></svg>Play <span>Touch / keys</span></button>
+   <button id="startTilt"><svg viewBox="0 0 24 24"><g transform="rotate(-22 12 12)" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M18 9v6"/></g></svg>Play with tilt</button></div>
+   <div id="record"></div>
+  </div>
+  <div class="pauseActions"><h2>Paused</h2><button id="resume" class="primary">Resume flight</button><button class="homeBtn">Main menu</button></div>
+  <div class="links"><button id="detail">Graphics: Auto</button><button id="sound" aria-pressed="true">Sound on</button><details id="rules"><summary id="ruleSummary">How to play</summary>
+   <article>
+    <h2>Flight guide</h2>
+    <div class="lesson"><b>Free Flight</b>Use Data to check speed, altitude, frame rate and the bearing of the summit. Switch cameras to inspect the wing motion. Pause to compare graphics settings. Auto adjusts detail to your device.</div>
+    <div class="lesson"><b>Summit Drill</b>Brake when the nest is less than 10 m ahead. Swipe up on a wing or press S. Flap to take off, then tap the view to throw the egg away from you. Land again and stay for five seconds to unlock the flamethrower and explosive eggs. Defeat the flying rider at any point to complete the drill.</div>
+    <div class="lesson"><b>Go for gold</b>Aerial strikes earn 900 points, egg kills 650, other rider kills 350 and guards 100. Chain kills within six seconds for up to 4× points. Finish quickly for a time bonus. After throwing the summit egg, fly through optional gold rings for 300 points each and 600 extra for all three.</div>
+    <div class="lesson"><b>Steer</b>Drag the view or tilt. Lean forward to descend and back to climb. Hold a wing while tilting toward that same side for a progressively sharper turn. A stationary hold does not steer.</div>
+    <div class="lesson"><b>Fly</b>Tap a wing to lift. Swipe down on it for thrust or up to brake. Hold both upper halves to soar. Tilt down while soaring to dive.</div>
+    <div class="lesson"><b>Land</b>Glide onto the top or upper outer rim at up to 18 m/s forward and 20 m/s down. Slide both wings up and hold to land elsewhere. Nest Test in Free Flight sets up a practice approach.</div>
+    <div class="lesson"><b>Fight</b>Release the wings and tap to shoot. Hit a rider from above to dismount them. Catch falling eggs with your wings. Keep clear of your own egg blast. Select FLAME and tap or hold the view to burn nearby targets; upgraded red eggs explode over a wider area.</div>
+    <div class="lesson"><b>Keyboard</b>W and S control speed. Arrow keys steer. Tap A, D or Space to flap. Hold Shift to land. Esc pauses. Use the camera button to cycle through three views.</div>
+   </article>
+  </details></div>
+ </div>
+</div>
+<div id="raidBar" hidden><div class="readout"><time id="clock"></time><div class="seals"><i id="seal-egg"></i><i id="seal-claim"></i><i id="seal-duel"></i></div><strong id="raidPoints"></strong></div><div id="goal"></div><div id="bonus"></div></div>
+<div class="modal" id="win" hidden><div class="panel end"><small id="rank"></small><h1>Drill complete</h1><strong id="winScore"></strong><p id="winTime"></p><p id="winRings"></p><p id="winRecord"></p><button class="primary" id="retry">Retry drill</button><button id="keep">Continue in Free Flight</button><button class="homeBtn">Main menu</button></div></div>
+<div class="modal" id="calibration" hidden><div class="panel"><h1 id="calTitle">Motion calibration</h1><div class="actions"><button class="primary" id="calNext" type="button">Capture neutral</button><button class="secondary" id="calCancel" type="button">Skip &amp; fly</button></div><p id="calInstruction"></p><p id="calData" style="color:#7ce8cb;font-size:12px" role="status" aria-live="polite"></p><p id="calStatus"></p><button id="calRetry" type="button" hidden>Retry motion permission</button></div></div>
+<div class="rotate-screen"><div class="panel"><svg viewBox="0 0 86 86" aria-hidden="true"><rect x="26" y="9" width="34" height="60" rx="5" transform="rotate(-28 43 39)"/><path d="M16 53 Q8 27 30 15 M22 15 L30 15 L31 23 M56 13 Q79 25 75 48 M68 41 L75 48 L81 39"/></svg><h1>Rotate to landscape</h1><p>Joust 2 uses both thumbs and all motion axes. Turn your phone sideways to fly.</p><button class="primary" id="landscape">Enter landscape fullscreen</button><p id="rotateNote" style="font-size:12px"></p></div></div>
+<script src="airlight.js"></script>
+<script src="highlands.js"></script>
+<script src="raid.js"></script>
+<script src="alpine.js"></script>
+<script src="arena-skins.js"></script>
+<script src="flight-v6.js"></script>
+<script src="enemy-patrol.js"></script>
+<script src="egg-cycle.js"></script>
+<script src="spire.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('view'), ctx=canvas.getContext('2d');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), rad=Math.PI/180, wrap=a=>((a+180)%360+360)%360-180;
+let w=1,h=1,dpr=1, paused=true, s, desired={roll:0,pitch:0,yaw:0}, motion={roll:0,pitch:0,yaw:0}, keys=new Set(), fingers={L:null,R:null}, flapTime={L:-10,R:-10}, now=0, bothAt=null, touchStick=null,touchYaw=0;
+let toastTimer;
+let weapon="bow", arrows=[], shots=0, hits=0, shotMark=null, practiceTargets=[];
+const ARROW_SPEED=104, ARROW_G=18, GUN_SPEED=200;
+function resetArchery(){arrows=[];shots=0;hits=0;shotMark=null;practiceTargets=[];}
+function canArchery(){return !paused&&landscape()&&flightStatus==='flying'&&!strokeActive()&&!s.land&&!s.landingPose&&!fingers.L&&!fingers.R&&!keys.has('a')&&!keys.has('d')&&!keys.has(' ');}
+function selectWeapon(type){if(type==='flame'&&!fireUnlocked)return;weapon=type;eggSelected=false;flamePointer=null;for(const k of ['bow','gun','flame'])$(k).setAttribute('aria-pressed',String(type===k));}
+$('bow').onclick=()=>selectWeapon('bow');$('gun').onclick=()=>selectWeapon('gun');$('flame').onclick=()=>selectWeapon('flame');$('eggWeapon').onclick=toggleEgg;$('nestTest').onclick=nestTrialApproach;
+
+const pad={x:-8,z:62,width:16,depth:16,top:SPIRE.top};
+const onPad=(x,z)=>x>=pad.x+1&&x<=pad.x+pad.width-1&&z>=pad.z+1&&z<=pad.z+pad.depth-1;
+let heldAt=null;const keyPress=new Map();
+let sensorEnabled=false, sensorSeen=false, sensorBase=null, latest=null, rawLast=0; let calibration=null,calStep=-1,calBase=null,calForward=null,calRight=null;let enableAttempt=0,permissionPending=false;
+function reset(){keys.clear();keyPress.clear();touchStick=null;hudAt=0;speedMix=bankLean=stridePhase=0;s={x:0,y:135,z:15,v:0,vy:0,head:0,roll:0,pitch:0,dive:false,tuck:false,brake:false,landingPose:false,land:false,onPad:false};flapTime={L:-10,R:-10};bothAt=null;heldAt=null;desired={roll:0,pitch:0,yaw:0};motion={roll:0,pitch:0,yaw:0};touchYaw=0;resetArchery();resetFlightExtension();resetEggCycle();resetSpire();resetEnemies();beginRun();toast('Mountain flight reset');}
+reset();
+function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,[1,1.42,1.8][quality],Math.sqrt([580000,940000,1510000][quality]/(w*h)));canvas.width=w*dpr;canvas.height=h*dpr;airlight.resize();ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function toast(str){let e=$('toast');e.textContent=str;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2300)}
+function matrix(a,b,g){a*=rad;b*=rad;g*=rad;let ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);return [ca*cg-sa*sb*sg,-sa*cb,ca*sg+sa*sb*cg,sa*cg+ca*sb*sg,ca*cb,sa*sg-ca*sb*cg,-cb*sg,sb,cb*cg]}
+function relative(base,m){let t=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){t[i*3+j]=base[i]*m[j]+base[3+i]*m[3+j]+base[6+i]*m[6+j]}return t}
+function getScreenAngle(){return (screen.orientation?.angle ?? window.orientation ?? 0)*rad}
+const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
+const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const mul=(a,k)=>a.map(x=>x*k);
+const len=a=>Math.hypot(...a);
+const unit=a=>mul(a,1/Math.max(len(a),1e-9));
+const gravity=m=>[-m[6],-m[7],-m[8]];
+const tangent=(v,n)=>sub(v,mul(n,dot(v,n)));
+function standardTilt(m){let g=gravity(m),a=getScreenAngle(),c=Math.cos(a),n=Math.sin(a),right=g[0]*c-g[1]*n,forward=g[0]*n+g[1]*c;return{roll:Math.asin(clamp(right,-1,1))/rad,pitch:Math.atan2(forward,-g[2])/rad}}
+function worldYaw(base,m){let t=relative(base,m),qw=Math.sqrt(Math.max(0,1+t[0]+t[4]+t[8]))/2;if(qw<.001)return 0;let q=[(t[7]-t[5])/(4*qw),(t[2]-t[6])/(4*qw),(t[3]-t[1])/(4*qw)];return -wrap(2*Math.atan2(dot(q,mul(gravity(base),-1)),qw)/rad)}
+function orient(e){if(e.beta==null||e.gamma==null)return;let m=matrix(e.alpha??0,e.beta,e.gamma);latest=m;rawLast=performance.now();if(!sensorEnabled)return;if(!sensorBase)sensorBase=m;const newSensor=!sensorSeen;sensorSeen=true;
+ if(calibration){let g=gravity(m),g0=gravity(sensorBase),d=tangent(sub(g,g0),g0),r=dot(d,calibration.right),f=dot(d,calibration.forward),c=calibration.cross,den=1-c*c;motion.roll=clamp((r-c*f)/den/rad,-65,65);motion.pitch=clamp((f-c*r)/den/rad,-65,65)}
+ else {let n=standardTilt(sensorBase),cur=standardTilt(m);motion.roll=clamp(wrap(cur.roll-n.roll),-65,65);motion.pitch=clamp(wrap(cur.pitch-n.pitch),-65,65)}
+ motion.yaw=e.alpha==null?0:clamp(worldYaw(sensorBase,m),-65,65);
+ $('sensor').textContent=e.alpha==null?'TILT · NO YAW SENSOR':'MOTION ACTIVE';$('tilt').textContent='Tilt on';if(calStep>=0&&(newSensor||$('calData').textContent.includes('Waiting'))){$('calData').textContent='Sensor detected · ready to capture';$('calStatus').textContent='';$('calRetry').hidden=true}}
+function showCal(){paused=true;document.body.classList.add('calibrating');$('intro').hidden=true;$('calibration').hidden=false;calStep=0;calBase=calForward=calRight=null;calText();$('calStatus').textContent='';$('calRetry').hidden=true;}
+function calText(){let titles=['1 · Hold neutral','2 · Tilt forward','3 · Tilt right','4 · Return to neutral'];let messages=['Hold your phone sideways at your comfortable flying angle. Tap Capture neutral.','Tilt the TOP edge of the screen down and away from you as if diving. Hold that position and tap Capture forward.','Return to neutral. Lower the RIGHT edge slightly (15–25°), keeping the phone sideways. Do NOT rotate it upright. Hold and tap Capture right.','Return to your normal flying position. Tap Fly.'];$('calTitle').textContent=titles[calStep];$('calInstruction').textContent=messages[calStep];$('calNext').textContent=['Capture neutral','Capture forward','Capture right','Fly'][calStep];$('calData').textContent=latest?'Sensor detected · ready to capture':'Waiting for motion sensor…'}
+$('calNext').onclick=()=>{if(!latest){$('calData').textContent='No motion data yet. Move your phone slightly, retry motion permission, or choose Skip & fly.';$('calRetry').hidden=false;return}
+ let g=gravity(latest);if(calStep===0){calBase=latest;calStep=1}
+ else if(calStep===1){let v=tangent(sub(g,gravity(calBase)),gravity(calBase));if(len(v)<.12){$('calData').textContent='Tilt a little farther forward, then capture.';return}calForward=unit(v);calStep=2}
+ else if(calStep===2){let v=tangent(sub(g,gravity(calBase)),gravity(calBase));if(len(v)<.10){$('calData').textContent='Tilt a little farther right, then capture.';return}if(len(v)>.62||dot(g,gravity(calBase))<.78){$('calData').textContent='Too far. Return to neutral and lower the right edge just 15–25°.';return}calRight=unit(v);let c=dot(calForward,calRight);if(Math.abs(c)>.82){$('calData').textContent='Right tilt was too close to forward tilt. Return to neutral and lower only the right edge.';return}calibration={forward:calForward,right:calRight,cross:c};calStep=3}
+ else{sensorBase=latest;motion={roll:0,pitch:0,yaw:0};calStep=-1;document.body.classList.remove('calibrating');$('calibration').hidden=true;reset();paused=false;toast('Calibrated: forward dives, back climbs, right turns right');return}calText()};
+$('calCancel').onclick=()=>{enableAttempt++;permissionPending=false;calStep=-1;document.body.classList.remove('calibrating');$('calibration').hidden=true;$('intro').hidden=true;calibration=null;sensorBase=latest;reset();paused=false;toast(sensorSeen?'Default tilt enabled':'Flying with touch / keys. Calibrate anytime.')};
+$('calibrate').onclick=()=>{if(sensorEnabled){showCal();tryLandscapeLock()}else enableTilt()};
+addEventListener('deviceorientation',orient,true);
+const landscape=()=>innerWidth>innerHeight;
+function clearMotion(){if(calStep>=0)return;if(!calibration){sensorBase=null;latest=null;motion={roll:0,pitch:0,yaw:0};sensorSeen=false;}fingers.L=fingers.R=null;bothAt=null;heldAt=null;touchStick=null;for(let id of ['left','right'])$(id).classList.remove('pressed','stroke-boost','stroke-brake')}
+let lastLandscape=landscape();addEventListener('resize',()=>{if(landscape()!==lastLandscape){lastLandscape=landscape();clearMotion()}});
+screen.orientation?.addEventListener?.('change',clearMotion);
+$('landscape').onclick=async()=>{try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape');else throw Error('Unsupported')}catch(e){$('rotateNote').textContent='Rotate the phone manually. If rotation is locked, enable auto-rotate.'}};
+async function tryLandscapeLock(){try{if(!screen.orientation?.lock)return;if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){/* calibration stays available even if orientation lock is unsupported */}}
+function recenter(){sensorBase=latest;motion={roll:0,pitch:0,yaw:0};touchYaw=0;toast('Neutral orientation set')}
+async function enableTilt(){
+ const attempt=++enableAttempt;permissionPending=false;showCal();
+ $('sensor').textContent='WAITING FOR MOTION';$('tilt').textContent='Tilt waiting';
+ try{
+  if(typeof DeviceOrientationEvent==='undefined')throw Error('Motion sensors not available in this browser');
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   permissionPending=true;$('calStatus').textContent='Allow motion access when prompted. You can skip calibration at any time.';
+   let permission=DeviceOrientationEvent.requestPermission();tryLandscapeLock();let p=await Promise.race([permission,new Promise((_,reject)=>setTimeout(()=>reject(Error('Motion permission did not respond')),4500))]);
+   if(attempt!==enableAttempt)return;permissionPending=false;if(p!=='granted')throw Error('Motion permission denied');
+  }else{tryLandscapeLock()}
+  if(attempt!==enableAttempt)return;
+  sensorEnabled=true;sensorSeen=!!latest;sensorBase=latest;motion={roll:0,pitch:0,yaw:0};
+  $('calStatus').textContent='';if(latest){$('calData').textContent='Sensor detected · ready to capture';$('tilt').textContent='Tilt on';}
+  setTimeout(()=>{if(attempt===enableAttempt&&calStep>=0&&!sensorSeen){$('sensor').textContent='NO SENSOR DATA';$('calStatus').textContent='No motion data yet. Check browser motion permissions or open in Chrome. You may skip & fly.';$('calRetry').hidden=false}},2500);
+ }catch(e){if(attempt!==enableAttempt)return;permissionPending=false;sensorEnabled=false;$('sensor').textContent='TOUCH / KEYS';$('calData').textContent=e.message;$('calStatus').textContent='Retry motion permission, or Skip & fly to enter the lab.';$('calRetry').hidden=false;}
+}
+$('tilt').onclick=enableTilt;$('calRetry').onclick=enableTilt;
+$('center').onclick=recenter;$('reset').onclick=reset;
+// Velocity components: s.v is horizontal airspeed, s.vy is vertical velocity.
+const G=18, BRAKE_G=27.5, TUCK_G=3.75; // Stronger coasting gravity; retain controlled brake and tuck behavior.
+function readFlightInput(){
+ const fresh=sensorEnabled&&sensorSeen&&!!latest;
+ let roll=fresh?motion.roll:0,pitch=fresh?motion.pitch:0,yaw=fresh?motion.yaw:0;
+ if(touchStick){roll=touchStick.roll;pitch=touchStick.pitch}
+ roll+=(keys.has('arrowright')?35:0)-(keys.has('arrowleft')?35:0);
+ pitch+=(keys.has('arrowdown')?35:0)-(keys.has('arrowup')?35:0);
+ yaw+=(keys.has('e')?35:0)-(keys.has('q')?35:0);
+ return {roll,pitch,yaw};
+}
+function pitchAngle(pitch){return pitch<0?-82*clamp(-pitch/35,0,1):70*clamp(pitch/35,0,1)}
+function flap(side){
+ if(paused||!landscape()||flightStatus!=='flying'||now-flapTime[side]<.12)return;
+ flightFX('wing');flapTime[side]=now;let other=side==='L'?'R':'L';if(now-flapTime[other]<.14)flapTime[other]=now;
+ // Apply a short aerodynamic impulse along the bird's current commanded pitch.
+ const angle=-pitchAngle(readFlightInput().pitch)*rad, steep=Math.max(0,Math.sin(angle)), forward=Math.cos(angle);
+ const wasLanded=s.land;if(wasLanded){leaveSurface();s.v=Math.max(0,s.v);s.brake=false;}
+ s.landingPose=false;s.brake=false;
+ // Lift-only flaps never change horizontal speed.
+ s.vy=clamp(s.vy+19*steep+12*forward-3*Math.max(0,-Math.sin(angle)),-45,42);
+ if(wasLanded){s.y+=.08;s.vy=Math.max(s.vy,12)}
+ s.land=false;s.onPad=false;
+}
+function wing(id,side){
+ const b=$(id);
+ function clearStyle(){b.classList.remove('pressed','stroke-boost','stroke-brake')}
+ function track(e,f){
+   f.position=clamp(f.origin+(e.clientY-f.y)/f.height,0,1);
+   const dy=e.clientY-f.y;
+   if(f.landed||(!f.gesture&&Math.abs(dy)<(f.turning?18:9)))return;
+   const travel=f.position-f.origin;
+   const distance=Math.abs(travel)>=.92?Math.sign(travel):travel;
+   const delta=distance-(f.distance||0);
+   if(!delta)return;
+   f.distance=distance;
+   const group=f.group;
+   if(!group.driver)group.driver=f;
+   // Use the leading thumb once, even if its partner finishes slightly later.
+   if(group.driver===f||Math.abs(distance)>Math.abs(group.travel)){
+     group.driver=f;
+     const change=distance-group.travel;
+     group.travel=distance;
+     if(change)speedStroke(change>0?'boost':'brake',Math.abs(change));
+     if(Math.abs(distance)===1&&flightStatus==="flying")s.v=distance>0?maxSpeed():0;
+   }
+   if(!f.gesture&&delta>0)flap(side);
+   f.gesture=f.used=f.done=true;heldAt=null;
+   f.stroke=delta>0?'boost':'brake';
+   b.classList.toggle('stroke-boost',delta>0);
+   b.classList.toggle('stroke-brake',delta<0);
+   if(f.stroke==='brake'&&f.position<=.25){
+     if(f.topAt==null)f.topAt=now;
+   }else f.topAt=null;
+ }
+ b.addEventListener('pointerdown',e=>{
+   if(paused||!landscape()||flightStatus!=='flying'||fingers[side])return;
+   e.preventDefault();const rect=b.getBoundingClientRect();
+   fingers[side]={id:e.pointerId,start:now,used:false,gesture:false,done:false,y:e.clientY,height:rect.height,origin:(e.clientY-rect.top)/Math.max(1,rect.height),position:(e.clientY-rect.top)/Math.max(1,rect.height),stroke:null,topAt:null};
+   const peer=fingers[side==='L'?'R':'L'];
+   fingers[side].group=peer?.group||{travel:0,driver:null};
+   if(peer)peer.paired=fingers[side].paired=true;
+   b.setPointerCapture(e.pointerId);clearStyle();b.classList.add('pressed');
+   if(fingers.L&&fingers.R)bothAt=now;
+ });
+ b.addEventListener('pointermove',e=>{const f=fingers[side];if(f?.id===e.pointerId){e.preventDefault();track(e,f)}});
+ const up=e=>{
+   const f=fingers[side];if(f?.id!==e.pointerId)return;
+   if(e.type==='pointerup')track(e,f);
+   const longPair=bothAt!==null&&now-bothAt>=.18&&!fingers.L?.gesture&&!fingers.R?.gesture;
+   if(longPair){if(fingers.L)fingers.L.used=true;if(fingers.R)fingers.R.used=true}
+   if(e.type==='pointerup'&&!f.used&&now-f.start<.30)flap(side);
+   fingers[side]=null;clearStyle();bothAt=null;heldAt=null;
+ };
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,up);
+}
+wing('left','L');wing('right','R');
+canvas.onpointerdown=e=>{if(paused||touchStick||flamePointer)return;e.preventDefault();if(weapon==='flame'&&!eggSelected&&canArchery()){flamePointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);shoot(e.clientX,e.clientY);return}if(sensorEnabled&&sensorSeen&&(canThrowEgg()||canArchery())){shoot(e.clientX,e.clientY);return}touchStick={id:e.pointerId,x:e.clientX,y:e.clientY,roll:0,pitch:0,tappable:canThrowEgg()||canArchery(),moved:false};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(flamePointer?.id===e.pointerId){flamePointer.x=e.clientX;flamePointer.y=e.clientY;return}if(touchStick?.id===e.pointerId){if(Math.hypot(e.clientX-touchStick.x,e.clientY-touchStick.y)>8)touchStick.moved=true;if(!touchStick.moved)return;touchStick.roll=clamp((e.clientX-touchStick.x)/2.5,-45,45);touchStick.pitch=clamp((e.clientY-touchStick.y)/2.5,-45,45)}};
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(flamePointer?.id===e.pointerId)flamePointer=null;if(touchStick?.id===e.pointerId){const t=touchStick;touchStick=null;if(ev==='pointerup'&&t.tappable&&!t.moved&&(canThrowEgg()||canArchery()))shoot(e.clientX,e.clientY)}});
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['a','d','q','e','arrowup','arrowdown','arrowleft','arrowright',' ','shift'].includes(k)){e.preventDefault();if(!keys.has(k)&&['a','d',' '].includes(k))keyPress.set(k,{start:now,used:false});keys.add(k)}});
+addEventListener('keyup',e=>{let k=e.key.toLowerCase(),f=keyPress.get(k);keys.delete(k);if(f&&!f.used&&now-f.start<.30){if(k==='a'||k===' ')flap('L');if(k==='d'||k===' ')flap('R')}keyPress.delete(k)});
+addEventListener('blur',()=>{flamePointer=null;keys.clear();keyPress.clear();fingers.L=fingers.R=null;bothAt=null;heldAt=null;touchStick=null;for(let id of ['left','right'])$(id).classList.remove('pressed','stroke-boost','stroke-brake')});
+function step(dt){if(paused||!landscape())return;if(flightStatus!=='flying'){crashStep(dt);return;}
+ let {roll,pitch,yaw}=readFlightInput();
+ let both=!!(fingers.L&&fingers.R&&fingers.L.position<=.5&&fingers.R.position<=.5&&!fingers.L.done&&!fingers.R.done)||keys.has('a')&&keys.has('d')||keys.has(' ');
+ if(both){if(heldAt===null)heldAt=now}else heldAt=null;
+ let held=both&&now-heldAt>=.18;
+ if(held){if(fingers.L)fingers.L.used=true;if(fingers.R)fingers.R.used=true;for(let k of ["a","d"," "]){const f=keyPress.get(k);if(f)f.used=true}}
+ // Stationary two-wing hold always soars; tilt never causes braking.
+ const dead=v=>Math.abs(v)<2?0:v;
+ desired.roll=clamp(dead(roll),-50,50);desired.pitch=clamp(dead(pitch),-50,50);desired.yaw=clamp(dead(yaw),-65,65);
+ if(s.land){groundStep(dt);return}
+ if(heldLanding()){beginLanding();held=false;}
+ if(s.landingPose)held=false;
+ s.tuck=held;
+ s.dive=s.tuck&&pitch>3;
+ if(s.dive)s.v=Math.min(maxSpeed(),s.v+(5+9*clamp((pitch-3)/32,0,1))*dt*(1+upgradeLevel*.20));
+ let smoothing=1-Math.exp(-dt*5);
+ let asymmetric=s.brake||s.dive?0:(Math.max(0,1-(now-flapTime.L)*1.8)-Math.max(0,1-(now-flapTime.R)*1.8))*24;
+ // Nonlinear bank curve: fine control near center, high turn authority near full tilt.
+ const bankFraction=Math.abs(desired.roll)/50, bankDirection=Math.sign(desired.roll);
+ const curvedBank=bankDirection*50*Math.pow(bankFraction,1.40);
+ s.turn=tightTurn();
+ const bankTarget=s.landingPose?desired.roll*.25:curvedBank+asymmetric+s.turn*28;
+ s.roll+=(clamp(bankTarget,-72,72)-s.roll)*smoothing;
+ let targetPitch=s.landingPose?0:pitchAngle(desired.pitch);
+ s.pitch+=(targetPitch-s.pitch)*(1-Math.exp(-dt*(s.landingPose?15:targetPitch>0?13:8)));
+ s.head=wrap(s.head+dt*(s.landingPose?desired.roll*.7+desired.yaw*.4:curvedBank*1.15+asymmetric*1.15+desired.yaw*.85+s.turn*145));
+ let prev={x:s.x,y:s.y,z:s.z};
+ // Integrate acceleration, then velocity and position. Releasing the brake does
+ // not reset or retarget vertical velocity: gravity and drag continue from it.
+ let aVertical;
+ if(s.brake){
+   // Landing posture affects vertical descent only; the stroke already applied braking.
+   aVertical=-BRAKE_G-.115*s.vy*Math.abs(s.vy);
+ }else{
+   const angle=s.pitch*rad;
+   const steep=Math.max(0,-Math.sin(angle)), down=Math.max(0,Math.sin(pitchAngle(desired.pitch)*rad));
+   const projectedWing=Math.max(0,Math.cos(angle));
+   const aim=pitchAngle(desired.pitch)*rad;
+   // Horizontal speed is conserved between explicit speed strokes.
+   const lift=s.tuck?Math.min(TUCK_G*.95,.020*s.v*s.v*projectedWing*projectedWing):Math.min(G*.60,.020*s.v*s.v*projectedWing*projectedWing);
+   const drag=s.tuck?.020:.042;
+   const effectiveG=s.tuck?TUCK_G:G*(1+.35*down);
+   const tuckThrustVertical=s.tuck?-8.5*Math.sin(aim):0;
+   aVertical=-effectiveG+lift-drag*s.vy*Math.abs(s.vy)+tuckThrustVertical;
+ }
+ s.vy=clamp(s.vy+aVertical*dt,-46,42);
+ s.y+=s.vy*dt;
+ s.x+=Math.sin(s.head*rad)*s.v*dt;s.z+=Math.cos(s.head*rad)*s.v*dt;
+ handleContacts(prev);
+
+}
+// Keep a fixed convergence plane for the chase camera. Raid uses the
+// near combat range. No entity positions or target selection enter the ray.
+function screenRay(x,y){return aimDirection(x,y,raid&&viewMode===1?38:70);}
+
+function shoot(x,y){
+ if(canThrowEgg())return throwEgg(x,y);
+ if(!canArchery())return false;
+ const dir=screenRay(x,y), origin=[s.x,s.y,s.z], heading=s.head*rad;
+ const p=origin.map((v,i)=>v+dir[i]*1.5),inherit=[Math.sin(heading)*s.v,s.vy,Math.cos(heading)*s.v];
+ if(weapon==='flame')return launchFlame(dir,x,y);
+ const shotType=weapon;const speed=shotType==="fire"?GUN_SPEED*1.7:weapon==="gun"?GUN_SPEED:ARROW_SPEED;const v=dir.map((d,i)=>d*speed+inherit[i]);
+ flightFX(weapon==='bow'?'bow':'shot');arrows.push({p,v,weapon:shotType,gravity:weapon==="gun"?0:ARROW_G,age:0,stuck:false,trail:[p.slice()]});
+ if(arrows.length>50)arrows.shift();shots++;shotMark={x,y,at:now};return true;
+}
+function segmentHit(a,b,t){const d=sub(b,a),q=sub([t.x,t.y,t.z],a),n=clamp(dot(q,d)/Math.max(dot(d,d),1e-9),0,1);return len(sub(q,mul(d,n)))<=t.r;}
+function stepArrows(dt){
+ if(paused||!landscape())return;
+ for(const a of arrows){a.age+=dt;if(a.stuck)continue;const old=a.p.slice();
+ a.v[1]-=a.gravity*dt;a.p=a.p.map((v,i)=>v+a.v[i]*dt);a.trail.push(a.p.slice());if(a.trail.length>18)a.trail.shift();
+ if(enemyProjectileHit(old,a.p)){hits++;a.stuck=true;if(a.weapon==='fire')fireImpact(a.p);continue;}
+ if(rockContact(a.p)||a.p[1]<=0){if(a.weapon==='fire')fireImpact(a.p);a.stuck=true;continue;}
+ for(const t of practiceTargets){if(now-t.hitAt>1.2&&segmentHit(old,a.p,t)){t.hitAt=now;hits++;a.stuck=true;toast('Target hit!');break}}
+ if(a.p[1]<=0||(old[1]>=pad.top&&a.p[1]<=pad.top&&onPad(a.p[0],a.p[2]))){a.p[1]=old[1]>=pad.top&&onPad(a.p[0],a.p[2])?pad.top:0;a.stuck=true;}
+ }
+ arrows=arrows.filter(a=>a.age<8);
+}
+function drawArchery(){
+ for(const a of arrows){for(let i=1;i<a.trail.length;i++)seg(a.trail[i-1],a.trail[i],a.weapon==='fire'?'#ff6d25ee':a.weapon==='gun'?'#b5efff99':'#ffc55f99',a.weapon==='fire'?4:1.7);const d=unit(a.v);seg(a.p.map((v,i)=>v-d[i]*(a.weapon==='gun'?.65:1.2)),a.p,a.weapon==='fire'?'#fff2a2':a.weapon==='gun'?'#c2f5ff':'#fff4b2',a.weapon==='fire'?7:3);}
+ if(shotMark&&now-shotMark.at<.35){const {x,y}=shotMark;ctx.strokeStyle='#ffe7a8';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.stroke();line([x-18,y],[x-8,y],'#ffe7a8');line([x+8,y],[x+18,y],'#ffe7a8');}
+}
+function drawBow(){if(!canArchery()||weapon!=="bow")return;const x=w*.66,y=h*.80,k=Math.min(w,h)*.25;ctx.save();ctx.translate(x,y);ctx.strokeStyle='#d8ab6a';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-k*.25,-k*.55);ctx.quadraticCurveTo(k*.5,-k*.05,-k*.25,k*.5);ctx.stroke();ctx.lineWidth=1.4;ctx.strokeStyle='#ffe3a4';ctx.beginPath();ctx.moveTo(-k*.25,-k*.55);ctx.lineTo(-k*.25,k*.5);ctx.stroke();if(shotMark&&now-shotMark.at<.12){ctx.strokeStyle='#fff0c4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-k*.25,-k*.04);ctx.lineTo(k*.44,-k*.04);ctx.stroke();}ctx.restore();}
+function archeryHUD(){const ready=canArchery();document.body.classList.toggle('archery-on',ready);$('archeryScore').textContent='HITS '+hits+' · SHOTS '+shots;if(ready&&flightData)put('mode',(eggSelected?'EGG':weapon.toUpperCase())+' · COAST');put('controlHint',ready?(weapon==='flame'?'Tap or hold to spray flame':'Tap to shoot while coasting'):'Tap to flap · slide down to thrust · slide up to brake');}
+
+function line(a,b,color='#3b8f86',width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function path(points,color,closed=false,fill=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));if(closed)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function camera(p){return worldCamera(p);}
+function project(p){let f=lens();return[w*.5+p[0]*f/p[2],h*.48-p[1]*f/p[2]]}
+function seg(a,b,c='#3d8d81',width=1){a=camera(a);b=camera(b);let near=1.2;if(a[2]<near&&b[2]<near)return;if(a[2]<near){let t=(near-a[2])/(b[2]-a[2]);a=a.map((v,i)=>v+(b[i]-v)*t)}if(b[2]<near){let t=(near-b[2])/(a[2]-b[2]);b=b.map((v,i)=>v+(a[i]-v)*t)}line(project(a),project(b),c,width)}
+function hud(){const a=v=>Math.round(v);$('alt').textContent=a(s.y)+' m';$('spd').textContent=a(s.v)+' m/s';$('vs').textContent=(s.vy>0?'+':'')+a(s.vy)+' m/s';$('hdg').textContent=String((a(s.head)+360)%360).padStart(3,'0')+'°';$('mode').textContent=s.land?(s.onPad?'LANDED · PLATFORM':'GROUNDED · FLAP'):s.landingPose?'LANDING MODE':s.brake?'AIR BRAKE':s.tuck?(s.dive?'DIVING · ACCELERATING':'SOARING'):desired.pitch<-18?(s.vy>0?'PULL UP / CLIMB':'PULL UP'):s.vy>1?'CLIMBING':'GLIDING';const px=pad.x+pad.width/2-s.x,pz=pad.z+pad.depth/2-s.z,angle=wrap(Math.atan2(px,pz)/rad-s.head);$('landingInfo').textContent=s.onPad?'LANDED — TAP WINGS TO TAKE OFF':onPad(s.x,s.z)?'OVER PLATFORM · '+Math.max(0,a(s.y-pad.top-1.8))+' m ABOVE DECK':'SUMMIT NEST '+a(Math.hypot(px,pz))+' m · '+(Math.abs(angle)<8?'AHEAD':a(Math.abs(angle))+'° '+(angle<0?'LEFT':'RIGHT'));for(let [id,v] of [['r',s.roll],['p',desired.pitch],['y',desired.yaw]]){$(id+'v').textContent=a(v)+'°';$(id+'b').style.left=(50+clamp(v,-65,65)/65*44)+'%'}}
+initFlightExtension();initRaid();let last=performance.now();function frame(t){
+ requestAnimationFrame(frame);
+ if(document.hidden||!landscape()){last=t;return}
+ if(paused){
+   last=t;
+   if(t-lastPaint<(menuOpen?1000/25:125))return;
+   menuTime=t/1000;
+ }
+ lastPaint=t;
+ let dt=clamp((t-last)/1000,0,.15);last=t;animateFlight(paused?0:dt);if(!paused&&landscape()){while(dt>0){let substep=Math.min(dt,.025, .5/Math.max(1,s.v));const px=s.x,py=s.y,pz=s.z;now+=substep;step(substep);raidCrossing(px,py,pz);stepEnemies(substep);stepArrows(substep);stepEggCycle(substep);stepFlames(substep);dt-=substep;}}
+ texturedArenaWorld();if(menuOpen)return;
+ stepRaid();wayfinder();drawEnemyArrows();drawEnemyMarkers();riderBearing();drawNestTimers();drawArchery();drawFireBursts();hitEffects();approachCue();if(viewMode===0)drawBow();
+ if(t>=hudAt){hudAt=t+85;if(flightData)hud();else if(s.landingPose||s.dive)put('mode',s.landingPose?'LANDING':'DIVING');archeryHUD();extendedHud();updateEggHUD()}
+}
+requestAnimationFrame(frame);
+</script></body></html>
