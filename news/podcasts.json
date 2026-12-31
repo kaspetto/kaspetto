@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:26:57.605519+00:00",
+ "updated": "2026-12-31T10:29:03.903730+00:00",
  "episodes": [
   {
    "id": "4f42b8f35fbcce873717d115",
@@ -10,6 +10,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4548_chuck-missler-romans-11_1-24-48",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "20c26e6829af20f4375bedfb",
+   "show": "mcgee",
+   "title": "Luke 2:1-30",
+   "date": "2026-12-30T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-21-30-1303224.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-21-30/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -35,6 +46,17 @@
    "series": ""
   },
   {
+   "id": "d576c9104a5bf74125010e28",
+   "show": "mcgee",
+   "title": "Luke 1:36-80",
+   "date": "2026-12-29T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-136-80-1303223.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-136-80/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "19eca95443f5388e546a2776",
    "show": "missler",
    "title": "Episode for Tuesday December 29th - Romans Chapter 10:16-21",
@@ -43,6 +65,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4546_chuck-missler-romans-10_16-21-46",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "3e8623a1212580296cf3edd5",
+   "show": "mcgee",
+   "title": "Luke 1:5-35",
+   "date": "2026-12-28T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-15-35-1303222.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-15-35/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -79,6 +112,17 @@
    "series": ""
   },
   {
+   "id": "10a1a284ef71efaa99fde0c1",
+   "show": "mcgee",
+   "title": "Luke 1:1-4",
+   "date": "2026-12-25T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-11-4-1303221.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-11-4/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "7c640dc526cc4b8ad35f4244",
    "show": "missler",
    "title": "Episode for Friday December 25th - The Christmas Story - Part 6",
@@ -90,6 +134,17 @@
    "series": ""
   },
   {
+   "id": "a30f94722c7d6c32aa0c3fa0",
+   "show": "mcgee",
+   "title": "Leviticus 27",
+   "date": "2026-12-24T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-27-1303220.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-27/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "20e83fc1971620d9c40a8dd2",
    "show": "missler",
    "title": "Episode for Thursday December 24th - The Christmas Story - Part 5",
@@ -98,6 +153,17 @@
    "link": "https://soundcloud.com/6640/632575aa-c79a-4a26-8292-b8e50552970c",
    "image": "https://i1.sndcdn.com/artworks-QhJRWvSapatllo02-FxIzeA-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "2df4320aaa74e70f9409015d",
+   "show": "mcgee",
+   "title": "Leviticus 26",
+   "date": "2026-12-23T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-26-1303219.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-26/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -123,6 +189,17 @@
    "series": ""
   },
   {
+   "id": "17eb19364cc85eb0ae1ff806",
+   "show": "mcgee",
+   "title": "Leviticus 25",
+   "date": "2026-12-22T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-25-1303218.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-25/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "8d7c5295dd88bf14bc691681",
    "show": "missler",
    "title": "Episode for Tuesday December 22nd - The Christmas Story - Part 3",
@@ -131,6 +208,17 @@
    "link": "https://soundcloud.com/6640/3ee03ad0-0e49-4b14-82ac-14e8fffaecd8",
    "image": "https://i1.sndcdn.com/artworks-QhJRWvSapatllo02-FxIzeA-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "8e57c6d9644f728e3b8e4a80",
+   "show": "mcgee",
+   "title": "Leviticus 24",
+   "date": "2026-12-21T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-24-1303217.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-24/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -167,6 +255,17 @@
    "series": ""
   },
   {
+   "id": "27246ecfb44c3ba6e5cc4f00",
+   "show": "mcgee",
+   "title": "Leviticus 23:15-44",
+   "date": "2026-12-18T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-2315-44-1303216.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-2315-44/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "47557c782d4eb9e68b80d0a1",
    "show": "missler",
    "title": "Episode for Friday December 18th - The Christmas Story - Part 1",
@@ -175,6 +274,17 @@
    "link": "https://soundcloud.com/6640/92db840e-6221-41c2-8e16-d81cf3ba8e44",
    "image": "https://i1.sndcdn.com/artworks-QhJRWvSapatllo02-FxIzeA-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "b5d2497d6df3bb046e2fe649",
+   "show": "mcgee",
+   "title": "Leviticus 23:1-14",
+   "date": "2026-12-17T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-231-14-1303215.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-231-14/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -197,6 +307,17 @@
    "link": "https://bleav.com/shows/bible-mysteries/?post_type=gp_podcast_episode&p=445",
    "image": "https://image.simplecastcdn.com/images/6215cda8-011d-4ccd-9fe8-c389912a62af/444cf4af-1600-4180-92e7-a443ed7d5f09/3000x3000/captivate-shownotes.jpg?aid=rss_feed",
    "duration": "00:33:30",
+   "series": ""
+  },
+  {
+   "id": "ab584ee4c1332b2b9255164d",
+   "show": "mcgee",
+   "title": "Leviticus 21, 22",
+   "date": "2026-12-16T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-21-22-1303192.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-21-22/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -233,6 +354,17 @@
    "series": ""
   },
   {
+   "id": "3f3ca04ba4cfeb3d3cc404ce",
+   "show": "mcgee",
+   "title": "Leviticus 20",
+   "date": "2026-12-15T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-20-1303191.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-20/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "138c293bc6992b98cf8d9903",
    "show": "missler",
    "title": "Episode for Tuesday December 15th - Romans Chapter 10:1-15",
@@ -241,6 +373,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4542_chuck-missler-romans-10_1-15-42",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "5fc49dc24afd22d4690ad854",
+   "show": "mcgee",
+   "title": "Leviticus 19",
+   "date": "2026-12-14T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-19-1302933.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-19/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -277,6 +420,17 @@
    "series": ""
   },
   {
+   "id": "b6ccacdd0c5f2b6481c009b1",
+   "show": "mcgee",
+   "title": "Leviticus 18",
+   "date": "2026-12-11T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-18-1302855.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-18/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "247d7e83b0286eb3584c08f2",
    "show": "missler",
    "title": "Episode for Friday December 11th - Romans Chapter 9:14-33",
@@ -288,6 +442,17 @@
    "series": ""
   },
   {
+   "id": "0d82703d1f1c9f49a1106374",
+   "show": "mcgee",
+   "title": "Leviticus 17",
+   "date": "2026-12-10T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-17-1302854.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-17/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "550a070b602d70224e7a0c6a",
    "show": "missler",
    "title": "Episode for Thursday December 10th - Romans Chapter 9:14-33",
@@ -296,6 +461,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4539_chuck-missler-romans-9_14-33-39",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "0821fe9338dfdb106460b95b",
+   "show": "mcgee",
+   "title": "Leviticus 16:5-34",
+   "date": "2026-12-09T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-165-34-1302853.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-165-34/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -321,6 +497,17 @@
    "series": ""
   },
   {
+   "id": "d2cd692767019934bff5a078",
+   "show": "mcgee",
+   "title": "Leviticus 15:16—16:4",
+   "date": "2026-12-08T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-1516-164-1302498.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-1516-164/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "c2caa9a7ef3444cd1c53dde6",
    "show": "missler",
    "title": "Episode for Tuesday December 8th - Romans Chapter 9:6-13",
@@ -329,6 +516,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4537_chuck-missler-romans-9_6-13-37",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "9fd02cf056353095933cbe17",
+   "show": "mcgee",
+   "title": "Leviticus 15:1-15",
+   "date": "2026-12-07T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-151-15-1301890.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-151-15/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -365,6 +563,17 @@
    "series": ""
   },
   {
+   "id": "634da11e74cd73d1d3a24831",
+   "show": "mcgee",
+   "title": "Leviticus 14",
+   "date": "2026-12-04T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-14-1301889.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-14/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "aa17ddd7d3a5d826527c81dd",
    "show": "missler",
    "title": "Episode for Friday December 4th - Romans Chapter 9:1-5",
@@ -373,6 +582,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4535_chuck-missler-romans-9_1-5-35",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "3c4b2e7fdce781880c5489a1",
+   "show": "mcgee",
+   "title": "Leviticus 13:3-59",
+   "date": "2026-12-03T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-133-59-1301888.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-133-59/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -398,6 +618,17 @@
    "series": ""
   },
   {
+   "id": "32968b60f0c549e33500da4d",
+   "show": "mcgee",
+   "title": "Leviticus 13:1-3",
+   "date": "2026-12-02T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-131-3-1301887.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-131-3/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "aa70dac9af25e053d9da9001",
    "show": "gary",
    "title": "Faith vs. The Law: What Paul Really Taught | Studies with Stearman",
@@ -420,6 +651,17 @@
    "series": ""
   },
   {
+   "id": "1b225673dafc313aebbb8e17",
+   "show": "mcgee",
+   "title": "Leviticus 12",
+   "date": "2026-12-01T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-12-1301676.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-12/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "9234e89601de8360d200255e",
    "show": "missler",
    "title": "Episode for Tuesday December 1st - Romans Chapter 8:28-39",
@@ -428,6 +670,17 @@
    "link": "https://soundcloud.com/6640/66-40-c4532_chuck-missler-romans-8_28-39-32",
    "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "99b7f97558fd2cc63670706c",
+   "show": "mcgee",
+   "title": "Leviticus 11:4-47",
+   "date": "2026-11-30T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-114-47-1301149.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-114-47/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -461,6 +714,17 @@
    "link": "https://bleav.com/shows/bible-mysteries/?post_type=gp_podcast_episode&p=438",
    "image": "https://image.simplecastcdn.com/images/6215cda8-011d-4ccd-9fe8-c389912a62af/5223a7e1-b8fa-4e06-9169-4934d1be4040/3000x3000/bible-study-and-pod-thumbnail-4.jpg?aid=rss_feed",
    "duration": "00:28:46",
+   "series": ""
+  },
+  {
+   "id": "e37f14a2cd82d9922e1d7242",
+   "show": "mcgee",
+   "title": "Leviticus 11:1-3",
+   "date": "2026-11-27T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/leviticus-111-3-1301148.mp3",
+   "link": "https://www.lighthouse.radio/podcast/leviticus-111-3/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -4842,6 +5106,17 @@
    "series": ""
   },
   {
+   "id": "33fb7ab0b40bdd2671165e51",
+   "show": "mcgee",
+   "title": "Malachi 3:9-16 - Generosity and Grace",
+   "date": "2025-12-29T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/477483.web_audio_med_32.mp3?serve_episode=124147&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-39-16/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "a4a49eeb916e5bedb8f5cb77",
    "show": "missler",
    "title": "Episode for Tuesday December 30th Learn the Bible in 24 Hours: Hour 9",
@@ -4875,6 +5150,28 @@
    "series": ""
   },
   {
+   "id": "fcba1c4c3fecccac415d70c7",
+   "show": "mcgee",
+   "title": "Malachi 3:8 - The Spirit of Giving",
+   "date": "2025-12-26T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470350.web_audio_med_32.mp3?serve_episode=124083&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-38/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
+   "id": "a3628e04e9799dff1202c72b",
+   "show": "mcgee",
+   "title": "Malachi 3:1-7 - The Role of Prophecy in God's Word",
+   "date": "2025-12-25T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470351.web_audio_med_32.mp3?serve_episode=124058&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-31-7/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "11c07737ce0c5f09dc934e02",
    "show": "missler",
    "title": "Episode for Friday December 26th Learn the Bible in 24 Hours: Hour 9",
@@ -4883,6 +5180,17 @@
    "link": "https://soundcloud.com/6640/episode-for-friday-december-26th-learn-the-bible-in-24-hours-hour-9",
    "image": "https://i1.sndcdn.com/artworks-XuAphDR001BZepex-RclODg-t3000x3000.png",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "12520931807fa4fdf81ffda3",
+   "show": "mcgee",
+   "title": "Understanding God's Justice - Malachi 2:17-3:4",
+   "date": "2025-12-24T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470348.web_audio_med_32.mp3?serve_episode=124024&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-217-34/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -4907,6 +5215,17 @@
    "series": ""
   },
   {
+   "id": "d0efd38176d35fb72083eafe",
+   "show": "mcgee",
+   "title": "The Importance of Love and Covenant in Marriage: Malachi 2:10-17",
+   "date": "2025-12-23T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470349.web_audio_med_32.mp3?serve_episode=123951&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-210-17/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
    "id": "0676d68332d67b12d1e9b143",
    "show": "missler",
    "title": "Episode for Wednesday December 24th Learn the Bible in 24 Hours: Hour 8",
@@ -4915,6 +5234,17 @@
    "link": "https://soundcloud.com/6640/episode-for-wednesday-december-24th-learn-the-bible-in-24-hours-hour-8",
    "image": "https://i1.sndcdn.com/artworks-XuAphDR001BZepex-RclODg-t3000x3000.png",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "f0c49c4015070006fd7acf88",
+   "show": "mcgee",
+   "title": "Eternity and The Millennium",
+   "date": "2025-12-22T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470347.web_audio_med_32.mp3?serve_episode=123884&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-210-15-3/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -4951,6 +5281,17 @@
    "series": ""
   },
   {
+   "id": "13fbe469691878a935f893b7",
+   "show": "mcgee",
+   "title": "INCARNATION | The Word Became FLESH",
+   "date": "2025-12-21T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/20251221_SUN_2248.mp3?serve_episode=123867&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/the-word-became-flesh/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:44:45",
+   "series": ""
+  },
+  {
    "id": "c2483f727136b4b707eb9ada",
    "show": "missler",
    "title": "Episode for Monday December 22nd Learn the Bible in 24 Hours: Hour 7",
@@ -4959,6 +5300,39 @@
    "link": "https://soundcloud.com/6640/episode-for-monday-december-22nd-learn-the-bible-in-24-hours-hour-7",
    "image": "https://i1.sndcdn.com/artworks-XuAphDR001BZepex-RclODg-t3000x3000.png",
    "duration": "00:27:00",
+   "series": ""
+  },
+  {
+   "id": "4ff8989faec363b8ba90276f",
+   "show": "mcgee",
+   "title": "Election, Free Will, and the Biblical Viewpoint",
+   "date": "2025-12-20T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/20251220_QA_3036.mp3?serve_episode=123859&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/can-you-deal-with-the-issue-of-election-and-free-will-in-john-637-44-and-65/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:30",
+   "series": ""
+  },
+  {
+   "id": "7d96479a0aa7ce88179bd002",
+   "show": "mcgee",
+   "title": "Marriage as a Sacred Institution: Paul and Malachi 2:10-15",
+   "date": "2025-12-19T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470346.web_audio_med_32.mp3?serve_episode=123753&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-210-15-2/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
+   "id": "db1a7a8245ba7abeb9c9867c",
+   "show": "mcgee",
+   "title": "Malachi 2:10-15 - Faith, Marriage, and Rebellion",
+   "date": "2025-12-18T07:00:00+00:00",
+   "audio": "https://www.670kltt.com/470344.web_audio_med_32.mp3?serve_episode=123705&serve_podcast=698",
+   "link": "https://www.670kltt.com/episode/malachi-210-15/",
+   "image": "https://dehayf5mhw1h7.cloudfront.net/wp-content/uploads/sites/2168/2025/08/27060000/eng-itunes340133-150x150.jpg",
+   "duration": "00:26:00",
    "series": ""
   },
   {
@@ -10422,10 +10796,15 @@
   },
   {
    "show": "mcgee",
-   "feed": "https://kcasradio.org/wire/podcast-thrubible.rss",
-   "count": 0,
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "feed": "https://www.lighthouse.radio/feed/podcast/thru-the-bible/",
+   "count": 24,
+   "ok": true
+  },
+  {
+   "show": "mcgee",
+   "feed": "https://www.670kltt.com/podcast/thru-the-bible/feed/?post_type=episode",
+   "count": 10,
+   "ok": true
   },
   {
    "show": "mitchell",
