@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-31T10:29:03.903730+00:00",
+ "updated": "2026-12-31T13:49:29.816057+00:00",
  "episodes": [
+  {
+   "id": "085aa4c2cd0717d64f918497",
+   "show": "mcgee",
+   "title": "Luke 2:31—3:8",
+   "date": "2026-12-31T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-231-38-1303225.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-231-38/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
   {
    "id": "4f42b8f35fbcce873717d115",
    "show": "missler",
@@ -10797,7 +10808,7 @@
   {
    "show": "mcgee",
    "feed": "https://www.lighthouse.radio/feed/podcast/thru-the-bible/",
-   "count": 24,
+   "count": 25,
    "ok": true
   },
   {
