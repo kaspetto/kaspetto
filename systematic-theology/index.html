@@ -23,13 +23,31 @@
  .hero-photo{background:linear-gradient(90deg,#25343f 0%,rgba(24,36,45,.88) 26%,rgba(19,29,37,.48) 60%,rgba(15,23,30,.1) 100%),linear-gradient(0deg,#202e39 0%,rgba(22,33,43,.85) 20%,transparent 66%),var(--hero-photo) right center/cover no-repeat}
 }
 @media print{.hero{display:none}}
+
+/* Keep three hero actions together; the biography opens underneath them. */
+.hero-content .actions{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
+.hero-content .actions>*{flex:none;white-space:nowrap}
+.bio-toggle{background:none;border:0;min-height:44px;padding:7px 6px;cursor:pointer;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-shadow:0 2px 5px #08121c}
+.bio-toggle[aria-expanded="true"] span{display:inline-block;transform:rotate(180deg)}
+#bioPanel .bio{margin:10px 0 0;background:#17232de6;border:1px solid #536879;border-radius:6px;padding:10px}
+#bioPanel[hidden]{display:none}
+@media(max-width:430px){
+ .hero-content .subtitle{font-size:17px;margin-bottom:14px}
+ .hero-content .actions{gap:7px}
+ .hero-content .actions .primary,.hero-content .actions .outline{font-size:clamp(12px,3.5vw,15px);padding:8px 9px;min-height:44px}
+ .bio-toggle{font-size:14px;padding:6px 3px}
+}
+@media(max-width:325px){
+ .hero-content .actions{gap:4px}
+ .hero-content .actions .primary,.hero-content .actions .outline{padding:7px 6px}
+}
 </style></head>
 <body>
 <header class="top"><div class="bar"><span class="project">Ryrie Systematic Theology</span><a href="https://kaspetto.github.io/kaspetto/" class="home back outline">Kaspetto Home</a></div></header>
 <main>
-<section class="hero"><div class="hero-content"><p class="eyebrow">CHARLES C. RYRIE</p><h1>Systematic<br>Theology</h1><p class="subtitle">An independent KJV study companion to <em>Basic Theology</em></p><details class="bio-dropdown"><summary>Bio</summary><p class="bio">Charles C. Ryrie was an American theologian, author and longtime professor at Dallas Theological Seminary. His work is closely associated with dispensational theology and introductory biblical doctrine.</p></details><div class="actions"><button id="begin" class="primary">Begin Study</button><a class="outline" href="https://www.moodypublishers.com/basic-theology/" target="_blank" rel="noopener">Original book</a></div></div><div class="hero-photo" role="img" aria-label="Open Bible on a desk"></div></section>
+<section class="hero"><div class="hero-content"><p class="eyebrow">CHARLES C. RYRIE</p><h1>Systematic<br>Theology</h1><p class="subtitle">Independent KJV study companion</p><div class="actions"><button id="begin" class="primary">Begin Study</button><a class="outline" href="https://www.moodypublishers.com/basic-theology/" target="_blank" rel="noopener">Original book</a><button type="button" class="bio-toggle" id="bioToggle" aria-expanded="false" aria-controls="bioPanel">Bio <span aria-hidden="true">▾</span></button></div><div id="bioPanel" hidden><p class="bio">Charles C. Ryrie was an American theologian, author and longtime professor at Dallas Theological Seminary. His work is closely associated with dispensational theology and introductory biblical doctrine.</p></div></div><div class="hero-photo" role="img" aria-label="Open Bible on a desk"></div></section>
 <div class="study" id="study">
 <aside class="sidebar"><nav aria-label="Study topics" id="topicNav"></nav><div class="reference-nav"><button class="nav-item" data-reference="scriptures">Scripture index</button><button class="nav-item" data-reference="glossary">Theological glossary</button></div></aside>
 <section class="lesson-panel" id="lessonPanel" tabindex="-1"><div id="lessonContent"></div><div class="bottom-actions" id="lessonControls"><button id="prev" class="outline">Previous</button><button id="next" class="outline">Next</button></div></section></div>
 <footer><p><strong>Rough draft.</strong> Original notes based on Scripture and organized around the broad subjects covered in Ryrie’s <em>Basic Theology</em> (Moody Publishers, 1999; 94 chapters). This companion does not reproduce the book or claim to summarize individual chapters. <a href="https://www.moodypublishers.com/basic-theology/" target="_blank" rel="noopener">Publisher</a> · <a href="https://www.perlego.com/book/3901922/basic-theology-a-popular-systematic-guide-to-understanding-biblical-truth-pdf" target="_blank" rel="noopener">Published section listing</a></p></footer>
-</main><script src="lessons.js"></script><script src="scriptures.js"></script><script src="app.js"></script></body></html>
+</main><script src="lessons.js"></script><script src="scriptures.js"></script><script src="app.js"></script><script>document.getElementById('bioToggle').addEventListener('click',function(){const panel=document.getElementById('bioPanel');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden));});</script></body></html>
