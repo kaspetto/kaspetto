@@ -1,7 +1,6 @@
 import {selections,mappedCorpus,mergeMappedBooks,locate,lexicalLookup,appendTerm} from './bible-editions.mjs';
 import {unpackMatch,RANK_BASE} from './cross-search.mjs?rev=ranked-phonetic-1';
 import {transliterate} from './phonetic.mjs';
-import {runFullKorenBenchmarks} from './koren-full-tests.mjs';
 import {kjvReferences} from './verse-map.mjs';
 import {verseAt} from './kjv.mjs';
 import {normalize,plan,verify} from './engine.mjs';
@@ -103,17 +102,6 @@ $('expandGrid').onclick=()=>{expandedGrid=!expandedGrid;$('gridPanel').classList
 $('search').onclick=()=>runBibleSearch();
 $('export').onclick=()=>exportBible();
 for(const id of ['min','max','direction'])$(id).addEventListener('input',invalidate);
-$('runHebrewBenchmarks').onclick=async()=>{
- const target=$('hebrewBenchmarkResults');target.replaceChildren(el('p','Loading complete Koren text…','hint'));$('runHebrewBenchmarks').disabled=true;
- try{const parts=[];for(const t of selections('koren','all'))parts.push(mappedCorpus(t.book,await getJSON('./corpora/koren/'+encodeURIComponent(t.book)+'.json',corpusCache)));
- const reports=runFullKorenBenchmarks(mergeMappedBooks(parts));target.replaceChildren();
- const table=el('table'),head=el('tr');
- ['Book','Term','Skip','1-based positions','Result'].forEach(t=>head.append(el('th',t)));table.append(head);
- reports.forEach(b=>{const row=el('tr');[b.book,b.term,b.skip,b.positions.join(', '),b.pass?'PASS':'FAIL'].forEach(t=>row.append(el('td',String(t))));table.append(row);});
- const wrap=el('div',undefined,'proof');wrap.append(table);target.append(wrap);
- target.append(el('strong',reports.filter(b=>b.pass).length+' / '+reports.length+' benchmarks passed.'));
- }catch(e){target.replaceChildren(el('p',e.message,'error'));}finally{$('runHebrewBenchmarks').disabled=false;}
-};
 
 // Version 2: independent Bible editions, dictionary lookup, and combined searches.
 const corpusCache=new Map(),lexCache=new Map();
