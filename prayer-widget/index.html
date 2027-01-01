@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prayer Widget for Android and Windows — personal floating prayer reminders.">
+<title>Prayer Widget | Kaspetto</title>
+<style>
+:root{color-scheme:dark;--fg:#e1efff;--muted:#b1c0cc;--accent:#a5dcff;--line:#7893a5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263747,#10151d 65%);color:var(--fg);font:16px system-ui,sans-serif;padding:16px}
+main{width:min(100%,970px);margin:auto;padding:16px;background:linear-gradient(145deg,#303e4a,#202a34);border:1px solid #718695;border-radius:12px;box-shadow:inset 0 1px #82929d,0 5px 14px #0008}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(#455766,#283541);border:1px solid #8496a3;border-radius:7px;padding:13px 16px;box-shadow:inset 0 1px #9daab4}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:-.03em;margin:0;line-height:1.12}
+a{color:var(--accent)}
+.home,.download{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--accent);background:linear-gradient(#465c6d,#263643);border:1px solid var(--line);border-radius:6px;box-shadow:inset 0 1px #91a3af,0 3px 4px #0008;font-weight:700;padding:12px}
+.home{font-size:13px;white-space:nowrap;padding:9px 12px}
+.home:hover,.download:hover{border-color:#6cd8ff;background:linear-gradient(#526e80,#304553)}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+.intro{color:#dce6ee;margin:18px 3px 21px;line-height:1.65;max-width:78ch}
+h2{font-size:20px;margin:18px 0 12px;color:var(--fg)}
+.preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+figure{margin:0;min-width:0;padding:10px;background:#202a34;border:1px solid #718695;border-radius:8px;box-shadow:inset 0 1px #536979}
+figure a{display:block}
+figure img{width:100%;max-width:414px;margin:auto;height:auto;display:block;border-radius:5px;border:1px solid #536979}
+figcaption{color:var(--muted);margin-top:9px;font-size:14px}
+.downloads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.download{justify-content:flex-start;padding:16px 14px}
+.download .arrow{margin-left:auto;font-size:22px}
+.download strong{display:block;font-size:17px}
+.download small{display:block;color:#b1c0cc;font-weight:500;font-size:12px;margin-top:3px}
+.footer-note{font-size:13px;color:var(--muted);line-height:1.6;margin:14px 2px 3px}
+@media(max-width:650px){main{padding:10px}header{padding:12px 10px}.home{font-size:12px;padding:8px}.preview-grid{grid-template-columns:1fr}.dashboard img{max-width:414px;margin:auto}.downloads{grid-template-columns:1fr}body{padding:10px}}
+</style></head>
+<body><main>
+<header><h1>Prayer Widget</h1><a class="home" href="../">⌂ Kaspetto Home</a></header>
+<p class="intro">Prayer Widget keeps one to three personal prayer requests visible in small, movable tiles above your other apps; tap a name or photo to read its explanation. Choose daily, timed or fixed rotation, or on Android, select a new prayer when the phone wakes from screen-off.</p>
+<h2>Downloads</h2>
+<div class="downloads">
+<a class="download" href="Prayer-Widget-Android.apk" download><span aria-hidden="true">↓</span><span><strong>Android APK</strong><small>Android 8 or later · v0.3 preview</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<a class="download" href="Prayer-Widget-Windows.exe" download><span aria-hidden="true">↓</span><span><strong>Windows EXE</strong><small>Windows 10/11 · 64-bit · v0.3 preview</small></span><span class="arrow" aria-hidden="true">›</span></a>
+</div>
+<h2>Dashboard &amp; floating widget</h2>
+<div class="preview-grid">
+<figure class="dashboard"><a href="dashboard-preview.png"><img src="dashboard-preview.png" alt="Prayer Widget dashboard interface preview, with on screen wake mode and two prayers selected"></a><figcaption>Dashboard — manage prayer requests and select rotation and tile settings.</figcaption></figure>
+<figure><a href="widget-preview.png"><img src="widget-preview.png" alt="Floating prayer widget interface preview showing compact tiles and the explanation when tapped"></a><figcaption>Compact tiles — tap a prayer to open or close its explanation.</figcaption></figure>
+</div>
+<p class="footer-note">Illustrative interface previews rendered with sample requests, not captured on a physical device. Preview builds have not yet been tested on a physical Android phone or Windows computer. The Windows installer is unsigned; Android requires permission to install the APK and display over other apps. Screen-wake rotation operates while the Android widget service is active; it is not a full device-reboot trigger. Prayer data stays on each device.</p>
+</main></body></html>
