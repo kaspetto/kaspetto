@@ -1,4 +1,4 @@
-import {visitMatches,plan} from './engine.mjs';
+import {visitMatches,plan} from './engine.mjs?rev=partial-results-1';
 export const CHUNK=16384;
 const STRIDE=3,OWNER_BASE=2**27;
 export const RANK_BASE=OWNER_BASE;
@@ -17,11 +17,11 @@ export function unpackMatch(group,index,terms){
 }
 // All streams of a single edition share source offsets. Duplicate reports of the same
 // physical occurrence (e.g. ELS and initials) cannot create a crossing by themselves.
-export function searchEdition(streams,terms,min,max,direction='both',onProgress=()=>{},maxCandidates=6000000){
+export function searchEdition(streams,terms,min,max,direction='both',onProgress=()=>{},maxCandidates=6000000,limits={}){
  for(const s of streams)plan(s.letters.length,terms,min,max,direction);
  const srcLen=streams.reduce((m,s)=>Math.max(m,(s.offsets.at(-1)??0)+1),0);
  const owners=new Int32Array(srcLen),groups=streams.map(s=>({stream:s.stream,packed:new Packed(),rawCount:0}));
- let rawTotal=0;
+ let rawTotal=0,rawPostings=0,workUpper=0,partial=null;const degree=new Uint32Array(srcLen),maxPostings=limits.maxPostings??24000000,maxVisits=limits.maxVisits??250000000;
  function sameOccurrence(t,start,d,si,owner){
    const oi=Math.floor(owner/OWNER_BASE)-1,ri=owner%OWNER_BASE-1;
    const [ot,os,od]=groups[oi].packed.get(ri);
@@ -33,10 +33,14 @@ export function searchEdition(streams,terms,min,max,direction='both',onProgress=
  for(let si=0;si<streams.length;si++){
    const s=streams[si],g=groups[si];onProgress({phase:'scan',stream:s.stream,index:si+1,total:streams.length});
    visitMatches(s.letters,terms,min,max,direction,(t,start,d)=>{
-     if(++rawTotal>maxCandidates)throw Error('This search exceeds the mobile safety limit of 6 million candidate hits in one edition. Use a longer search term or reduce the maximum skip.');
+     const length=terms[t].length;let extraWork=0;for(let j=0;j<length;j++){const p=s.offsets[start+j*d];extraWork+=2*degree[p]+1;}
+     const reason=rawTotal>=maxCandidates?'candidate hit limit':rawPostings+length>maxPostings?'crossing memory limit':workUpper+extraWork>maxVisits?'crossing processing limit':null;
+     if(reason){partial={reason,retainedCandidates:rawTotal,stream:s.stream,term:terms[t].join(''),skip:d,position:start+1};return false;}
+     rawTotal++;rawPostings+=length;workUpper+=extraWork;for(let j=0;j<length;j++)degree[s.offsets[start+j*d]]++;
      const idx=g.packed.push(t,start,d),ownerCode=(si+1)*OWNER_BASE+idx+1;g.rawCount++;
      for(let j=0;j<terms[t].length;j++){const p=s.offsets[start+j*d],owner=owners[p];if(!owner)owners[p]=ownerCode;else if(owner>0&&!sameOccurrence(t,start,d,si,owner))owners[p]=-1;}
    });
+   if(partial)break;
  }
  // Crossing flags and one-skip filtering come from the complete set, never from a displayed subset.
  const mask=new Uint8Array(srcLen);for(let p=0;p<srcLen;p++)mask[p]=owners[p]===-1?2:owners[p]>0?1:0;
@@ -55,7 +59,7 @@ export function searchEdition(streams,terms,min,max,direction='both',onProgress=
    let left=0,right=n-1;while(left<right){while(left<right&&p.get(left)[0]>=terms.length)left++;while(left<right&&p.get(right)[0]<terms.length)right--;if(left<right){p.swap(left,right);left++;right--;}}
    out.push({stream:s.stream,chunks:p.chunks,count:n,rawCount:g.rawCount,byTerm,hiddenOne,crossings});
  }
- return rankEdition(out,streams,terms,mask,onProgress);
+ return {...rankEdition(out,streams,terms,mask,onProgress),partial,retainedCandidates:rawTotal};
 }
 
 // Rebuild crossing flags from existing retained non-one-skip records, without scanning text.
@@ -149,4 +153,20 @@ export function* crossingOccurrences(source,group,index,terms){
    yield {group:g,index:j,match,coords,shared,methods};
   }
  }
+}
+
+/* Compact exact term-level summary of unique intersecting physical occurrences.
+   Keep one count per word, with all method types represented by a bitmask. */
+export function crossingTermGroups(source,group,index,terms){
+ const ix=source.crossIndex;if(!ix||!group.scores[index])return [];
+ const self=group.occurrenceIds[index];if(!source.summaryCache)source.summaryCache=new Map();
+ const cache=source.summaryCache;if(cache.has(self))return cache.get(self);
+ const m=unpackMatch(group,index,terms),offsets=group.n?.offsets||group.offsets,found=new Set([self]),counts=new Map();
+ for(const p of m.positions){const offset=offsets[p];for(let at=ix.starts[offset];at<ix.starts[offset+1];at++){
+  const id=ix.postings[at];if(found.has(id))continue;found.add(id);
+  const code=ix.canonical[id],g=source.groups[Math.floor(code/RANK_BASE)],j=code%RANK_BASE,a=g.chunks[Math.floor(j/CHUNK)],ti=a[(j%CHUNK)*STRIDE]%terms.length;
+  const row=counts.get(ti)||{term:terms[ti].join(''),count:0,mask:0};row.count++;row.mask|=ix.methodMasks[id];counts.set(ti,row);
+ }}
+ const result=[...counts.values()].map(({term,count,mask})=>({term,count,methods:source.groups.filter((_,si)=>mask&(1<<si)).map(g=>g.stream)})).sort((a,b)=>b.count-a.count||a.term.localeCompare(b.term));
+ if(cache.size>=120)cache.delete(cache.keys().next().value);cache.set(self,result);return result;
 }

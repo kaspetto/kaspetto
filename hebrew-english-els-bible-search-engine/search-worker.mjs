@@ -1,5 +1,5 @@
 import {search,compare} from './engine.mjs';
-import {searchEdition,filterEdition} from './cross-search.mjs?rev=crossing-index-1';
+import {searchEdition,filterEdition} from './cross-search.mjs?rev=partial-results-1';
 self.onmessage=({data:d})=>{try{
 if(d.mode==='edition'||d.mode==='filter'){
  const progress=p=>self.postMessage({progress:p});

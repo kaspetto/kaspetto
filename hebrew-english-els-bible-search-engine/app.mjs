@@ -1,5 +1,5 @@
 import {selections,mappedCorpus,mergeMappedBooks,locate,lexicalLookup,appendTerm} from './bible-editions.mjs';
-import {unpackMatch,RANK_BASE,crossingOccurrences} from './cross-search.mjs?rev=crossing-index-1';
+import {unpackMatch,RANK_BASE,crossingOccurrences,crossingTermGroups} from './cross-search.mjs?rev=partial-results-1';
 import {transliterate} from './phonetic.mjs?rev=fallback-1';
 import {kjvReferences} from './verse-map.mjs';
 import {verseAt} from './kjv.mjs';
@@ -62,13 +62,16 @@ function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{t
 function crossingCard(source,x,r){
  const item=el('button',undefined,'crossing-item'),left=el('span'),heading=el('span',undefined,'crossing-heading');
  item.type='button';
- for(const method of x.methods)heading.append(el('span',streamAbbr(method),'method-chip'));
- heading.append(el('strong',x.match.term));left.append(heading);
- const caption=termCaption(r,x.match.term);if(caption)left.append(caption);
+ heading.append(el('strong',x.match.term));const caption=termCaption(r,x.match.term);if(caption){caption.classList.add('inline-term-label');heading.append(caption);}for(const method of x.methods)heading.append(el('span',streamAbbr(method),'method-chip'));left.append(heading);
  const shared=x.shared.map(s=>s.letter+(englishLetter(s.letter)?' ('+englishLetter(s.letter)+')':'')+' · #'+(s.offset+1)).join('; ');
  left.append(el('small','Shared '+(x.shared.length===1?'letter: ':'letters: ')+shared,'shared-letters'));
  left.append(el('small',streamAbbr(x.group.stream)+' skip '+(x.match.skip>0?'+':'')+x.match.skip+' · '+(locate(x.group.n.verses,x.match.start)?.ref||'')+' · '+x.match.crossingCount+' crossings','crossing-meta'));
  item.append(left);item.onclick=()=>selectMatch(source,x.group,x.index,true);return item;
+}
+function crossingSummary(source,group,index,r){
+ const box=el('div',undefined,'crossing-summary');box.append(el('span','Crosses:','crossing-summary-label'));
+ for(const x of crossingTermGroups(source,group,index,r.terms)){const chip=el('span',undefined,'crossing-summary-term'),name=el('strong',x.term);if(x.count>1){const sup=el('sup',String(x.count));sup.title=x.count+' distinct occurrences';name.append(sup);}chip.append(name);const meaning=termEnglish(r,x.term);if(meaning)chip.append(el('span',' — '+meaning,'crossing-summary-meaning'));chip.append(el('span',x.methods.map(streamAbbr).join('/'),'crossing-summary-method'));box.append(chip);}
+ return box;
 }
 function crossingList(source,group,index,m,r,{initial=4,onItem=()=>{},onMore=()=>{}}={}){
  const box=el('div',undefined,'crossing-list'),total=m.crossingCount;if(!total)return box;
@@ -203,7 +206,7 @@ async function lookupStrong(){
  }catch(e){target.replaceChildren(el('p',e.message,'error'))}finally{$('lookupLex').disabled=searching;}
 }
 function workerRequest(data,label){
- return new Promise((resolve,reject)=>{const w=new Worker('./search-worker.mjs?rev=crossing-index-1',{type:'module'});bibleWorker=w;bibleReject=reject;const done=()=>{w.terminate();if(bibleWorker===w){bibleWorker=null;bibleReject=null;}};
+ return new Promise((resolve,reject)=>{const w=new Worker('./search-worker.mjs?rev=partial-results-1',{type:'module'});bibleWorker=w;bibleReject=reject;const done=()=>{w.terminate();if(bibleWorker===w){bibleWorker=null;bibleReject=null;}};
  w.onmessage=e=>{if(e.data.progress){const p=e.data.progress;status('searchStatus',(p.phase==='scan'?'Searching ':p.phase==='rank'?'Ranking distinct crossings in ':'Checking crossings in ')+label+(p.stream==='all'?'':' • '+streamLabel(p.stream)));return;}done();e.data.error?reject(Error(e.data.error)):resolve(e.data.result)};
  w.onerror=e=>{done();reject(Error(e.message||'Bible search worker failed'))};
  w.postMessage(data);
@@ -220,7 +223,7 @@ async function filteredResults(base,visible=base.modes,hideOne=$('hideOneSkip').
   const groups=chosen.map(g=>({stream:g.stream,chunks:g.chunks,count:g.count,rawCount:g.rawCount,hiddenOne:g.hiddenOne,offsets:g.n.offsets}));
   const result=await workerRequest({mode:'filter',groups,terms:base.terms,hideOne},source.label);
   if(bibleCancelled)throw Error('Filtering cancelled.');
-  sources.push({...source,mask:result.mask,ranked:result.ranked,crossIndex:result.crossIndex,groups:result.groups.map((g,i)=>({...g,n:chosen[i].n}))});
+  sources.push({...source,summaryCache:new Map(),mask:result.mask,ranked:result.ranked,crossIndex:result.crossIndex,groups:result.groups.map((g,i)=>({...g,n:chosen[i].n}))});
  }
  return {...base,sources,visibleModes:visible,hideOne};
 }
@@ -264,9 +267,10 @@ async function runBibleSearch(){
    const n=mergeMappedBooks(parts);parts.length=0;n.stream=stream;mapped.push(n);scanned+=n.letters.length;
   }
   const r=await bibleWorkerSearch(mapped,terms,min,max,direction,label);if(bibleCancelled)throw Error('Search cancelled.');
-  sources.push({id,label,books:group.length,mask:r.mask,ranked:r.ranked,crossIndex:r.crossIndex,groups:r.groups.map((g,i)=>({...g,n:mapped[i]}))});
+  sources.push({id,label,books:group.length,mask:r.mask,ranked:r.ranked,crossIndex:r.crossIndex,partial:r.partial,retainedCandidates:r.retainedCandidates,groups:r.groups.map((g,i)=>({...g,n:mapped[i]}))});
+  if(r.partial)break;
  }
- baseResults={sources,terms,termLabels,scanned,edition,modes,visibleModes:modes,hideOne:false};syncResultFilters(modes);bibleResults=$('hideOneSkip').checked?await filteredResults(baseResults,modes,true):baseResults;displayBibleResults(bibleResults);status('searchStatus','Search finished. Every qualifying match is ranked by distinct crossings across search methods. '+($('hideOneSkip').checked?'All one-skip hits hidden.':'One-skip matches appear only when they cross another distinct match.')+'');$('export').disabled=false;
+ baseResults={sources,terms,termLabels,scanned,edition,modes,visibleModes:modes,hideOne:false,partial:sources.some(s=>s.partial),unsearchedEditions:ids.slice(sources.length)};syncResultFilters(modes);bibleResults=$('hideOneSkip').checked?await filteredResults(baseResults,modes,true):baseResults;displayBibleResults(bibleResults);status('searchStatus',baseResults.partial?'Partial results: safety limit reached. Refine your search with a smaller skip range or longer terms.':'Search finished. Every qualifying match is ranked by distinct crossings across search methods. '+($('hideOneSkip').checked?'All one-skip hits hidden.':'One-skip matches appear only when they cross another distinct match.')+'');$('export').disabled=false;
  }catch(e){status('searchStatus',e.message,true);}finally{setBibleBusy(false);}
 }
 function sharedAcross(source,group,m,r){
@@ -284,8 +288,9 @@ function displayBibleResults(r){
  const all=r.sources.flatMap(s=>s.groups),sum=key=>all.reduce((n,g)=>n+(g[key]??0),0),total=sum('count');
  $('total').textContent=total.toLocaleString();$('scanned').textContent=r.scanned.toLocaleString();$('tested').textContent=r.terms.length;
  const target=$('matches');target.className='ranked-results';target.replaceChildren();
+ if(r.partial){const warning=el('div',undefined,'partial-warning');warning.append(el('strong','Partial results — safety limit reached'));for(const s of r.sources.filter(s=>s.partial)){const p=s.partial;warning.append(el('p',s.label+': '+p.retainedCandidates.toLocaleString()+' candidate hits retained; stopped at '+streamLabel(p.stream)+' · '+bilingualLabel(r,p.term)+' · skip '+p.skip+' ('+p.reason+').'));}if(r.unsearchedEditions?.length)warning.append(el('p','Additional Bible edition(s) were not searched.'));warning.append(el('p','Counts and crossings apply only to the retained portion. Refine your search using a smaller skip range or longer terms.'));target.append(warning);}
  target.append(el('p',sum('crossings').toLocaleString()+' crossing hits · '+sum('hiddenOne').toLocaleString()+' isolated one-skip hits hidden'+($('hideOneSkip').checked?' · '+sum('removedOne').toLocaleString()+' additional one-skip hits hidden':''),'hint'),el('p','Ranked by number of distinct overlapping occurrences in the same Bible edition. ELS = all letters · WI = word initials · SI = sentence initials · VI = verse initials.','rank-legend'));
- if(!total){target.append(el('p','No qualifying matches.','empty'));closeVerse();snapshot=null;selectedResult=null;$('detail').className='empty';$('detail').textContent='No qualifying matches to verify.';return;}
+ if(!total){target.append(el('p',r.partial?'No qualifying matches in the retained portion. Refine your search to check further.':'No qualifying matches.','empty'));closeVerse();snapshot=null;selectedResult=null;$('detail').className='empty';$('detail').textContent='No qualifying matches to verify.';return;}
  // Merge already-ranked edition arrays in linear time, without re-sorting on the main thread.
  const SOURCE_BASE=2**30,merged=r.sources.length>1?new Uint32Array(total):null;
  if(merged){const at=r.sources.map(()=>0);for(let n=0;n<total;n++){let best=-1,bestScore=-1;for(let i=0;i<r.sources.length;i++){const s=r.sources[i];if(at[i]>=s.ranked.length)continue;const {score}=rankedEntry(s,at[i]);if(score>bestScore){bestScore=score;best=i;}}merged[n]=best*SOURCE_BASE+at[best]++;}}
@@ -295,15 +300,15 @@ function displayBibleResults(r){
  function render(){page.value=state.page;before.disabled=state.page<=1;after.disabled=state.page>=maxPage;list.replaceChildren();
   for(let n=(state.page-1)*30;n<Math.min(total,state.page*30);n++){
    const {source,group,index,score}=get(n),m=unpackMatch(group,index,r.terms),loc=locate(group.n.verses,m.start),b=el('button',undefined,'match'+(score?' crossed':''));
-   const left=el('span');left.append(el('span',streamAbbr(group.stream),'method-chip'),document.createTextNode(m.term+' · skip '+(m.skip>0?'+':'')+m.skip));const caption=termCaption(r,m.term);if(caption)left.append(caption);left.append(el('small',score.toLocaleString()+' distinct crossing'+(score===1?'':'s')+(sharedAcross(source,group,m,r)?' · shared in both editions':''),'cross-count'));
-   b.append(left,el('small',source.label+' · '+(loc?.ref||'')+' · position '+(m.start+1).toLocaleString()));b.onclick=()=>{target.querySelectorAll('.match').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectMatch(source,group,index,true);};const card=el('div',undefined,'result-hit-card');card.append(b);if(score)card.append(crossingList(source,group,index,m,r));list.append(card);
+   const left=el('span'),headline=el('span',undefined,'ranked-hit-heading');headline.append(el('strong',m.term));const caption=termCaption(r,m.term);if(caption){caption.classList.add('inline-term-label');headline.append(caption);}headline.append(el('span',streamAbbr(group.stream),'method-chip'),el('small','skip '+(m.skip>0?'+':'')+m.skip));left.append(headline);left.append(el('small',score.toLocaleString()+' distinct crossing'+(score===1?'':'s')+(sharedAcross(source,group,m,r)?' · shared in both editions':''),'cross-count'));
+   b.append(left,el('small',source.label+' · '+(loc?.ref||'')+' · position '+(m.start+1).toLocaleString()));b.onclick=()=>{target.querySelectorAll('.match').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectMatch(source,group,index,true);};const card=el('div',undefined,'result-hit-card');card.append(b);if(score){card.append(crossingSummary(source,group,index,r));const details=el('details',undefined,'crossing-detail-toggle');details.append(el('summary','Shared letters & references ('+score.toLocaleString()+')'));details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)details.append(crossingList(source,group,index,m,r));});card.append(details);}list.append(card);
   }}
  before.onclick=()=>{if(state.page>1){state.page--;render()}};after.onclick=()=>{if(state.page<maxPage){state.page++;render()}};page.onchange=()=>{state.page=Math.max(1,Math.min(maxPage,Math.floor(Number(page.value)||1)));render()};render();const first=get(0);selectMatch(first.source,first.group,first.index,false);
 }
 function exportBible(){
- const r=bibleResults;if(!r)return;const q=x=>'"'+String(x).replace(/"/g,'""')+'"',parts=[['edition','starting_reference','letter_stream','search_type','term','english_meaning_or_transliteration','signed_skip','positions_1_based','verse_refs_and_offsets','shared_reference_positions','crossing','distinct_crossing_count'].map(q).join(',')+'\n'];let batch=[];
+ const r=bibleResults;if(!r)return;const q=x=>'"'+String(x).replace(/"/g,'""')+'"',parts=[['edition','starting_reference','letter_stream','search_type','term','english_meaning_or_transliteration','signed_skip','positions_1_based','verse_refs_and_offsets','shared_reference_positions','crossing','distinct_crossing_count','partial_search'].map(q).join(',')+'\n'];let batch=[];
  const cursor=r.sources.map(()=>0);while(true){let best=-1,score=-1;for(let s=0;s<r.sources.length;s++){const source=r.sources[s];if(cursor[s]>=source.ranked.length)continue;const v=rankedEntry(source,cursor[s]);if(v.score>score){best=s;score=v.score;}}if(best<0)break;const {source:s,group:g,index:i}=rankedEntry(r.sources[best],cursor[best]++);
-  const m=unpackMatch(g,i,r.terms);batch.push([s.id,locate(g.n.verses,m.start)?.ref||'',streamLabel(g.stream),streamAbbr(g.stream),m.term,termEnglish(r,m.term,true),m.skip,m.positions.map(p=>p+1).join(' '),m.positions.map(p=>{const v=locate(g.n.verses,p);return v?v.ref+' #'+v.offset:''}).join('; '),sharedAcross(s,g,m,r),m.crossing,m.crossingCount].map(q).join(','));
+  const m=unpackMatch(g,i,r.terms);batch.push([s.id,locate(g.n.verses,m.start)?.ref||'',streamLabel(g.stream),streamAbbr(g.stream),m.term,termEnglish(r,m.term,true),m.skip,m.positions.map(p=>p+1).join(' '),m.positions.map(p=>{const v=locate(g.n.verses,p);return v?v.ref+' #'+v.offset:''}).join('; '),sharedAcross(s,g,m,r),m.crossing,m.crossingCount,r.partial?'yes':'no'].map(q).join(','));
   if(batch.length>=1000){parts.push(batch.join('\n')+'\n');batch=[];}
  }
  if(batch.length)parts.push(batch.join('\n')+'\n');

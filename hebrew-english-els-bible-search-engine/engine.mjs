@@ -32,9 +32,10 @@ export function visitMatches(letters, terms, min, max, direction, visit) {
     const term=terms[t],span=term.length-1,last=Math.min(max,Math.floor((letters.length-1)/span));
     for(let k=min;k<=last;k++)for(const sign of direction==='both'?[1,-1]:direction==='reverse'?[-1]:[1]){
       const d=k*sign,low=d<0?span*k:0,high=d>0?letters.length-span*k:letters.length,candidates=starts.get(term[0]),end=bound(candidates,high);
-      for(let ix=bound(candidates,low);ix<end;ix++){const start=candidates[ix];let j=1;while(j<term.length&&letters[start+j*d]===term[j])j++;if(j===term.length)visit(t,start,d);}
+      for(let ix=bound(candidates,low);ix<end;ix++){const start=candidates[ix];let j=1;while(j<term.length&&letters[start+j*d]===term[j])j++;if(j===term.length&&visit(t,start,d)===false)return false;}
     }
   }
+ return true;
 }
 export function search(letters,terms,min,max,direction='both',limit=500){
  let count=0;const matches=[],byTerm=terms.map(()=>0);
