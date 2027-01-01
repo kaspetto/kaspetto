@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#222731">
-<title>Daily News and Podcasts | Kaspetto</title>
+<title>News and Podcasts | Kaspetto</title>
 <style>:root{
  color-scheme:dark;--edge:#080a10;--sky:#90c9ff;--warm:#ffcd61;--metal:linear-gradient(#5f6879,#444d5e 43%,#384150 51%,#353d49 92%,#2c3340);
  --lift:inset 1px 1px #a2abba,inset -1px -1px #1b202b,inset 2px 2px #ffffff14,0 1px #ffffff13;
@@ -128,41 +128,40 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
  #choose b{font-size:11px;padding:1px 4px}
 }
 </style>
-<link rel="stylesheet" href="./podcasts.css">
+<link rel="stylesheet" href="./podcasts.css?v=presenters-2">
 </head>
 <body>
 <div class="rack">
 <header>
-  <div class="rail">
-    <div class="brand">
-      <h1>Daily News <em>and Podcasts</em></h1>
-      <a class="home" href="https://kaspetto.github.io/kaspetto/">Kaspetto Home</a>
-    </div>
-    <div class="ribs" aria-hidden="true"></div>
-    <div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="Search headlines and article text" placeholder="Search headlines and article text"></div>
-    <button class="key" id="choose" aria-expanded="false" aria-controls="picker"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Categories <b id="selected"></b><span class="down"></span></button>
-    <button class="key" id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" class="star"><path d="m12 2 3.1 6.5 7.1 1-5.2 5 1.3 7L12 18.2 5.7 21.5 7 14.5l-5.2-5 7.1-1Z"/></svg>Saved <b id="savedCount">0</b></button>
-    <aside id="picker" hidden aria-labelledby="help">
+<div class="masthead"><h1>News and Podcasts</h1><a class="key home" href="https://kaspetto.github.io/kaspetto/" aria-label="Kaspetto home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div>
+<div class="search-row"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="Search headlines and article text" placeholder="Search headlines and article text"></div></div>
+<nav class="mode-tabs" aria-label="News or podcasts"><button type="button" class="key" id="newsTab" aria-pressed="true" aria-controls="feed">Daily News</button><button type="button" class="key" id="podcastsTab" aria-pressed="false" aria-controls="podcasts">Podcasts</button></nav>
+<div class="news-toolbar" id="newsToolbar"><button class="key" id="choose" aria-expanded="false" aria-controls="picker"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Categories <b id="selected"></b><span class="down"></span></button><button class="key" id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" class="star"><path d="m12 2 3.1 6.5 7.1 1-5.2 5 1.3 7L12 18.2 5.7 21.5 7 14.5l-5.2-5 7.1-1Z"/></svg>Saved <b id="savedCount">0</b></button><aside id="picker" hidden aria-labelledby="help">
       <p id="help">Select the categories you want to see.</p>
       <div class="selectrow"><button class="key" id="all">Select all</button><button class="key" id="none">Clear all</button><span id="amount"></span></div>
       <div id="topics" role="group" aria-labelledby="help"></div>
       <button class="key" id="done">Done</button>
-    </aside>
-  </div>
+    </aside></div>
 </header>
-<section id="podcasts" aria-label="Daily podcasts">
-<div class="pod-head"><h2>Daily Podcasts</h2><a href="#feed">News categories</a></div>
-<div class="pod-player"><div class="pod-now"><strong id="podNowTitle">Choose a podcast episode</strong><small id="podNowMeta">Now playing</small><a id="podOpen" target="_blank" rel="noopener noreferrer" hidden>Publisher episode</a></div><div class="pod-audio"><audio id="podAudio" controls preload="none" aria-label="Podcast audio player"></audio><label class="pod-speed">Playback speed <select id="podSpeed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><div class="pod-player-actions"><button class="key" id="podSave" disabled>Save ☆</button><button class="key" id="podPin" disabled>Highlight ◇</button><button class="key" id="podDownload" disabled>Download</button></div></div>
-<div class="pod-operation" id="podNotice" role="status">Loading podcast index…</div>
-<div class="pod-highlights"><h3>Podcast highlights</h3><div id="podFeatures" class="pod-feature-grid"></div></div>
-<div class="pod-controls"><button class="key" data-pod-mode="latest" aria-pressed="true">Latest</button><button class="key" data-pod-mode="archive">Gary's archive</button><button class="key" id="podSavedTab" data-pod-mode="saved">Saved</button><button class="key" id="podHighlightTab" data-pod-mode="highlighted">Highlighted</button><div class="pod-filter"><select id="podShow" aria-label="Podcast presenter"><option value="all">All podcasts</option><option value="gary">Gary Stearman only</option><option value="missler">Chuck Missler — 66/40</option><option value="mcgee">J. Vernon McGee — Bible Bus</option><option value="mitchell">Scott Mitchell — Bible Mysteries</option><option value="mitchell-study">Scott Mitchell — Sunday studies</option></select><input id="podSearch" type="search" placeholder="Search podcasts" aria-label="Search podcast titles"></div></div>
-<div class="pod-list" id="podList"></div><div class="pod-foot"><span id="podCount"></span><button class="key" id="podMore" hidden>More episodes</button><span id="podStatus"></span><div class="pod-source-links"><a href="https://studies.prophecywatchers.com/" target="_blank" rel="noopener">Studies with Stearman archive</a><a href="https://www.khouse.org/on-demand" target="_blank" rel="noopener">Koinonia House 66/40</a><a href="https://ttb.org/" target="_blank" rel="noopener">Bible Bus</a><a href="https://www.biblemysteriespodcast.com/listen" target="_blank" rel="noopener">Scott Mitchell's studies</a></div></div></section>
+<section id="podcasts" aria-label="Podcast catalogues" hidden>
+<div class="pod-presenters" id="podPresenters" aria-label="Choose a presenter">
+<button class="key" type="button" data-pod-show="gary" aria-pressed="false">Gary Stearman</button>
+<button class="key" type="button" data-pod-show="missler" aria-pressed="false">Chuck Missler</button>
+<button class="key" type="button" data-pod-show="mcgee" aria-pressed="false">J. Vernon McGee</button>
+<button class="key" type="button" data-pod-show="mitchell" aria-pressed="false">Scott Mitchell</button>
+</div>
+<div class="pod-controls"><button class="key" id="podAll" aria-pressed="true">All episodes</button><button class="key" id="podSavedTab" aria-pressed="false">Saved</button><span id="podCount" role="status"></span><div class="pod-source-links" id="podSources"></div></div>
+<div class="pod-list" id="podList"></div><div class="pod-foot"><button class="key" id="podMore" hidden>More episodes</button><span id="podStatus" role="status"></span></div></section>
 <main id="feed" aria-label="News categories"></main>
-<footer><details><summary>Sources &amp; feed status</summary><div id="publishers"></div>
+<footer id="newsFooter"><details><summary>Sources &amp; feed status</summary><div id="publishers"></div>
 <div id="network"><a href="https://www.thethinkingconservative.com/jerome-corsis-substack/">Jerome Corsi index</a> · <a href="https://studies.prophecywatchers.com/">Studies with Stearman archive</a> · <a href="https://news-discovery-v1.jovialtiger512.chatgpt.site/">Original aggregator framework</a></div>
 <p>Topics group related coverage. Theological interpretations and commentary reflect the views of their respective authors.</p>
 </details><span id="update" role="status"></span></footer>
 </div>
+<aside class="pod-player" id="podPlayer" aria-label="Podcast player" hidden>
+<div class="pod-now"><strong id="podNowTitle">Choose a podcast episode</strong><small id="podNowMeta">No episode playing</small><a id="podOpen" target="_blank" rel="noopener noreferrer" hidden>Publisher episode</a></div>
+<div class="pod-audio"><audio id="podAudio" controls preload="none" aria-label="Podcast audio player" playsinline></audio><label class="pod-speed">Speed <select id="podSpeed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+<div class="pod-player-actions"><button class="key" id="podSave" disabled>Save ☆</button><button class="key" id="podDownload" disabled>Download</button><span id="podNotice" role="status"></span></div></aside>
 <button class="key" id="up" aria-label="Back to top" hidden><svg viewBox="0 0 24 24"><path d="M5 12 12 5 19 12M12 5v15"/></svg></button>
 <template id="archive"><section id="drudge"><h2>Drudge Report</h2></section>
 <section id="israel"><h2>Israel</h2><article><a href="https://www.jpost.com/israel-news/article-919203" target="_blank" rel="noopener noreferrer">Israel plans contactless ATM withdrawals</a><p class="blurb">Israel's central bank plans to introduce tap-based cash withdrawals in 2027, with a phased conversion of ATMs.</p><small>The Jerusalem Post · Dec 24, 2026 · via Prophecy Watchers News</small></article><article><a href="https://www.timesofisrael.com/liveblog_entry/trump-says-he-believes-israel-will-withdraw-from-syrian-territory-predicts-countries-will-get-along-well/" target="_blank" rel="noopener noreferrer">Trump anticipates Israeli withdrawal from Syrian territory</a><p class="blurb">The president offered his prediction about the buffer zone; the report notes that Israel's agreement was not established.</p><small>The Times of Israel · Dec 23, 2026 · via Prophecy Watchers News</small></article><article><a href="https://www.timesofisrael.com/liveblog_entry/trump-claims-turkeys-anti-israel-erdogan-is-on-my-side-and-therefore-hes-on-israels-side/" target="_blank" rel="noopener noreferrer">Trump discusses relations between Israel and Turkey</a><p class="blurb">Trump expressed optimism about Turkish-Israeli relations despite tensions arising from the Gaza war.</p><small>The Times of Israel · Dec 23, 2026 · via Prophecy Watchers News</small></article><article><a href="https://prophecywatchers.com/spiritual/" target="_blank" rel="noopener noreferrer">Modern Israel's spiritual condition</a><p class="blurb">Mondo Gonzales discusses national Israel through the lens of his interpretation of Old Testament passages, distinguishing a nation from individual believers.</p><small>Prophecy Watchers · Nov 20, 2025 · commentary</small></article><article>West Bank security lockdown<br><small>WND — article link pending</small></article><article>Report on a rally called by Netanyahu<br><small>Drudge Report — article link pending</small></article><h3>The Temple</h3><article><a href="https://prophecywatchers.substack.com/p/mondo-gonzales-third-temple-updates" target="_blank" rel="noopener noreferrer">Third Temple updates: answering the critics</a><p class="blurb">Mondo Gonzales presents a conference session on the proposed Third Temple. The full recording is restricted to premium subscribers.</p><small>Prophecy Watchers Substack · Dec 22, 2026 · paid video</small></article><article><a href="https://prophecywatchers.substack.com/p/the-mystery-of-the-third-temple" target="_blank" rel="noopener noreferrer">The mystery of the Third Temple</a><p class="blurb">Mikel Cary examines the temple imagery in Revelation 11 and its possible relationship to present-day Temple movement discussions.</p><small>Prophecy Watchers Substack · video</small></article><article><a href="https://prophecywatchers.com/temple/" target="_blank" rel="noopener noreferrer">Will a Third Temple be built?</a><p class="blurb">The author argues that passages in Revelation and 2 Thessalonians point toward a future physical temple in Jerusalem.</p><small>Prophecy Watchers · biblical interpretation</small></article><article><a href="https://prophecywatchers.com/videos/mondo-gonzaeles-should-christians-care-about-the-red-heifer/" target="_blank" rel="noopener noreferrer">Why the red heifer interests prophecy students</a><p class="blurb">Mondo Gonzales discusses the ritual of purification and preparations associated with the proposed rebuilding of the Temple.</p><small>Prophecy Watchers · Feb 25, 2025 · video</small></article><article><a href="https://prophecywatchers.com/red-heifer-2/" target="_blank" rel="noopener noreferrer">Red heifers and the Third Temple ritual</a><p class="blurb">An article examines the red heifers at Shiloh and how the ministry interprets interest in the ceremony.</p><small>Prophecy Watchers · commentary</small></article></section>
@@ -354,7 +353,7 @@ function panel(id,name,g){
   fill();return section
 }
 function render(){
-  $('query').placeholder=matchMedia('(max-width:370px)').matches?'Search news':wide.matches?'Search headlines and article text':'Search all article text';
+  if(!document.body.classList.contains('podcast-mode'))$('query').placeholder=matchMedia('(max-width:370px)').matches?'Search news':wide.matches?'Search headlines and article text':'Search all article text';
   const feed=$('feed');feed.replaceChildren();
   const visible=ids.filter(id=>chosen.has(id));
   const words=query.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
@@ -404,7 +403,7 @@ document.addEventListener('pointerdown',e=>{if(!picker.hidden&&!picker.contains(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.hidden){showMenu(false);choose.focus()}});
 document.addEventListener('focusin',e=>{if(!picker.hidden&&!picker.contains(e.target)&&!choose.contains(e.target))showMenu(false)});
 $('saved').onclick=()=>{savedView=!savedView;collapsed.delete('saved-stories');$('query').value=query='';render();window.scrollTo(0,0)};
-$('query').oninput=e=>{query=e.target.value.trim();limits.delete('search');collapsed.delete('search');collapsed.delete('saved-stories');render();window.scrollTo(0,0)};
+$('query').oninput=e=>{if(document.body.classList.contains('podcast-mode'))return;query=e.target.value.trim();limits.delete('search');collapsed.delete('search');collapsed.delete('saved-stories');render();window.scrollTo(0,0)};
 $('up').onclick=()=>window.scrollTo(0,0);addEventListener('scroll',()=>{$('up').hidden=scrollY<360},{passive:true});
 wide.addEventListener('change',render);
 matchMedia('(max-width:370px)').addEventListener('change',render);
@@ -426,5 +425,5 @@ async function start(){
 }
 ingest({});start();
 </script>
-<script src="./podcasts.js" defer></script>
+<script src="./podcasts.js?v=presenters-2" defer></script>
 </body></html>

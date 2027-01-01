@@ -89,11 +89,10 @@ def main():
  audio_keys={(r['show'],normalize(r['title'])) for r in current.values() if r.get('audio')}
  rows=[r for r in current.values() if r.get('audio') or (r['show'],normalize(r['title'])) not in audio_keys]
  rows.sort(key=lambda r:r.get('date',''),reverse=True)
- # Keep Gary's full available history, while capping the rolling caches of daily shows.
- keep=[]; counts={}
+ # Retain the complete available rolling catalogue for every presenter.
+ counts={}
  for r in rows:
   k=r['show'];counts[k]=counts.get(k,0)+1
-  if k=='gary' or counts[k]<=500:keep.append(r)
- P.parent.mkdir(parents=True,exist_ok=True);P.write_text(json.dumps({'updated':dt.datetime.now(dt.timezone.utc).isoformat(),'episodes':keep,'status':status},ensure_ascii=False,indent=1)+'\n')
+ P.parent.mkdir(parents=True,exist_ok=True);P.write_text(json.dumps({'updated':dt.datetime.now(dt.timezone.utc).isoformat(),'episodes':rows,'status':status},ensure_ascii=False,indent=1)+'\n')
  print('Podcasts:',counts,'status:',status)
 if __name__=='__main__':main()
