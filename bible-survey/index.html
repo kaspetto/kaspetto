@@ -31,7 +31,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #a9c6ff;outline-offs
 @media(orientation:portrait){#stage{padding:8px}}
 @media(max-width:430px){footer{flex-wrap:wrap;gap:5px}#full{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#book.turn{animation:none}}
-</style></head><body class="immersive">
+</style><script defer src="/kaspetto/analytics.js"></script>
+</head><body class="immersive">
 <header><h1>Bible Survey</h1><div class="status">Complete edition · 55 numbered pages</div></header>
 <main id="stage" aria-label="Book reader: pinch to zoom, drag to scroll, swipe at fit to turn pages" tabindex="0"><div id="reader-space"><div id="book"></div></div></main>
 <footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Change zoom level" title="Pinch to zoom or click to change zoom">Fit</button><button id="full" aria-label="Exit full screen" aria-pressed="true">Exit full screen</button></footer>

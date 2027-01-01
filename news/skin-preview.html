@@ -84,3 +84,4 @@ article small{line-height:1.4}
  new MutationObserver(records=>{for(const record of records)for(const el of record.addedNodes){if(el.nodeType!==1)continue;if(el.matches('section[id] article'))thumbnail(el);el.querySelectorAll('section[id] article').forEach(a=>thumbnail(a))}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script defer src="/kaspetto/analytics.js"></script>

@@ -87,7 +87,8 @@ html,body{overscroll-behavior:none}
 .ball-arena circle{cursor:crosshair}
 .player.ball .score{pointer-events:none}
 .player.maze.maze-failed{box-shadow:inset 0 0 0 3px #d83b31}
-</style></head>
+</style><script defer src="/kaspetto/analytics.js"></script>
+</head>
 <body><main id="table" aria-label="Table Games"><div id="players"></div><div id="controls"><button class="small" id="replay" aria-label="Repeat audio prompt" title="Repeat audio prompt" disabled>↺</button><button class="round" id="round" aria-label="Start round" title="Start round"><span class="bolt" aria-hidden="true"></span></button><button class="small" id="gear" aria-label="Settings" title="Settings">⚙</button><div id="status" class="status" role="status" aria-live="polite"></div><div id="prompt" class="prompt" role="status"></div></div></main>
 <dialog id="settings"><form id="settingsForm"><h1 data-t="settings">Settings</h1><p data-t="intro">Place the phone flat in the middle of the table. Listen for the call, then play in your own area.</p>
 <label class="field" for="lang" data-t="language">Language</label><select id="lang"><option value="en">English</option><option value="zh">中文（普通话）</option></select>
