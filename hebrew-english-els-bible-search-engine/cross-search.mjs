@@ -59,7 +59,7 @@ export function searchEdition(streams,terms,min,max,direction='both',onProgress=
 }
 
 // Rebuild crossing flags from existing retained non-one-skip records, without scanning text.
-export function filterEdition(groups,terms,onProgress=()=>{}){
+export function filterEdition(groups,terms,onProgress=()=>{},hideOne=true){
  const streams=groups.map(g=>({stream:g.stream,offsets:g.offsets}));
  const owners=new Int32Array(streams.reduce((m,s)=>Math.max(m,(s.offsets.at(-1)??0)+1),0));
  const packed=groups.map(()=>new Packed()),removed=groups.map(()=>0);
@@ -75,17 +75,17 @@ export function filterEdition(groups,terms,onProgress=()=>{}){
   const g=groups[si],p=packed[si],offsets=streams[si].offsets;onProgress({phase:'filter',stream:g.stream,index:si+1,total:groups.length});
   for(let i=0;i<g.count;i++){
    const a=g.chunks[Math.floor(i/CHUNK)],j=(i%CHUNK)*STRIDE,t=a[j]%terms.length,s=a[j+1],d=a[j+2];
-   if(Math.abs(d)===1){removed[si]++;continue;}
+   if(hideOne&&Math.abs(d)===1){removed[si]++;continue;}
    const idx=p.push(t,s,d),code=(si+1)*OWNER_BASE+idx+1;
    for(let k=0;k<terms[t].length;k++){const pos=offsets[s+k*d],o=owners[pos];if(!o)owners[pos]=code;else if(o>0&&!same(t,s,d,si,o))owners[pos]=-1;}
   }
  }
  const mask=new Uint8Array(owners.length);for(let i=0;i<owners.length;i++)mask[i]=owners[i]<0?2:owners[i]>0?1:0;
  const out=groups.map((g,si)=>{
-  const p=packed[si],byTerm=terms.map(()=>0),offsets=streams[si].offsets;let crossings=0;
-  for(let i=0;i<p.count;i++){const [t,s,d]=p.get(i);let cross=false;for(let j=0;j<terms[t].length;j++)if(mask[offsets[s+j*d]]===2){cross=true;break;}p.set(i,t+(cross?terms.length:0),s,d);byTerm[t]++;if(cross)crossings++;}
+  const p=packed[si],byTerm=terms.map(()=>0),offsets=streams[si].offsets;let crossings=0,n=0,isolated=0;
+  for(let i=0;i<p.count;i++){const [t,s,d]=p.get(i);let cross=false;for(let j=0;j<terms[t].length;j++)if(mask[offsets[s+j*d]]===2){cross=true;break;}if(Math.abs(d)===1&&!cross){isolated++;continue;}p.set(n++,t+(cross?terms.length:0),s,d);byTerm[t]++;if(cross)crossings++;}p.trim(n);
   let l=0,r=p.count-1;while(l<r){while(l<r&&p.get(l)[0]>=terms.length)l++;while(l<r&&p.get(r)[0]<terms.length)r--;if(l<r){p.swap(l,r);l++;r--;}}
-  return {stream:g.stream,chunks:p.chunks,count:p.count,rawCount:g.rawCount,byTerm,hiddenOne:g.hiddenOne,crossings,removedOne:removed[si]};
+  return {stream:g.stream,chunks:p.chunks,count:p.count,rawCount:g.rawCount,byTerm,hiddenOne:(g.hiddenOne||0)+isolated,crossings,removedOne:removed[si]};
  });
  return rankEdition(out,streams,terms,mask,onProgress);
 }
@@ -94,7 +94,7 @@ export function filterEdition(groups,terms,onProgress=()=>{}){
    or is reported by multiple streams. Use typed arrays; never expand pair lists. */
 export function rankEdition(groups,streams,terms,mask,onProgress=()=>{}){
  const total=groups.reduce((n,g)=>n+g.count,0);
- const refs=new Uint32Array(total),canonical=new Uint32Array(total);
+ const refs=new Uint32Array(total),canonical=new Uint32Array(total),methodMasks=new Uint8Array(total);
  const ids=groups.map(g=>new Uint32Array(g.count));
  const size=2**Math.ceil(Math.log2(Math.max(2,total*1.8))),hashTable=new Uint32Array(size);
  const pointer=code=>{const si=Math.floor(code/OWNER_BASE),i=code%OWNER_BASE,g=groups[si],a=g.chunks[Math.floor(i/CHUNK)],p=(i%CHUNK)*STRIDE;return [si,a[p]%terms.length,a[p+1],a[p+2]]};
@@ -115,7 +115,7 @@ export function rankEdition(groups,streams,terms,mask,onProgress=()=>{}){
    for(let k=0;k<len;k++){const p=offsets[s+k*d];if(mask[p]===2){degree[p]++;postingsCount++;}}
    if(postingsCount>24000000)throw Error('Exact crossing ranking exceeds the mobile memory safety limit. Use longer terms or a smaller skip range.');
   }
-  ids[si][j]=id;refs[n++]=code;
+  ids[si][j]=id;methodMasks[id]|=1<<si;refs[n++]=code;
  }
  const starts=new Uint32Array(degree.length+1);for(let p=0;p<degree.length;p++)starts[p+1]=starts[p]+degree[p];
  degree.fill(0);const postings=new Uint32Array(postingsCount);
@@ -126,8 +126,27 @@ export function rankEdition(groups,streams,terms,mask,onProgress=()=>{}){
    for(let at=starts[p];at<starts[p+1];at++){const other=postings[at];if(seen[other]!==stamp){seen[other]=stamp;score++;}}
   }scores[id]=score;
  }
- for(let si=0;si<groups.length;si++)groups[si].scores=Uint32Array.from(ids[si],id=>scores[id]);
+ for(let si=0;si<groups.length;si++){groups[si].scores=Uint32Array.from(ids[si],id=>scores[id]);groups[si].occurrenceIds=ids[si];}
  const score=code=>groups[Math.floor(code/OWNER_BASE)].scores[code%OWNER_BASE];
  refs.sort((a,b)=>score(b)-score(a)||a-b);
- return {groups,mask,ranked:refs};
+ return {groups,mask,ranked:refs,crossIndex:{starts,postings,canonical:canonical.subarray(0,unique),methodMasks:methodMasks.subarray(0,unique)}};
+}
+
+/* Enumerate actual unique intersecting occurrences directly from the source-offset
+   index. Lazy iteration allows even large lists to be paginated without rescanning. */
+export function* crossingOccurrences(source,group,index,terms){
+ const ix=source.crossIndex;if(!ix||!group.scores[index])return;
+ const m=unpackMatch(group,index,terms),offsets=group.n?.offsets||group.offsets;
+ const own=new Map(m.positions.map((p,i)=>[offsets[p],{letter:m.term[i],position:p+1}]));
+ const seen=new Set([group.occurrenceIds[index]]);
+ for(const offset of own.keys()){
+  for(let at=ix.starts[offset];at<ix.starts[offset+1];at++){
+   const id=ix.postings[at];if(seen.has(id))continue;seen.add(id);
+   const code=ix.canonical[id],g=source.groups[Math.floor(code/RANK_BASE)],j=code%RANK_BASE;
+   const match=unpackMatch(g,j,terms),otherOffsets=g.n?.offsets||g.offsets,coords=match.positions.map(p=>otherOffsets[p]),shared=[];
+   for(let k=0;k<coords.length;k++){const v=own.get(coords[k]);if(v)shared.push({offset:coords[k],letter:v.letter,selectedPosition:v.position,otherPosition:match.positions[k]+1});}
+   const methods=source.groups.filter((_,si)=>ix.methodMasks[id]&(1<<si)).map(g=>g.stream);
+   yield {group:g,index:j,match,coords,shared,methods};
+  }
+ }
 }
