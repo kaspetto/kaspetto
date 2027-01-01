@@ -275,11 +275,10 @@ function exportBible(){
 editionChanged();
 $('phoneticForm').onsubmit=async e=>{e.preventDefault();const target=$('phoneticResult'),input=$('phoneticQuery').value.trim();target.replaceChildren();if(searching||activeEdition()==='kjv')return;$('phoneticGo').disabled=true;
  try{target.append(el('p','Looking up English pronunciation…','hint'));const r=await transliterate(input);if(activeEdition()==='kjv'||$('phoneticQuery').value.trim()!==input)return;target.replaceChildren();
- if(r.missing.length)target.append(el('p','No pronunciation found for: '+r.missing.join(', ')+'. Enter or correct the Hebrew spelling manually below.','hint'));
+ if(r.missing.length)target.append(el('p','No pronunciation found for: '+r.missing.join(', ')+'.','hint'));
  const field=el('input');field.type='text';field.dir='rtl';field.value=r.text;field.setAttribute('aria-label','Editable Hebrew phonetic spelling');
  const add=el('button','Add phonetic spelling to search terms','secondary');add.type='button';add.onclick=()=>{if(searching||activeEdition()==='kjv')return;const term=appendTerm('',field.value);if(!term){add.textContent='Enter a Hebrew spelling';return;}add.textContent=addTerm(term,true,'PHON — phonetic spelling')?'Added to Search Terms':'Already added';invalidate();};
  target.append(field,add);
  for(const word of r.words.filter(w=>w.spellings.length>1))target.append(el('p',word.word+': '+word.spellings.join(' / '),'hint'));
- target.append(el('p','Edit if needed: foreign names may have several accepted spellings. ELS searches the Hebrew letters, not vowel marks or apostrophes.','hint'));
  }catch(err){target.replaceChildren(el('p',err.message,'error'));}finally{$('phoneticGo').disabled=searching;}};
 
