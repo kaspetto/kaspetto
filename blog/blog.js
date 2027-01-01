@@ -73,7 +73,7 @@ document.addEventListener('keydown',event=>{
       const permalink=new URL(base);permalink.searchParams.set('entry',id);
       const article=make('article','entry');article.id='post-'+i;
       const body=make('div','body expanded-body');body.id='full-'+i;body.append(bodyFragment(p));body.hidden=true;
-      const fullText=String(p.body_text||body.textContent||'').trim(),pieces=fullText.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/),excerpt=pieces.slice(0,2).join(' ');
+      const fullText=String(body.textContent||p.body_text||'').trim(),pieces=fullText.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/),excerpt=pieces.slice(0,3).join(' ');
       article.dataset.search=[title,p.date,p.summary,fullText].join(' ');
       const h=make('h2',''),a=make('a','',title);a.href=permalink.href;h.append(a);
       const meta=make('p','meta'),time=make('time','',day);time.dateTime=p.date;meta.append(time);article.append(h,meta);
