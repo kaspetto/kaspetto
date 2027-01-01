@@ -37,3 +37,11 @@
 #streamOptions summary:focus-visible{outline:2px solid #00665f;outline-offset:4px}
 .rank-legend{color:#385360}.match .cross-count{color:#805114;font-weight:700}
 @media(max-width:520px){#streamOptions .stream-choices{grid-template-columns:1fr;gap:6px}}
+
+/* English identification under Hebrew terms, including mobile match cards. */
+.english-term-label{display:block;direction:ltr;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:13px;font-weight:500;color:#31525c;line-height:1.35;margin-top:3px;unicode-bidi:isolate}
+.match .english-term-label{color:#31525c;font-weight:600;max-width:none;text-align:left}
+.match.crossed .english-term-label{color:#653c25}
+#detail>h3{margin-bottom:3px}#detail>.english-term-label{font-size:15px;margin:0 0 9px;padding:7px 9px;border-left:3px solid #00665f;background:#eef7f4;color:#23464d}
+.proof td .english-term-label{font-size:11px;white-space:nowrap}#versePosition .english-term-label{margin:4px 0}
+.term-row .term-strong{white-space:normal;overflow-wrap:anywhere;color:#31525c}
