@@ -1,7 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An independent KJV study companion to Charles C. Ryrie's Basic Theology."><title>Systematic Theology | Kaspetto</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An independent KJV study companion to Charles C. Ryrie's Basic Theology."><title>Systematic Theology | Kaspetto</title><link rel="stylesheet" href="style.css"><style>
+/* Keep the header compact and the Bible alongside the title at all widths. */
+.top .bar{min-height:56px;justify-content:space-between;gap:10px}
+.top .project{font-size:clamp(14px,2.1vw,20px);line-height:1.2;min-width:0;font-weight:700}
+.top .back{flex-shrink:0;font-size:13px;min-height:40px;padding:7px 12px;margin-left:auto;white-space:nowrap}
+.hero{position:relative;display:block;isolation:isolate;min-height:300px;background:linear-gradient(145deg,#303e4a,#202a34)}
+.hero-content{position:relative;z-index:1;width:65%;padding:34px 36px}
+.hero-photo{position:absolute;z-index:0;inset:0 0 0 auto;width:72%;height:100%;min-height:0;pointer-events:none;background:linear-gradient(90deg,#26343f 0%,rgba(26,37,47,.82) 20%,rgba(18,27,35,.18) 53%,transparent 83%),linear-gradient(0deg,rgba(23,34,44,.75),transparent 58%),var(--hero-photo) right center/cover no-repeat;background-color:#26343f}
+.hero-content h1,.hero-content .eyebrow,.hero-content .subtitle,.hero-content .bio-dropdown{text-shadow:0 2px 5px #08121c,0 0 12px #08121c99}
+.hero-content .bio-dropdown[open] .bio{background:#17232de6;border:1px solid #536879;border-radius:6px;padding:10px}
+@media(max-width:800px){
+ .hero{min-height:0}
+ .hero-content{width:100%;padding:24px}
+ .hero-photo{width:100%;background:linear-gradient(90deg,#24343f 0%,rgba(24,36,45,.9) 23%,rgba(19,29,37,.62) 49%,rgba(15,23,30,.18) 100%),linear-gradient(0deg,#202e39 0%,rgba(22,33,43,.82) 24%,transparent 67%),var(--hero-photo) right center/cover no-repeat}
+ .hero-content .subtitle{max-width:42ch}
+}
+@media(max-width:430px){
+ .top .bar{padding:0 10px;gap:8px}
+ .top .project{font-size:14px}
+ .top .back{font-size:12px;padding:7px 9px}
+ .hero-content{padding:20px 19px}
+ .hero-photo{background:linear-gradient(90deg,#25343f 0%,rgba(24,36,45,.88) 26%,rgba(19,29,37,.48) 60%,rgba(15,23,30,.1) 100%),linear-gradient(0deg,#202e39 0%,rgba(22,33,43,.85) 20%,transparent 66%),var(--hero-photo) right center/cover no-repeat}
+}
+@media print{.hero{display:none}}
+</style></head>
 <body>
-<header class="top"><div class="bar"><a class="home" href="https://kaspetto.github.io/kaspetto/">Kaspetto</a><span class="rule"></span><span class="project">Systematic Theology</span><a href="https://kaspetto.github.io/kaspetto/" class="home back">Kaspetto Home</a></div></header>
+<header class="top"><div class="bar"><span class="project">Ryrie Systematic Theology</span><a href="https://kaspetto.github.io/kaspetto/" class="home back outline">Kaspetto Home</a></div></header>
 <main>
 <section class="hero"><div class="hero-content"><p class="eyebrow">CHARLES C. RYRIE</p><h1>Systematic<br>Theology</h1><p class="subtitle">An independent KJV study companion to <em>Basic Theology</em></p><details class="bio-dropdown"><summary>Bio</summary><p class="bio">Charles C. Ryrie was an American theologian, author and longtime professor at Dallas Theological Seminary. His work is closely associated with dispensational theology and introductory biblical doctrine.</p></details><div class="actions"><button id="begin" class="primary">Begin Study</button><a class="outline" href="https://www.moodypublishers.com/basic-theology/" target="_blank" rel="noopener">Original book</a></div></div><div class="hero-photo" role="img" aria-label="Open Bible on a desk"></div></section>
 <div class="study" id="study">
