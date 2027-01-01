@@ -15,8 +15,8 @@ h1{font-size:17px;letter-spacing:.01em;font-weight:600;margin:0;white-space:nowr
 .page{position:relative;overflow:hidden;background:#393939;flex:none;aspect-ratio:1187/1536}
 .page img{position:absolute;max-width:none;display:block;width:100%;height:100%;left:0;top:0;pointer-events:none;user-select:none}
 .page img.enhanced{width:100%;height:100%;left:0;top:0}.page+.page{border-left:1px solid #161616}
-.rotate-hint{display:none}
-@media(orientation:portrait) and (max-width:900px){.rotate-hint{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;padding:10px 12px;background:#282d31;border-bottom:1px solid #59606a;color:#f3e7cd;font-size:14px;text-align:center}.rotate-hint svg{width:29px;height:29px;flex:none}.rotate-hint strong{display:block;color:#fff}}
+body.immersive header{display:none}
+body.immersive #stage{padding:2px 4px}
 .missing{background:#26292c;display:grid;place-items:center;text-align:center;padding:12px;color:#aeb3b9}
 .missing strong{display:block;color:#f0f1f2;font-size:clamp(14px,3vw,24px);margin-bottom:8px}
 .missing span{font-size:clamp(11px,2vw,15px)}
@@ -29,12 +29,12 @@ button:focus-visible,select:focus-visible{outline:2px solid #a9c6ff;outline-offs
 #zoom{min-width:74px}
 @media(max-width:700px){header{padding:5px 8px;gap:3px}h1{font-size:15px}.status{font-size:12px}footer{gap:5px;padding:5px 5px max(5px,env(safe-area-inset-bottom))}button,select{font-size:13px;padding:5px 7px;min-height:30px}#counter{min-width:0;font-size:12px}#jump{max-width:115px}#zoom{min-width:0}}
 @media(orientation:portrait){#stage{padding:8px}}
+@media(max-width:430px){footer{flex-wrap:wrap;gap:5px}#full{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#book.turn{animation:none}}
-</style></head><body>
+</style></head><body class="immersive">
 <header><h1>Bible Survey</h1><div class="status">Complete edition · 55 numbered pages</div></header>
-<div class="rotate-hint" role="note"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="6" width="12" height="21" rx="2"/><path d="M20 9h7v17H19M19 4a10 10 0 0 1 10 10m-4-3 4 3 2-4"/></svg><span><strong>Rotate your phone sideways</strong> Landscape mode gives you a larger, easier-to-read two-page spread.</span></div>
 <main id="stage" aria-label="Book reader: pinch to zoom, drag to scroll, swipe at fit to turn pages" tabindex="0"><div id="reader-space"><div id="book"></div></div></main>
-<footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Change zoom level" title="Pinch to zoom or click to change zoom">Fit</button><button id="full" aria-label="Toggle fullscreen">Full screen</button></footer>
+<footer><button id="prev" aria-label="Previous spread">Previous</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next spread">Next</button><select id="jump" aria-label="Jump to page"></select><button id="zoom" aria-label="Change zoom level" title="Pinch to zoom or click to change zoom">Fit</button><button id="full" aria-label="Exit full screen" aria-pressed="true">Exit full screen</button></footer>
 <script>
 const scan=(file,q,label)=>({file,q,label});
 const pages=[scan('1 front.webp',1,'Front cover'),scan('1 back 1.webp',0,'Inside front cover'),scan('1 front.webp',3,'Title page'),scan('1 back 1.webp',2,'Preface')];
@@ -96,9 +96,15 @@ stage.addEventListener('wheel',e=>{
  e.preventDefault();const point={x:e.clientX,y:e.clientY};changeZoom(zoom*Math.exp(-e.deltaY*.008),point);
 },{passive:false});
 stage.addEventListener('dblclick',e=>{const point={x:e.clientX,y:e.clientY};changeZoom(zoom>1?1:2,point)});
-full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='Unavailable'}};
-if(!document.fullscreenEnabled)full.hidden=true;
-document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';measure()});
+let immersive=true,autoNative=true,nativeWasActive=false;
+function updateFullscreen(){document.body.classList.toggle('immersive',immersive);full.textContent=immersive?'Exit full screen':'Full screen';full.setAttribute('aria-label',full.textContent);full.setAttribute('aria-pressed',String(immersive));requestAnimationFrame(measure)}
+async function enterNative(){if(!document.fullscreenEnabled||!document.documentElement.requestFullscreen||document.fullscreenElement)return false;try{await document.documentElement.requestFullscreen();return true}catch{return false}}
+full.onclick=async()=>{autoNative=false;if(immersive){immersive=false;if(document.fullscreenElement)try{await document.exitFullscreen()}catch{};updateFullscreen()}else{immersive=true;updateFullscreen();await enterNative()}};
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){nativeWasActive=true;immersive=true;autoNative=false}else if(nativeWasActive){nativeWasActive=false;immersive=false;autoNative=false}updateFullscreen()});
+function activateFullscreen(e){if(!autoNative||!immersive||e.target.closest?.('#full')||e.isTrusted===false)return;autoNative=false;enterNative()}
+document.addEventListener('pointerup',activateFullscreen,{passive:true});
+document.addEventListener('click',activateFullscreen,{passive:true});
+enterNative().then(ok=>{if(ok)autoNative=false});
 document.addEventListener('keydown',e=>{if(e.target.matches('select,button'))return;if(e.key==='+'||e.key==='='){e.preventDefault();changeZoom(zoom*1.25)}else if(e.key==='-'){e.preventDefault();changeZoom(zoom/1.25)}else if(e.key==='0'){e.preventDefault();changeZoom(1)}else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(spreads.length-1)}});
 const pointers=new Map();
 let gesture=null,usedPinch=false;
