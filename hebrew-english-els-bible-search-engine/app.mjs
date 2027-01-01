@@ -68,9 +68,18 @@ function crossingCard(source,x,r){
  left.append(el('small',streamAbbr(x.group.stream)+' skip '+(x.match.skip>0?'+':'')+x.match.skip+' · '+(locate(x.group.n.verses,x.match.start)?.ref||'')+' · '+x.match.crossingCount+' crossings','crossing-meta'));
  item.append(left);item.onclick=()=>selectMatch(source,x.group,x.index,true);return item;
 }
-function crossingSummary(source,group,index,r){
- const box=el('div',undefined,'crossing-summary');box.append(el('span','Crosses:','crossing-summary-label'));
- for(const x of crossingTermGroups(source,group,index,r.terms)){const chip=el('span',undefined,'crossing-summary-term'),name=el('strong',x.term);if(x.count>1){const sup=el('sup',String(x.count));sup.title=x.count+' distinct occurrences';name.append(sup);}chip.append(name);const meaning=termEnglish(r,x.term);if(meaning)chip.append(el('span',' — '+meaning,'crossing-summary-meaning'));chip.append(el('span',x.methods.map(streamAbbr).join('/'),'crossing-summary-method'));box.append(chip);}
+function crossingSummary(source,group,index,m,r){
+ const box=el('div',undefined,'crossing-summary'),expression=el('span',undefined,'crossing-expression');
+ box.append(el('span','Crosses / shares letters with:','crossing-summary-label'),expression);
+ const words=crossingTermGroups(source,group,index,r.terms).slice().sort((a,b)=>Number(b.term===m.term)-Number(a.term===m.term)||b.count-a.count||a.term.localeCompare(b.term));
+ for(const [i,x] of words.entries()){
+  if(i)expression.append(el('span',' + ','crossing-plus'));
+  const part=el('span',undefined,'crossing-summary-term'),name=el('strong',x.term,'crossing-word');name.dir='auto';
+  part.append(name);
+  if(x.count>1){const count=el('strong','×'+x.count.toLocaleString(),'crossing-multiplier');count.title=x.count+' distinct intersecting occurrences';part.append(count);}
+  const meaning=termEnglish(r,x.term);if(meaning)part.append(el('span',' ('+meaning+')','crossing-summary-meaning'));
+  part.append(el('span',' ['+x.methods.map(streamAbbr).join('/')+']','crossing-summary-method'));expression.append(part);
+ }
  return box;
 }
 function crossingList(source,group,index,m,r,{initial=4,onItem=()=>{},onMore=()=>{}}={}){
@@ -301,7 +310,7 @@ function displayBibleResults(r){
   for(let n=(state.page-1)*30;n<Math.min(total,state.page*30);n++){
    const {source,group,index,score}=get(n),m=unpackMatch(group,index,r.terms),loc=locate(group.n.verses,m.start),b=el('button',undefined,'match'+(score?' crossed':''));
    const left=el('span'),headline=el('span',undefined,'ranked-hit-heading');headline.append(el('strong',m.term));const caption=termCaption(r,m.term);if(caption){caption.classList.add('inline-term-label');headline.append(caption);}headline.append(el('span',streamAbbr(group.stream),'method-chip'),el('small','skip '+(m.skip>0?'+':'')+m.skip));left.append(headline);left.append(el('small',score.toLocaleString()+' distinct crossing'+(score===1?'':'s')+(sharedAcross(source,group,m,r)?' · shared in both editions':''),'cross-count'));
-   b.append(left,el('small',source.label+' · '+(loc?.ref||'')+' · position '+(m.start+1).toLocaleString()));b.onclick=()=>{target.querySelectorAll('.match').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectMatch(source,group,index,true);};const card=el('div',undefined,'result-hit-card');card.append(b);if(score){card.append(crossingSummary(source,group,index,r));const details=el('details',undefined,'crossing-detail-toggle');details.append(el('summary','Shared letters & references ('+score.toLocaleString()+')'));details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)details.append(crossingList(source,group,index,m,r));});card.append(details);}list.append(card);
+   b.append(left,el('small',source.label+' · '+(loc?.ref||'')+' · position '+(m.start+1).toLocaleString()));b.onclick=()=>{target.querySelectorAll('.match').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectMatch(source,group,index,true);};const card=el('div',undefined,'result-hit-card');card.append(b);if(score){card.append(crossingSummary(source,group,index,m,r));const details=el('details',undefined,'crossing-detail-toggle');details.append(el('summary','Shared letters & references ('+score.toLocaleString()+')'));details.addEventListener('toggle',()=>{if(details.open&&details.children.length===1)details.append(crossingList(source,group,index,m,r));});card.append(details);}list.append(card);
   }}
  before.onclick=()=>{if(state.page>1){state.page--;render()}};after.onclick=()=>{if(state.page<maxPage){state.page++;render()}};page.onchange=()=>{state.page=Math.max(1,Math.min(maxPage,Math.floor(Number(page.value)||1)));render()};render();const first=get(0);selectMatch(first.source,first.group,first.index,false);
 }

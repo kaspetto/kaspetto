@@ -72,3 +72,15 @@ main{padding:12px 12px 18px}.intro h1{font-size:clamp(23px,4vw,34px)}.intro p{ma
 @media(max-width:520px){main{padding:8px 8px 14px}.panel{padding:9px}.layout,.left,.right{gap:7px}.ranked-results .match-list{max-height:65dvh}.crossing-summary{padding:5px 7px}.ranked-hit-heading{gap:3px 5px}}
 
 header{padding-block:10px}.panel label:not(.result-method-options label){margin-top:6px}.panel input:not([type=checkbox]),.panel select{margin-top:4px;padding-block:7px}#hebrewLookup h4{margin:8px 0 4px}.stream-choices{gap:6px}.grid-panel h4{margin:7px 0 4px}.gridwrap{margin:7px 0}.rank-legend{margin:4px 0 6px}.ranked-results .match>small{max-width:34%}.ranked-results .match .cross-count{display:block;margin-top:2px}.panel .empty{padding:12px 10px}
+
+/* Inline equation: every distinct crossing word is visible without expansion. */
+.crossing-summary{display:block;padding:6px 9px;line-height:1.65;border-top:1px solid #e0e9e8;font-size:14px}
+.crossing-summary-label{display:block;line-height:1.35;font-size:11px;margin-bottom:2px;letter-spacing:.01em}
+.crossing-expression{display:inline;white-space:normal;overflow-wrap:anywhere}
+.crossing-summary-term{display:inline;background:transparent;border:0;padding:0;border-radius:0;color:#142a39}
+.crossing-word{font-size:14px;font-weight:750;unicode-bidi:isolate}
+.crossing-multiplier{font-weight:800;color:#805114;white-space:nowrap}
+.crossing-plus{font-weight:800;color:#00665f;white-space:pre}
+.crossing-summary-meaning{font-size:12px;color:#31525c}
+.crossing-summary-method{font-size:10px;color:#315b60;margin-left:0;font-weight:700}
+@media(max-width:520px){.crossing-summary{padding:5px 7px}.crossing-word{font-size:14px}}
