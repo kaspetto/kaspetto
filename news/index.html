@@ -128,13 +128,13 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
  #choose b{font-size:11px;padding:1px 4px}
 }
 </style>
-<link rel="stylesheet" href="./podcasts.css?v=presenters-2">
+<link rel="stylesheet" href="./podcasts.css?v=personal-3">
 <script defer src="/kaspetto/analytics.js"></script>
 </head>
 <body>
 <div class="rack">
 <header>
-<div class="masthead"><h1>News and Podcasts</h1><a class="key home" href="https://kaspetto.github.io/kaspetto/" aria-label="Kaspetto home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div>
+<div class="masthead"><h1>News and Podcasts</h1><div class="masthead-actions"><a class="key apk" href="./Kaspetto-News-and-Podcasts.apk" download aria-label="Download Android APK" title="Download Android APK">APK ↓</a><a class="key home" href="https://kaspetto.github.io/kaspetto/" aria-label="Kaspetto home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a></div></div>
 <div class="search-row"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="Search headlines and article text" placeholder="Search headlines and article text"></div></div>
 <nav class="mode-tabs" aria-label="News or podcasts"><button type="button" class="key" id="newsTab" aria-pressed="true" aria-controls="feed">Daily News</button><button type="button" class="key" id="podcastsTab" aria-pressed="false" aria-controls="podcasts">Podcasts</button></nav>
 <div class="news-toolbar" id="newsToolbar"><button class="key" id="choose" aria-expanded="false" aria-controls="picker"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Categories <b id="selected"></b><span class="down"></span></button><button class="key" id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" class="star"><path d="m12 2 3.1 6.5 7.1 1-5.2 5 1.3 7L12 18.2 5.7 21.5 7 14.5l-5.2-5 7.1-1Z"/></svg>Saved <b id="savedCount">0</b></button><aside id="picker" hidden aria-labelledby="help">
@@ -151,7 +151,7 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
 <button class="key" type="button" data-pod-show="mcgee" aria-pressed="false">J. Vernon McGee</button>
 <button class="key" type="button" data-pod-show="mitchell" aria-pressed="false">Scott Mitchell</button>
 </div>
-<div class="pod-controls"><button class="key" id="podAll" aria-pressed="true">All episodes</button><button class="key" id="podSavedTab" aria-pressed="false">Saved</button><span id="podCount" role="status"></span><div class="pod-source-links" id="podSources"></div></div>
+<div class="pod-controls"><button class="key" id="podAll" aria-pressed="true">All episodes</button><button class="key" id="podSavedTab" aria-pressed="false">Saved</button><span id="podCount" role="status"></span><div class="pod-discovery"><form id="podDiscover" class="pod-discovery-form"><input type="search" id="podDiscoverInput" autocomplete="off" aria-label="Add new podcast" placeholder="Add new podcast — search name or host"><button type="submit" class="key">Search</button></form><div class="pod-discovery-meta"><span id="podDiscoverStatus" role="status"></span><button type="button" id="podRemoveSelected" class="key" hidden>Remove podcast</button><small id="podPersonalStatus" role="status"></small></div><div id="podDiscoverResults" class="pod-discovery-results" hidden></div><button type="button" id="podDiscoverClose" class="key pod-close-results">Close search results</button></div></div>
 <div class="pod-list" id="podList"></div><div class="pod-foot"><button class="key" id="podMore" hidden>More episodes</button><span id="podStatus" role="status"></span></div></section>
 <main id="feed" aria-label="News categories"></main>
 <footer id="newsFooter"><details><summary>Sources &amp; feed status</summary><div id="publishers"></div>
@@ -426,5 +426,5 @@ async function start(){
 }
 ingest({});start();
 </script>
-<script src="./podcasts.js?v=presenters-2" defer></script>
+<script src="./podcasts.js?v=personal-3" defer></script>
 </body></html>
