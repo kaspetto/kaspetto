@@ -57,7 +57,7 @@ def image_ok(s):
 def date_label(s):return date.fromisoformat(s).strftime("%B %d, %Y").replace(" 0"," ")
 def share(url,title):
     u=quote(url,safe="");t=quote(title,safe="")
-    return f'<div class="share"><a class="btn" rel="noopener noreferrer" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={u}">Facebook</a><a class="btn" rel="noopener noreferrer" target="_blank" href="https://twitter.com/intent/tweet?url={u}&amp;text={t}">X</a><a class="btn" rel="noopener noreferrer" target="_blank" href="https://api.whatsapp.com/send?text={t}%20{u}">WhatsApp</a><a class="btn" href="mailto:?subject={t}&amp;body={u}">Email</a><button data-copy="{E(url)}">Copy link</button></div>'
+    return f'<details class="share-menu"><summary class="icon-button" aria-label="Share entry" title="Share entry"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></summary><div class="share-options"><a class="btn" rel="noopener noreferrer" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={u}">Facebook</a><a class="btn" rel="noopener noreferrer" target="_blank" href="https://twitter.com/intent/tweet?url={u}&amp;text={t}">X</a><a class="btn" rel="noopener noreferrer" target="_blank" href="https://api.whatsapp.com/send?text={t}%20{u}">WhatsApp</a><a class="btn" href="mailto:?subject={t}&amp;body={u}">Email</a><button data-copy="{E(url)}">Copy link</button></div></details>'
 def page(title,main,depth="",canonical=BASE,description="Personal journal entries from Kaspetto.",cover="",preview=False):
     extra=(f'<meta property="og:image" content="{E(cover if cover.startswith("https:") else "https://kaspetto.github.io"+cover)}">' if cover else "")
     analytics="" if preview else '<script defer src="/kaspetto/analytics.js"></script>'
@@ -83,7 +83,15 @@ def main():
     for p in posts:
         href=f'posts/{p["id"]}/';search=E(" ".join([p["title"],p["date"],p["summary"],p["body_text"]]))
         img=f'<img class="cover" src="{E(p["cover"])}" alt="" loading="lazy">' if p["cover"] else ""
-        cards.append(f'<article class="entry" data-search="{search}">{img}<h2><a href="{href}">{E(p["title"])}</a></h2><p class="meta"><time datetime="{p["date"]}">{date_label(p["date"])}</time></p><p>{E(p["summary"])}</p><a class="btn" href="{href}">Read entry</a>{share(p["url"],p["title"])}</article>')
+        body_preview = " ".join(p["body_text"].split())
+        sentences = re.split(r"(?<=[.!?])\s+", body_preview)
+        teaser = " ".join(sentences[:3])
+        if len(teaser) > 560:
+            teaser = teaser[:557].rsplit(" ", 1)[0] + "…"
+        elif len(teaser) < len(body_preview):
+            teaser += "…"
+        summary = f'<p>{E(p["summary"])}</p>' if p["summary"] and p["summary"] != teaser and not teaser.startswith(p["summary"]) else ""
+        cards.append(f'<article class="entry" data-search="{search}">{img}<h2><a href="{href}">{E(p["title"])}</a></h2><p class="meta"><time datetime="{p["date"]}">{date_label(p["date"])}</time></p>{summary}<div class="post-preview">{E(teaser)}</div><div class="body expanded-body" id="full-{p["id"]}" hidden>{p["body_html"]}</div><div class="entry-controls"><button class="icon-button expand-entry" type="button" aria-label="Expand entry" aria-expanded="false" aria-controls="full-{p["id"]}" title="Expand entry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>{share(p["url"],p["title"])}</div></article>')
         months.setdefault(p["date"][:7],[]).append(f'<div class="archive-entry" data-search="{search}"><time datetime="{p["date"]}">{date_label(p["date"])}</time><a href="{href}">{E(p["title"])}</a></div>')
         article=f'<p><a class="btn" href="../../">Back to blog</a></p><article class="panel article"><h1>{E(p["title"])}</h1><p class="meta"><time datetime="{p["date"]}">{date_label(p["date"])}</time></p>{img}<div class="body">{p["body_html"]}</div>{share(p["url"],p["title"])}</article>'
         folder=posts_dir/p["id"];folder.mkdir();(folder/"index.html").write_text(page(p["title"],article,"../../",p["url"],p["summary"],p["cover"],args.preview),encoding="utf-8")
