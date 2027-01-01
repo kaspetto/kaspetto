@@ -12,6 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    # Existing branch-based Pages publishing stays active until the owner connects the CMS and switches the Pages source.
+    if: github.event_name == 'workflow_dispatch' || vars.KASPETTO_ACTIONS_PAGES == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
