@@ -1,6 +1,28 @@
 {
- "updated": "2027-01-01T00:38:19.325622+00:00",
+ "updated": "2027-01-01T13:47:27.833591+00:00",
  "episodes": [
+  {
+   "id": "d128d3f5206a0c3c9e5befb4",
+   "show": "mcgee",
+   "title": "Luke 3:9—4:13",
+   "date": "2027-01-01T10:05:00+00:00",
+   "audio": "https://share.ttb.bible/podcast/analytics/p/media.blubrry.com/1473260/www.oneplace.com/ministries/thru-the-bible-with-j-vernon-mcgee/subscribe/podcast/luke-39-413-1305156.mp3",
+   "link": "https://www.lighthouse.radio/podcast/luke-39-413/",
+   "image": "https://www.lighthouse.radio/wp-content/uploads/2026/10/Dropbox-program-art-—-Thru-The-Bible.jpg",
+   "duration": "00:26:00",
+   "series": ""
+  },
+  {
+   "id": "885d937f29c25332681706c3",
+   "show": "missler",
+   "title": "Episode for Friday January 1st - Romans Chapter 11:1-24",
+   "date": "2027-01-01T05:00:13+00:00",
+   "audio": "https://feeds.soundcloud.com/stream/2397372183-6640-66-40-c4549_chuck-missler-romans-11_1-24-49.mp3",
+   "link": "https://soundcloud.com/6640/66-40-c4549_chuck-missler-romans-11_1-24-49",
+   "image": "https://i1.sndcdn.com/artworks-zeGFTUL6ZNs4W5fk-1gNrag-t3000x3000.jpg",
+   "duration": "00:27:00",
+   "series": ""
+  },
   {
    "id": "085aa4c2cd0717d64f918497",
    "show": "mcgee",
