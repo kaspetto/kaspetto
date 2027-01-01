@@ -25,3 +25,15 @@
 @media(max-width:520px){#verseWindow{right:8px;width:calc(100vw - 16px);max-height:48dvh}.verse-nav button{padding:9px 6px}.one-skip-toggle{font-size:14px}}
 
 .stream-dropdown{border:1px solid var(--border,#5a6878);border-radius:4px;margin:8px 0 14px;padding:8px 10px;background:#242d38}.stream-dropdown summary{cursor:pointer;font-weight:700;display:list-item;color:#dce9fa}.stream-dropdown summary span{float:right;color:#a7b9cd;font-size:.8em}.stream-dropdown .stream-choices{padding-top:10px}.stream-dropdown:not([open]){padding-block:10px}#phoneticForm{margin-top:16px;padding-top:12px;border-top:1px solid #5a6878}#phoneticResult input{font-size:1.15rem;direction:rtl}.rank-legend{font-size:.85em;color:#aebed0}.method-chip{display:inline-block;background:#37495b;border:1px solid #7089a0;color:#e7f5ff;padding:2px 5px;border-radius:3px;margin-right:5px;font-size:.75em;font-weight:700}.cross-count{color:#f7d57c;font-weight:700}.ranked-results .match{width:100%}
+
+/* Accessible contrast in the restored light colour scheme. */
+#streamOptions.stream-dropdown{background:#f5f9f8;border-color:#b5c9c7;color:#142a39}
+#streamOptions summary{color:#142a39;padding:3px 0}
+#streamOptions summary span{color:#315b60}
+#streamOptions .stream-choices label{color:#142a39;background:#fff;border:1px solid #c9d8d8;border-radius:6px;padding:9px 10px;line-height:1.35;min-height:44px}
+#streamOptions .stream-choices label input{flex:0 0 20px;accent-color:#00665f}
+#streamOptions .hint{color:#3d5862}
+#streamOptions #streamAll{color:#00564e;background:#e2f4ef;border:1px solid #97c9bd}
+#streamOptions summary:focus-visible{outline:2px solid #00665f;outline-offset:4px}
+.rank-legend{color:#385360}.match .cross-count{color:#805114;font-weight:700}
+@media(max-width:520px){#streamOptions .stream-choices{grid-template-columns:1fr;gap:6px}}
