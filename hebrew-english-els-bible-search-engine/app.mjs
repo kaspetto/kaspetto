@@ -1,6 +1,6 @@
 import {selections,mappedCorpus,mergeMappedBooks,locate,lexicalLookup,appendTerm} from './bible-editions.mjs';
 import {unpackMatch,RANK_BASE} from './cross-search.mjs?rev=ranked-phonetic-1';
-import {transliterate} from './phonetic.mjs';
+import {transliterate} from './phonetic.mjs?rev=fallback-1';
 import {kjvReferences} from './verse-map.mjs';
 import {verseAt} from './kjv.mjs';
 import {normalize,plan,verify} from './engine.mjs';
@@ -297,6 +297,7 @@ editionChanged();
 $('phoneticForm').onsubmit=async e=>{e.preventDefault();const target=$('phoneticResult'),input=$('phoneticQuery').value.trim();target.replaceChildren();if(searching||activeEdition()==='kjv')return;$('phoneticGo').disabled=true;
  try{target.append(el('p','Looking up English pronunciation…','hint'));const r=await transliterate(input);if(activeEdition()==='kjv'||$('phoneticQuery').value.trim()!==input)return;target.replaceChildren();
  if(r.missing.length)target.append(el('p','No pronunciation found for: '+r.missing.join(', ')+'.','hint'));
+ if(r.approximate?.length)target.append(el('p','Approximate spelling: '+r.approximate.join(', '),'hint'));
  const field=el('input');field.type='text';field.dir='rtl';field.value=r.text;field.setAttribute('aria-label','Editable Hebrew phonetic spelling');
  const add=el('button','Add phonetic spelling to search terms','secondary');add.type='button';add.onclick=()=>{if(searching||activeEdition()==='kjv')return;const term=appendTerm('',field.value);if(!term){add.textContent='Enter a Hebrew spelling';return;}add.textContent=addTerm(term,true,'PHON',{kind:'phonetic',english:input})?'Added to Search Terms':'Already added';invalidate();};
  target.append(field,add);
