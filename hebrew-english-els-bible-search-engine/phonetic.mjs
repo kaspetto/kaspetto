@@ -1,0 +1,18 @@
+// CMUdict ARPAbet pronunciation -> approximate Modern Hebrew foreign-word spelling.
+// Guidance: Hebrew Academy, https://eng.hebrew-academy.org.il/our-work/language-decisions/transliteration/
+// Dictionary: https://github.com/cmusphinx/cmudict (BSD-style license in cmudict/LICENSE).
+const consonants={B:'ב',CH:'צ׳',D:'ד',DH:'ד',F:'פ',G:'ג',HH:'ה',JH:'ג׳',K:'ק',L:'ל',M:'מ',N:'נ',NG:'נג',P:'פ',R:'ר',S:'ס',SH:'ש',T:'ט',TH:'ת',V:'ו',W:'ו',Y:'י',Z:'ז',ZH:'ז׳'};
+const finals={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+const strip=p=>p.replace(/\d/g,'');
+export function phonesToHebrew(phones,english=''){let word='',vowelIndex=0;const firstVowel=english.match(/[aeiou]/)?.[0];for(let i=0;i<phones.length;i++){const p=phones[i],a=strip(p),initial=i===0,last=i===phones.length-1;
+ if(consonants[a]){word+=(a==='V'&&last?'ב':consonants[a]);continue;}
+ let vowel=({AA:'א',AE:'א',AO:'ו',AW:'או',AY:'יי',EH:'',EY:'יי',IH:'י',IY:'י',OW:'ו',OY:'וי',UH:'ו',UW:'ו',ER:p.endsWith('0')?'ר':'אר',AH:p.endsWith('0')?'':'א'})[a]??'';
+ if(a==='AA'&&vowelIndex===0&&firstVowel==='o')vowel='ו';vowelIndex++;
+ if(last&&['AA','AE','AH','EH'].includes(a))vowel='ה';
+ if(initial){if(!vowel||vowel[0]!=='א')vowel='א'+vowel;}
+ word+=vowel;
+ }return word.replace(/(.)$/,c=>c==='פ'&&strip(phones.at(-1))==='P'?c:finals[c]||c);}
+export function parseDictionary(raw){const map=new Map();for(const line of raw.split(/\r?\n/)){const m=line.match(/^(\S+)\s+([A-Z0-9 ]+?)(?:\s+#.*)?$/);if(!m)continue;const word=m[1].replace(/\(\d+\)$/,'').toLowerCase(),phones=m[2].trim().split(/\s+/);if(!map.has(word))map.set(word,[]);map.get(word).push(phones);}return map;}
+const chunks=new Map();
+async function lookup(word){const initial=/^[a-z]/.test(word)?word[0]:'other';if(!chunks.has(initial)){const promise=fetch('./cmudict/'+initial+'.txt').then(r=>{if(!r.ok)throw Error('Pronunciation dictionary is temporarily unavailable.');return r.text()}).then(parseDictionary);chunks.set(initial,promise);promise.catch(()=>chunks.delete(initial));}return (await chunks.get(initial)).get(word)||[];}
+export async function transliterate(input){const words=input.toLowerCase().match(/[a-z]+(?:'[a-z]+)*/g)||[];if(!words.length)throw Error('Enter an English word or name.');if(words.length>20)throw Error('Enter up to 20 words at a time.');const result=await Promise.all(words.map(async word=>{const alternatives=await lookup(word);return {word,spellings:[...new Set(alternatives.map(phones=>phonesToHebrew(phones,word)))]};}));return {words:result,missing:result.filter(r=>!r.spellings.length).map(x=>x.word),text:result.map(r=>r.spellings[0]||'').join(' ').trim()};}

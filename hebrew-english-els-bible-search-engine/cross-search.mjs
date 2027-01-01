@@ -1,6 +1,7 @@
 import {visitMatches,plan} from './engine.mjs';
 export const CHUNK=16384;
 const STRIDE=3,OWNER_BASE=2**27;
+export const RANK_BASE=OWNER_BASE;
 // Each record stores term index, start and signed skip, in 12 bytes. No fixed display-row cap.
 class Packed{
  constructor(){this.chunks=[];this.count=0;}
@@ -12,7 +13,7 @@ class Packed{
 }
 export function unpackMatch(group,index,terms){
  const a=group.chunks[Math.floor(index/CHUNK)],p=(index%CHUNK)*STRIDE,code=a[p],termIndex=code%terms.length,start=a[p+1],skip=a[p+2],t=terms[termIndex];
- return {term:t.join(''),termIndex,start,skip,positions:Array.from({length:t.length},(_,i)=>start+i*skip),crossing:code>=terms.length};
+ return {term:t.join(''),termIndex,start,skip,positions:Array.from({length:t.length},(_,i)=>start+i*skip),crossing:code>=terms.length,crossingCount:group.scores?.[index]??0};
 }
 // All streams of a single edition share source offsets. Duplicate reports of the same
 // physical occurrence (e.g. ELS and initials) cannot create a crossing by themselves.
@@ -54,7 +55,7 @@ export function searchEdition(streams,terms,min,max,direction='both',onProgress=
    let left=0,right=n-1;while(left<right){while(left<right&&p.get(left)[0]>=terms.length)left++;while(left<right&&p.get(right)[0]<terms.length)right--;if(left<right){p.swap(left,right);left++;right--;}}
    out.push({stream:s.stream,chunks:p.chunks,count:n,rawCount:g.rawCount,byTerm,hiddenOne,crossings});
  }
- return {groups:out,mask};
+ return rankEdition(out,streams,terms,mask,onProgress);
 }
 
 // Rebuild crossing flags from existing retained non-one-skip records, without scanning text.
@@ -80,10 +81,53 @@ export function filterEdition(groups,terms,onProgress=()=>{}){
   }
  }
  const mask=new Uint8Array(owners.length);for(let i=0;i<owners.length;i++)mask[i]=owners[i]<0?2:owners[i]>0?1:0;
- return {mask,groups:groups.map((g,si)=>{
+ const out=groups.map((g,si)=>{
   const p=packed[si],byTerm=terms.map(()=>0),offsets=streams[si].offsets;let crossings=0;
   for(let i=0;i<p.count;i++){const [t,s,d]=p.get(i);let cross=false;for(let j=0;j<terms[t].length;j++)if(mask[offsets[s+j*d]]===2){cross=true;break;}p.set(i,t+(cross?terms.length:0),s,d);byTerm[t]++;if(cross)crossings++;}
   let l=0,r=p.count-1;while(l<r){while(l<r&&p.get(l)[0]>=terms.length)l++;while(l<r&&p.get(r)[0]<terms.length)r--;if(l<r){p.swap(l,r);l++;r--;}}
   return {stream:g.stream,chunks:p.chunks,count:p.count,rawCount:g.rawCount,byTerm,hiddenOne:g.hiddenOne,crossings,removedOne:removed[si]};
- })};
+ });
+ return rankEdition(out,streams,terms,mask,onProgress);
+}
+
+/* Exact distinct physical neighbours, even when a pair shares multiple letters
+   or is reported by multiple streams. Use typed arrays; never expand pair lists. */
+export function rankEdition(groups,streams,terms,mask,onProgress=()=>{}){
+ const total=groups.reduce((n,g)=>n+g.count,0);
+ const refs=new Uint32Array(total),canonical=new Uint32Array(total);
+ const ids=groups.map(g=>new Uint32Array(g.count));
+ const size=2**Math.ceil(Math.log2(Math.max(2,total*1.8))),hashTable=new Uint32Array(size);
+ const pointer=code=>{const si=Math.floor(code/OWNER_BASE),i=code%OWNER_BASE,g=groups[si],a=g.chunks[Math.floor(i/CHUNK)],p=(i%CHUNK)*STRIDE;return [si,a[p]%terms.length,a[p+1],a[p+2]]};
+ function equal(a,b){const [ai,at,as,ad]=a,[bi,bt,bs,bd]=b;if(at!==bt)return false;const len=terms[at].length,ao=streams[ai].offsets,bo=streams[bi].offsets;
+  for(let k=0;k<len;k++)if(ao[as+(ad>0?k:len-1-k)*ad]!==bo[bs+(bd>0?k:len-1-k)*bd])return false;return true;}
+ let unique=0,n=0;
+ const degree=new Uint32Array(mask.length);
+ let postingsCount=0;
+ onProgress({phase:'rank',stream:'all'});
+ for(let si=0;si<groups.length;si++)for(let j=0;j<groups[si].count;j++){
+  const code=si*OWNER_BASE+j,a=pointer(code),[,t,s,d]=a,len=terms[t].length,offsets=streams[si].offsets;
+  let hash=Math.imul(t+1,16777619);
+  for(let k=0;k<len;k++)hash=Math.imul(hash^offsets[s+(d>0?k:len-1-k)*d],16777619);
+  let slot=(hash>>>0)&(size-1),id;
+  while(hashTable[slot]&&!equal(a,pointer(canonical[hashTable[slot]-1])))slot=(slot+1)&(size-1);
+  if(hashTable[slot])id=hashTable[slot]-1;else{
+   id=unique++;canonical[id]=code;hashTable[slot]=id+1;
+   for(let k=0;k<len;k++){const p=offsets[s+k*d];if(mask[p]===2){degree[p]++;postingsCount++;}}
+   if(postingsCount>24000000)throw Error('Exact crossing ranking exceeds the mobile memory safety limit. Use longer terms or a smaller skip range.');
+  }
+  ids[si][j]=id;refs[n++]=code;
+ }
+ const starts=new Uint32Array(degree.length+1);for(let p=0;p<degree.length;p++)starts[p+1]=starts[p]+degree[p];
+ degree.fill(0);const postings=new Uint32Array(postingsCount);
+ for(let id=0;id<unique;id++){const [si,t,s,d]=pointer(canonical[id]),offsets=streams[si].offsets;for(let k=0;k<terms[t].length;k++){const p=offsets[s+k*d];if(mask[p]===2)postings[starts[p]+degree[p]++]=id;}}
+ const scores=new Uint32Array(unique),seen=new Uint32Array(unique);let visits=0;
+ for(let id=0;id<unique;id++){const [si,t,s,d]=pointer(canonical[id]),offsets=streams[si].offsets,stamp=id+1;seen[id]=stamp;let score=0;
+  for(let k=0;k<terms[t].length;k++){const p=offsets[s+k*d];if(mask[p]!==2)continue;visits+=starts[p+1]-starts[p];if(visits>250000000)throw Error('Exact crossing ranking exceeds the mobile processing safety limit. Use longer terms or a smaller skip range.');
+   for(let at=starts[p];at<starts[p+1];at++){const other=postings[at];if(seen[other]!==stamp){seen[other]=stamp;score++;}}
+  }scores[id]=score;
+ }
+ for(let si=0;si<groups.length;si++)groups[si].scores=Uint32Array.from(ids[si],id=>scores[id]);
+ const score=code=>groups[Math.floor(code/OWNER_BASE)].scores[code%OWNER_BASE];
+ refs.sort((a,b)=>score(b)-score(a)||a-b);
+ return {groups,mask,ranked:refs};
 }
