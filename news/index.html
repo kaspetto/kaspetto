@@ -265,8 +265,15 @@ function ingest(data){
     }
     // Keep an initial indexed report available until the daily refresh adds new verified posts.
     if(id==='ai'){
-      const url='https://x.com/PeterDiamandis/status/2138305610680553843';
-      if(!index.get(url)?.ids.has(id))put({url,title:'The Singularity Report — December 31, 2026',source:'Peter H. Diamandis',date:'2026-12-31',blurb:'Daily technology news roundup. Original post linked; playback depends on X availability.'},id);
+      const reportSeeds=[
+        ['2139029467779510393','2027-01-01','January 1, 2027','Topics include autonomous robot soccer, orbital computing, AI regulation, chip exports and superconductors.'],
+        ['2138670355082326291','2026-12-31','December 31, 2026','Topics include Grok 5 testing, AI infrastructure, humanoid manufacturing and advances in energy and transport.'],
+        ['2138305610680553843','2026-12-30','December 30, 2026','Topics include Gemini security, AI-assisted mathematics, robotaxis, humanoids and fusion research.']
+      ];
+      for(const [status,date,label,blurb] of reportSeeds){
+        const url='https://x.com/PeterDiamandis/status/'+status;
+        if(!index.get(url)?.ids.has(id))put({url,title:'The Singularity Report — '+label,source:'Peter H. Diamandis',date,blurb},id);
+      }
       const g=groups.get(id),reports=g.main.filter(r=>singularityId(r)).sort((a,b)=>timestamp(b)-timestamp(a));
       if(reports.length){const latest=reports[0];g.main=[latest,...g.main.filter(r=>r!==latest)]}
     }
