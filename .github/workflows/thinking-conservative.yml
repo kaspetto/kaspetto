@@ -182,27 +182,10 @@ jobs:
               print(name, 'received', counts.get(name,0), 'topic matches', {k:sum(r['source']==name for r in rows) for k,rows in categories.items()})
           # Only unordered search terms are published.
           print('Drudge results',len(categories['drudge']),'direct links;',sum(bool(x['image']) for x in categories['drudge']),'images')
-          # Preserve the searchable archive and manually verified X reports between daily refreshes.
           # Preserve previously retrieved publisher images when a temporary source failure occurs.
           try:
               with open('news/categorized-news.json') as f: previous=json.load(f)
           except Exception: previous={}
-          # Retain older articles and failed-source entries; fresh classification takes precedence.
-          prior_search=previous.get('search',{})
-          fresh_urls=set(search)
-          for url,row in prior_search.items():
-              if url not in search: search[url]=row
-              else:
-                  for key in ('image','terms','date'):
-                      if not search[url].get(key) and row.get(key): search[url][key]=row[key]
-          for name,old_rows in previous.get('categories',{}).items():
-              current=categories.setdefault(name,[])
-              existing={row.get('url') for row in current}
-              for row in old_rows:
-                  url=row.get('url')
-                  report=(name=='ai' and re.match(r'^https://(?:www\\.)?(?:x|twitter)\\.com/PeterDiamandis/status/\\d+',url or '',re.I) and re.search(r'\\bThe Singularity Report\\b',row.get('title',''),re.I))
-                  if url and url not in existing and (url not in fresh_urls or report):
-                      current.append(row); existing.add(url)
           cached=dict(previous.get('static_images',{}))
           for rows in previous.get('categories',{}).values():
               for row in rows:
@@ -221,14 +204,12 @@ jobs:
           from email.utils import parsedate_to_datetime
           def published(row):
               try: return parsedate_to_datetime(row.get('date') or '').timestamp()
-              except (ValueError,TypeError,OverflowError,AttributeError,OSError):
-                  try: return datetime.datetime.fromisoformat((row.get('date') or '').replace('Z','+00:00')).replace(tzinfo=datetime.timezone.utc).timestamp()
-                  except (ValueError,TypeError,OverflowError,AttributeError,OSError): return 0
+              except (ValueError,TypeError,OverflowError,AttributeError,OSError): return 0
           for rows in categories.values(): rows.sort(key=published,reverse=True)
           print('Thumbnail coverage', {k:sum(bool(x.get('image')) for x in v) for k,v in categories.items()}, 'curated',len(static_images),'of',len(links))
           print('Text coverage',coverage)
           print('Retrieved',counts,'Category matches',{k:len(v) for k,v in categories.items()})
-          with open('news/categorized-news.json','w') as f: json.dump({**previous,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'search':search,'counts':counts,'coverage':coverage,'static_images':static_images},f)
+          with open('news/categorized-news.json','w') as f: json.dump({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'categories':categories,'search':search,'counts':counts,'coverage':coverage,'static_images':static_images},f)
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
