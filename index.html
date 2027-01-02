@@ -3,44 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kaspetto projects — interactive study tools.">
+<meta name="description" content="Kaspetto — Bible study, resources and projects.">
+<meta name="theme-color" content="#485638">
 <title>Kaspetto | Projects</title>
 <style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px; background: #151c25; color: #f7f6f0; font-family: system-ui, sans-serif; text-align: center; }
-main { max-width: 680px; }
-.mark { width: 56px; height: 5px; margin: 0 auto 28px; background: #e6b65d; border-radius: 4px; }
-h1 { margin: 0 0 18px; font-size: clamp(42px, 9vw, 78px); letter-spacing: -.055em; line-height: 1.05; }
-p { margin: 0; color: #c5cbd3; font-size: clamp(18px, 4vw, 24px); }
-.project{display:inline-block;margin-top:28px;padding:16px 24px;border-radius:8px;background:#e6b65d;color:#151c25;text-decoration:none;font-weight:700;font-size:18px}.project:focus-visible{outline:3px solid white;outline-offset:4px}</style>
-<style>body{background:radial-gradient(ellipse at top,#263747,#10151d 65%);color:#dce6ee;padding:16px;text-align:left}main{width:min(100%,680px);padding:18px;background:linear-gradient(145deg,#303e4a,#202a34);border:1px solid #718695;border-radius:12px;box-shadow:inset 0 1px #82929d,0 5px 14px #0008}h1{background:linear-gradient(#455766,#283541);border:1px solid #8496a3;border-radius:7px;padding:18px;margin:0;font-size:clamp(32px,7vw,56px);color:#e1efff}p{padding:12px;color:#b1c0cc;font-size:16px}.mark{display:none}.project{display:block;margin:10px 0;padding:16px;background:linear-gradient(#465c6d,#263643);border:1px solid #7893a5;color:#a5dcff;box-shadow:inset 0 1px #91a3af,0 3px 4px #0008;font-size:16px}.project:after{content:'›';float:right;color:#72caff}.project:hover{border-color:#6cd8ff}</style><script defer src="/kaspetto/analytics.js"></script>
+:root{color-scheme:light;--olive:#414e2d;--ink:#28321d;--paper:#f6f2e8;--line:#b8bba1;--accent:#a64c21}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#ece8dc;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.site{max-width:1250px;min-height:100vh;margin:0 auto;background:var(--paper);box-shadow:0 0 24px #33351c18}
+.masthead{position:relative;height:176px;display:flex;align-items:center;background:#ede6d7 url("./assets/ministry-olive-header.webp") right center/auto 123% no-repeat;isolation:isolate}
+.masthead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f6f2e8 0%,#f6f2e8f2 20%,#f6f2e8bd 35%,#f6f2e800 63%);z-index:-1}
+.brand{padding:0 clamp(20px,5vw,64px);max-width:65%}
+h1{font-size:clamp(40px,5.7vw,68px);font-weight:650;letter-spacing:-.045em;line-height:1.02;margin:0 0 4px;color:#3f4c2a}
+.tagline{font-size:clamp(13px,1.8vw,21px);line-height:1.28;margin:0;color:#343829}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,60px);background:#485638;padding:0 12px;min-height:42px}
+.nav a{color:#fffdf4;text-decoration:none;font-size:14px;font-weight:550;line-height:1.1;display:flex;align-items:center;min-height:42px;padding:0 4px;text-align:center}
+.nav a:first-child{border-bottom:3px solid #da8c55;padding-top:3px}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+main{padding:clamp(14px,3vw,28px) clamp(14px,4.2vw,52px) 24px}
+h2{font-size:clamp(18px,2vw,24px);line-height:1.35;margin:0 0 14px;padding:10px 16px;background:#d4d8bb;border-radius:5px;font-weight:680;color:#2e3b20}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px}
+.project{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:43px;padding:8px 15px;border:1px solid #dcd9cc;border-radius:8px;background:#faf7ef;color:var(--ink);font-size:clamp(15px,1.6vw,18px);font-weight:610;text-decoration:none;line-height:1.3;transition:background .12s,border-color .12s}
+.project::after{content:"›";flex:none;color:var(--accent);font-size:26px;line-height:.8;font-weight:450}
+.project:hover{background:#e7ead6;border-color:#9b9f7d}
+.project:focus-visible,.nav a:focus-visible,footer a:focus-visible{outline:3px solid #9f531f;outline-offset:3px}
+footer{text-align:center;border-top:1px solid #d9d5c7;background:#e9e4d5;color:#414e2d;padding:12px 18px;font-size:14px}
+footer a{color:#374724;text-underline-offset:3px;font-weight:600}
+footer p{margin:8px 0 0}
+@media(max-width:640px){
+body{background:var(--paper)}
+.masthead{height:146px;align-items:flex-start;background-size:auto 100px;background-position:right bottom;background-repeat:no-repeat}
+.masthead::before{background:linear-gradient(180deg,#f6f2e8 0%,#f6f2e8f5 30%,#f6f2e8b0 42%,#f6f2e800 58%)}
+.brand{max-width:none;width:100%;padding:12px 17px 0}
+h1{font-size:clamp(33px,9vw,43px);margin-bottom:1px}
+.tagline{font-size:13px}
+.nav{gap:0;justify-content:space-between;min-height:38px;padding:0 10px}
+.nav a{font-size:12px;padding:0 3px;min-height:38px}
+main{padding:13px 12px 20px}
+h2{padding:8px 12px;margin-bottom:9px}
+.projects{grid-template-columns:1fr;gap:6px}
+.project{min-height:44px;font-size:16px;padding:8px 12px}
+}
+@media(max-width:350px){.nav a{font-size:11px}.tagline{font-size:12px}.masthead{height:132px}}
+@media(prefers-reduced-motion:reduce){.project{transition:none}}
+</style>
+<script defer src="/kaspetto/analytics.js"></script>
 </head>
 <body>
+<div class="site">
+<header class="masthead" id="home"><div class="brand"><h1>Kaspetto</h1><p class="tagline">Bible study, resources &amp; projects</p></div></header>
+<nav class="nav" aria-label="Site shortcuts"><a href="#home">Home</a><a href="#bible-study">Bible Study</a><a href="#resources">Resources</a><a href="#other-projects">Projects</a><a href="./blog/">Blog</a></nav>
 <main>
-<div class="mark" aria-hidden="true"></div>
-<h1>Kaspetto</h1>
-<a class="project" href="./my-videos/">My Videos</a>
-<a class="project" href="./hot-dog-man/">The Hot Dog Man</a>
-<a class="project" href="./samaratin-inn-yp.pdf">Samaratin Inn YP (PDF)</a>
-<a class="project" href="./bible-survey/">Bible Survey</a>
+<h2>Projects &amp; Resources</h2>
+<div class="projects">
 <a class="project" href="./blog/">Blog</a>
-<a class="project" href="./larkin-charts-2/">Clarence Larkin Charts</a>
-<a class="project" href="./bible-in-24-hours/">Bible in 24 Hours</a>
-<a class="project" href="./adams-bible-history-chart/">Adams Bible History Chart</a>
-<a class="project" href="./systematic-theology/">Systematic Theology — Charles C. Ryrie</a>
-<a class="project" href="./alfred-edersheim/">Alfred Edersheim — The Life and Times of Jesus the Messiah</a>
-<a class="project" href="./hebrew-english-els-bible-search-engine/">Hebrew English ELS Bible Search Engine</a>
-<a class="project" href="https://www.e-sword.net/downloads.html">e-Sword Essential Bible App</a>
-<a class="project" href="./epstein-file-code-search/">Epstein File Code Search</a>
 <a class="project" href="./news/">Daily News and Podcasts</a>
-<a class="project" href="./wild-links/">Wild Links</a>
-<a class="project" href="./symography/">Symography Studio</a>
+<a class="project" id="bible-study" href="./bible-survey/">Bible Survey</a>
+<a class="project" href="./bible-in-24-hours/">Bible in 24 Hours</a>
+<a class="project" href="./larkin-charts-2/">Clarence Larkin Charts</a>
+<a class="project" href="./adams-bible-history-chart/">Adams Bible Chart</a>
+<a class="project" href="./systematic-theology/">Systematic Theology</a>
+<a class="project" href="./alfred-edersheim/">Alfred Edersheim</a>
+<a class="project" href="./hebrew-english-els-bible-search-engine/">Bible Code Finder</a>
+<a class="project" href="./epstein-file-code-search/">Epstein Code Finder</a>
+<a class="project" id="resources" href="./hot-dog-man/">The Hot Dog Man</a>
+<a class="project" href="./samaratin-inn-yp.pdf">Yonder Place Detox</a>
 <a class="project" href="./prayer-widget/">Prayer Widget</a>
+<a class="project" href="https://www.e-sword.net/downloads.html">e-Sword</a>
+<a class="project" href="./wild-links/">Wild Links</a>
+<a class="project" id="other-projects" href="./my-videos/">My Videos</a>
+<a class="project" href="./symography/">Symography Studio</a>
 <a class="project" href="./table-games/">Table Games</a>
 <a class="project" href="./joust-2/">Joust 2 Beta</a>
-<p style="text-align:center;padding:10px 12px 0;font-size:14px"><a href="mailto:kaspetto11@gmail.com" style="color:#a5dcff">Contact Kaspetto</a></p>
-<p style="text-align:center;font-size:14px;padding:8px 12px 0">More to come.</p>
+</div>
 </main>
+<footer><a href="mailto:kaspetto11@gmail.com">Contact Kaspetto</a><p>More to come.</p></footer>
+</div>
 </body>
 </html>
