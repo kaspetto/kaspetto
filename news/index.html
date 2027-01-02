@@ -246,6 +246,7 @@ function ingest(data){
     if(!index.has(url))index.set(url,{...row,url,ids:new Set()});
     const r=index.get(url);
     if(row.image&&!r.image)r.image=row.image;
+    if(typeof row.embedUnavailable==='boolean')r.embedUnavailable=row.embedUnavailable;
     if(row.blurb||row.summary||row.description)r.blurb=row.blurb||row.summary||row.description;
     if(!id||r.ids.has(id))return;
     r.ids.add(id);
@@ -274,7 +275,7 @@ function ingest(data){
       ];
       for(const [status,date,label,blurb] of seeds){
         const url='https://x.com/Logan_Lawrence3/status/'+status;
-        if(!index.get(url)?.ids.has(id))put({url,title:'Last 24 Hours in Geopolitics — '+label,source:'Logan Lawrence',date,blurb},id);
+        if(!index.get(url)?.ids.has(id))put({url,title:'Last 24 Hours in Geopolitics — '+label,source:'Logan Lawrence',date,blurb,embedUnavailable:true},id);
       }
       const g=groups.get(id);g.main=g.main.filter(r=>videoUpdateId(r)).sort((a,b)=>timestamp(b)-timestamp(a));
     }
@@ -339,8 +340,8 @@ function loadXWidgets(){
   return xWidgets;
 }
 function reportEmbed(r,open){
-  const details=el('details','singularity-embed'),summary=el('summary','','Watch embedded report'),holder=el('div','x-holder'),fallback=el('a','x-fallback','Open original post on X');
-  details.open=!!open;fallback.href=r.url;fallback.target='_blank';fallback.rel='noopener noreferrer';
+  const details=el('details','singularity-embed'),summary=el('summary','',r.embedUnavailable?'X video unavailable at last check — try again':'Watch embedded report'),holder=el('div','x-holder'),fallback=el('a','x-fallback','Open original post on X');
+  details.open=!!open&&!r.embedUnavailable;fallback.href=r.url;fallback.target='_blank';fallback.rel='noopener noreferrer';
   details.append(summary,holder,fallback);
   let loaded=false;
   function show(){
@@ -353,7 +354,7 @@ function reportEmbed(r,open){
       holder.replaceChildren(block);t.widgets.load(holder);
     }).catch(()=>{holder.textContent='X embed could not load. Use the original-post link.';loaded=false});
   }
-  details.addEventListener('toggle',show);if(open)requestAnimationFrame(show);
+  details.addEventListener('toggle',show);if(details.open)requestAnimationFrame(show);
   return details;
 }
 function story(r,id,openReport=false){
@@ -382,7 +383,7 @@ function story(r,id,openReport=false){
   }
   const star=btn('save','',()=>{
     if(stars.has(url))stars.delete(url);
-    else stars.set(url,{title:r.title,info:info(r),source:r.source,image:r.image,read:read.has(url)});
+    else stars.set(url,{title:r.title,info:info(r),source:r.source,image:r.image,embedUnavailable:r.embedUnavailable,read:read.has(url)});
     save('stars',stars);if(savedView)render();else sync();
   });
   star.append(icon('saved'));a.append(star);
