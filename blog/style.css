@@ -14,3 +14,17 @@
 .share-options{position:absolute;right:0;bottom:calc(100% + 7px);z-index:10;display:grid;gap:5px;width:max-content;min-width:150px;max-width:calc(100vw - 40px);padding:8px;border:1px solid var(--border);border-radius:6px;background:#202c36;box-shadow:0 5px 16px #0009}
 .share-options .btn,.share-options button{justify-content:flex-start;font-size:.85rem;padding:7px 10px}
 .share-menu:not([open]) .share-options{display:none}
+
+/* Compact journal photographs; open the original in a modal rather than cropping it at full width. */
+.photo-thumb{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:144px;height:104px;max-width:100%;padding:3px;background:#121c26;border:1px solid #7893a5;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 6px #0005}
+.cover-thumb{margin:3px 0 7px}
+.photo-thumb img,.body .photo-thumb img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;object-fit:contain;border-radius:3px}
+.photo-thumb:hover{border-color:#6cd8ff}
+.photo-viewer{position:fixed;margin:auto;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);width:fit-content;height:fit-content;overflow:auto;padding:42px 10px 10px;border:1px solid #7893a5;border-radius:8px;background:#101820;color:#dce6ee;box-shadow:0 12px 45px #000b}
+.photo-viewer::backdrop{background:#000d}
+.photo-viewer img{display:block;max-width:min(1200px,calc(100vw - 48px));max-height:calc(100dvh - 84px);width:auto;height:auto;object-fit:contain;margin:auto}
+.photo-viewer form{position:absolute;top:5px;right:6px;margin:0}
+.photo-close{width:36px;height:32px;padding:0;font-size:24px;line-height:1}
+@media(max-width:480px){.photo-thumb{width:116px;height:88px}.photo-viewer img{max-width:calc(100vw - 44px);max-height:calc(100dvh - 90px)}}
+
+.photo-gallery{display:flex;flex-wrap:wrap;gap:7px;margin:3px 0 8px}.photo-gallery .cover-thumb{margin:0}

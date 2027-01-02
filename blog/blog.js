@@ -38,6 +38,21 @@ document.addEventListener('keydown',event=>{
   const chevron='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   const allowed=new Set('P BR H2 H3 H4 H5 STRONG B EM I U S DEL BLOCKQUOTE UL OL LI HR PRE CODE A IMG FIGURE FIGCAPTION TABLE THEAD TBODY TR TH TD SUP SUB'.split(' '));
   function safeUrl(value){if(!value)return '';try{const u=new URL(value,base);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+  function photoThumbnail(src,alt,cover=false){
+    const link=make('a','photo-thumb'+(cover?' cover-thumb':'')),img=make('img','');
+    link.href=src;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Enlarge photograph'+(alt?': '+alt:''));link.title='Enlarge photograph';
+    img.src=src;img.alt=alt||'Journal photograph';img.loading='lazy';img.decoding='async';link.append(img);return link;
+  }
+  const viewer=document.getElementById('photo-viewer'),full=document.getElementById('photo-full');
+  let opener=null;
+  if(viewer&&full&&typeof viewer.showModal==='function'){
+    document.addEventListener('click',event=>{
+      const anchor=event.target.closest('.photo-thumb');if(!anchor||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();const img=anchor.querySelector('img');opener=anchor;full.src=anchor.href;full.alt=img?.alt||'Journal photograph';viewer.showModal();
+    });
+    viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+    viewer.addEventListener('close',()=>{full.removeAttribute('src');opener?.focus({preventScroll:true});opener=null});
+  }
   function bodyFragment(p){
     const fragment=document.createDocumentFragment();
     if(!p.body_html){for(const line of String(p.body_text||p.body||'').split(/\n\s*\n/))fragment.append(make('p','',line));return fragment}
@@ -48,7 +63,7 @@ document.addEventListener('keydown',event=>{
       if(!allowed.has(node.tagName)){for(const c of node.childNodes)walk(c,parent);return}
       const el=make(node.tagName.toLowerCase());
       if(node.tagName==='A'){const href=safeUrl(node.getAttribute('href'));if(href)el.href=href}
-      if(node.tagName==='IMG'){const src=safeUrl(node.getAttribute('src'));if(!src)return;el.src=src;el.alt=node.getAttribute('alt')||'';el.loading='lazy'}
+      if(node.tagName==='IMG'){const src=safeUrl(node.getAttribute('src'));if(!src)return;const thumbnail=photoThumbnail(src,node.getAttribute('alt')||'');if(node.closest('a')){const enclosing=parent.closest?.('a');if(enclosing){enclosing.href=src;enclosing.target='_blank';enclosing.rel='noopener noreferrer';enclosing.classList.add('photo-thumb');enclosing.setAttribute('aria-label','Enlarge photograph');enclosing.append(thumbnail.firstChild);return;}}parent.append(thumbnail);return;}
       for(const c of node.childNodes)walk(c,el);parent.append(el);
     }
     for(const n of doc.body.childNodes)walk(n,fragment);
@@ -77,7 +92,8 @@ document.addEventListener('keydown',event=>{
       article.dataset.search=[title,p.date,p.summary,fullText].join(' ');
       const h=make('h2',''),a=make('a','',title);a.href=permalink.href;h.append(a);
       const meta=make('p','meta'),time=make('time','',day);time.dateTime=p.date;meta.append(time);article.append(h,meta);
-      if(p.cover&&safeUrl(p.cover)){const img=make('img','cover');img.src=safeUrl(p.cover);img.alt='';img.loading='lazy';article.append(img)}
+      const pictures=[...new Set([...(Array.isArray(p.images)?p.images:[]),p.cover].filter(x=>typeof x==='string').map(safeUrl).filter(Boolean))];
+      if(pictures.length){const photos=make('div','photo-gallery');for(const [j,url] of pictures.entries())photos.append(photoThumbnail(url,title+(pictures.length>1?' — photograph '+(j+1):''),true));article.append(photos);}
       if(p.summary)article.append(make('p','',String(p.summary)));
       const preview=make('div','post-preview',excerpt),controls=make('div','entry-controls');
       const toggle=make('button','icon-button expand-entry');toggle.type='button';toggle.title='Expand entry';toggle.setAttribute('aria-label','Expand entry');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',body.id);toggle.innerHTML=chevron;
