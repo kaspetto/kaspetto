@@ -127,6 +127,8 @@ footer summary{font-weight:bold}footer p,#publishers,#network{padding-top:8px;li
  #choose,#saved{padding:0 5px;font-size:11px}
  #choose b{font-size:11px;padding:1px 4px}
 }
+
+.singularity-embed{background:#10151c;border-bottom:1px solid var(--edge);padding:8px 10px;min-width:0}.singularity-embed summary{color:var(--warm);font-size:12px;font-weight:bold;cursor:pointer}.singularity-embed .x-holder{max-width:550px;margin:auto;overflow:hidden}.singularity-embed blockquote{margin:8px 0;font-size:13px}.singularity-embed .x-fallback{display:block;font-size:12px;margin:6px 0}
 </style>
 <link rel="stylesheet" href="./podcasts.css?v=personal-3">
 <script defer src="/kaspetto/analytics.js"></script>
@@ -261,6 +263,13 @@ function ingest(data){
       }
       put(row,id,subgroup);
     }
+    // Keep an initial indexed report available until the daily refresh adds new verified posts.
+    if(id==='ai'){
+      const url='https://x.com/PeterDiamandis/status/2138305610680553843';
+      if(!index.get(url)?.ids.has(id))put({url,title:'The Singularity Report — December 31, 2026',source:'Peter H. Diamandis',date:'2026-12-31',blurb:'Daily technology news roundup. Original post linked; playback depends on X availability.'},id);
+      const g=groups.get(id),reports=g.main.filter(r=>singularityId(r)).sort((a,b)=>timestamp(b)-timestamp(a));
+      if(reports.length){const latest=reports[0];g.main=[latest,...g.main.filter(r=>r!==latest)]}
+    }
     if(id==='windsor')for(const row of data.categories?.outreach||[])put(row,id,'Charity, Missions & Volunteer Outreach');
     let topic='';
     for(const item of section.querySelectorAll('h3,article')){
@@ -287,7 +296,41 @@ function sync(){
     button.setAttribute('aria-label',button.title+' — '+node.querySelector('.headline').textContent);
   });
 }
-function story(r,id){
+
+// Only exact public status URLs from this report series can be embedded.
+function singularityId(r){
+  if(!/\bthe singularity report\b/i.test(r.title||''))return '';
+  return /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/PeterDiamandis\/status\/(\d{10,25})(?:[/?#].*)?$/i.exec(r.url||'')?.[1]||'';
+}
+let xWidgets;
+function loadXWidgets(){
+  if(window.twttr?.widgets)return Promise.resolve(window.twttr);
+  if(!xWidgets)xWidgets=new Promise((resolve,reject)=>{
+    const js=document.createElement('script');js.src='https://platform.twitter.com/widgets.js';js.async=true;
+    js.onload=()=>{if(window.twttr?.widgets)resolve(window.twttr);else if(window.twttr?.ready)window.twttr.ready(resolve);else reject(new Error('Widget unavailable'))};
+    js.onerror=()=>reject(new Error('Widget blocked'));document.head.append(js);
+  }).catch(e=>{xWidgets=null;throw e});
+  return xWidgets;
+}
+function reportEmbed(r,open){
+  const details=el('details','singularity-embed'),summary=el('summary','','Watch embedded report'),holder=el('div','x-holder'),fallback=el('a','x-fallback','Open original post on X');
+  details.open=!!open;fallback.href=r.url;fallback.target='_blank';fallback.rel='noopener noreferrer';
+  details.append(summary,holder,fallback);
+  let loaded=false;
+  function show(){
+    if(!details.open||loaded||!details.isConnected)return;loaded=true;
+    holder.textContent='Loading original X post…';
+    const block=el('blockquote','twitter-tweet');block.setAttribute('data-theme','dark');block.setAttribute('data-dnt','true');block.setAttribute('data-conversation','none');
+    const link=el('a','','The Singularity Report — Peter H. Diamandis');link.href=r.url;block.append(link);
+    loadXWidgets().then(t=>{
+      if(!details.isConnected)return;
+      holder.replaceChildren(block);t.widgets.load(holder);
+    }).catch(()=>{holder.textContent='X embed could not load. Use the original-post link.';loaded=false});
+  }
+  details.addEventListener('toggle',show);if(open)requestAnimationFrame(show);
+  return details;
+}
+function story(r,id,openReport=false){
   const a=el('article'),link=el('a','story'),picture=el('span','thumb'),copy=el('span','copy'),url=r.url;
   a.dataset.url=url;link.href=url;link.target='_blank';link.rel='noreferrer noopener';
   picture.append(icon(r.ids?.values().next().value||id));
@@ -317,7 +360,7 @@ function story(r,id){
     save('stars',stars);if(savedView)render();else sync();
   });
   star.append(icon('saved'));a.append(star);
-  const frag=document.createDocumentFragment();frag.append(a);if(blurb)frag.append(blurb);return frag
+  const frag=document.createDocumentFragment();frag.append(a);if(blurb)frag.append(blurb);if(singularityId(r))frag.append(reportEmbed(r,openReport));return frag
 }
 function panel(id,name,g){
   const section=el('section','panel');section.id=id;
@@ -336,7 +379,7 @@ function panel(id,name,g){
     body.hidden=hidden;body.replaceChildren();if(hidden)return;
     const size=id==='search'||id==='saved-stories'?20:pageSize,limit=limits.get(id)||size;
     if(!n)body.append(el('p','empty',loading?'Loading…':id==='saved-stories'?'Star a story to save it here.':id==='search'?'No stories match your search.':'No matching stories in this update.'));
-    for(const r of g.main.slice(0,limit))body.append(story(r,id));
+    for(const [i,r] of g.main.slice(0,limit).entries())body.append(story(r,id,id==='ai'&&i===0&&!!singularityId(r)));
     if(g.main.length>size||id==='saved-stories'){
       const bar=el('div','morebar');
       if(g.main.length>limit)bar.append(btn('more','More',()=>{limits.set(id,limit+size);fill();sync()}));
