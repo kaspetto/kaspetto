@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "0c9aba6a-17f1-48cc-9e06-4b4ab9805c53",
+    "title": "first entry test",
+    "date": "2027-01-02",
+    "body_text": "test test",
+    "cover": "media/0c9aba6a-17f1-48cc-9e06-4b4ab9805c53.webp"
+  }
+]
